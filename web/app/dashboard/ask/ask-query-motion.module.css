@@ -1,0 +1,17 @@
+.spinner { width: 16px; height: 16px; flex: 0 0 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+.aiSpinner { margin: 0 auto 16px; }
+.loading { animation: enter 150ms ease-out; }
+.answer { margin-top: 16px; }
+.answer h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 500; line-height: 28px; }
+.lines { margin-top: 16px; display: grid; gap: 12px; padding-block: 6px; }
+.lines i { display: block; height: 16px; border-radius: 6px; background: var(--surface-muted); animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite; }
+.lines i:last-child { width: 50%; }
+.result { animation: enter 150ms ease-out; }
+.preview { position: relative; }
+.grid { max-height: 392px; overflow: hidden; }
+.fade { position: absolute; pointer-events: none; height: 64px; bottom: 36px; width: 100%; background: linear-gradient(transparent, var(--paper)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes enter { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1023px) { .lines { gap: 10px; padding-block: 5px; } .lines i { height: 14px; } }
+@media (prefers-reduced-motion: reduce) { .spinner, .loading, .lines i, .result { animation: none; } }

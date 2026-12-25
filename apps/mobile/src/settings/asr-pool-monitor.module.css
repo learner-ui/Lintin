@@ -1,0 +1,22 @@
+.withPool:global(.developer-provider-tabs) { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.monitor { display: grid; gap: 16px; min-width: 0; }
+.monitor :global(.settings-panel) { margin-bottom: 0; }
+.poolHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.poolHeading h2, .monitorTitle { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.poolHeading button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 20px) 16px; margin: 24px 0 16px; }
+.metrics dt, .accountMetrics dt { color: var(--text-secondary); font-size: 12px; line-height: 20px; }
+.metrics dd { margin: 4px 0 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 28px; font-weight: 600; overflow-wrap: anywhere; }
+.poolMuted, .updated { color: var(--text-secondary); font-size: 12px; line-height: 20px; }
+.updated { margin-bottom: 0; }
+.monitorError { color: var(--danger, #b42318); font-size: 14px; line-height: 22px; }
+.accounts { list-style: none; margin: 0; padding: 0; }
+.accounts li { padding: 16px 0; border-bottom: 1px solid var(--border-subtle); }
+.accounts li:last-child { padding-bottom: 0; border-bottom: 0; }
+.accountHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.accountHeading > div { min-width: 0; overflow-wrap: anywhere; }
+.accountHeading > span { flex-shrink: 0; color: var(--text-secondary); }
+.accountHeading strong { font-weight: 600; }
+.accountHeading small { display: block; color: var(--text-secondary); font-size: 12px; line-height: 20px; }
+.accountMetrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 8px 16px; margin: 12px 0 0; }
+.accountMetrics dd { margin: 2px 0 0; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }

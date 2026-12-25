@@ -1,0 +1,42 @@
+{
+  "id": "fixture-assemblyai-001",
+  "status": "completed",
+  "speech_model_used": "universal-3-5-pro",
+  "language_code": "zh",
+  "text": "欢迎来到星河电台。今天我们讨论火箭回收。",
+  "confidence": 0.96,
+  "words": [
+    {
+      "text": "欢迎来到星河电台。",
+      "start": 200,
+      "end": 1800,
+      "confidence": 0.98,
+      "speaker": "A"
+    },
+    {
+      "text": "今天我们讨论火箭回收。",
+      "start": 2000,
+      "end": 4600,
+      "confidence": 0.94,
+      "speaker": "B"
+    }
+  ],
+  "utterances": [
+    {
+      "speaker": "A",
+      "text": "欢迎来到星河电台。",
+      "confidence": 0.98,
+      "start": 200,
+      "end": 1800,
+      "words": []
+    },
+    {
+      "speaker": "B",
+      "text": "今天我们讨论火箭回收。",
+      "confidence": 0.94,
+      "start": 2000,
+      "end": 4600,
+      "words": []
+    }
+  ]
+}

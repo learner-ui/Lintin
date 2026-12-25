@@ -1,0 +1,6 @@
+.root { width: 100%; min-width: 0; }
+.modalOptions { z-index: 160; overflow-y: auto; overscroll-behavior: contain; }
+.options { z-index: 160; overflow-y: auto; overscroll-behavior: contain; grid-template-columns: minmax(0, 1fr); }
+.options [role="option"] { min-width: 0; height: 44px; padding: 12px 8px 12px 32px; }
+.options [role="option"] > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.options[data-side="top"] { transform-origin: bottom center; }

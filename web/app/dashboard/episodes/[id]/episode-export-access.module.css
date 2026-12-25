@@ -1,0 +1,2 @@
+.guestExport:global(.episode-export-dialog) > header { text-align: center; margin-bottom: 20px; }
+.guestExport:global(.episode-export-dialog) > header p { white-space: normal; }

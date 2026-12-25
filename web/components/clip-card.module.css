@@ -1,0 +1,26 @@
+.card { position: relative; min-width: 0; height: 100%; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px; background: var(--surface-muted); transition: background-color 150ms cubic-bezier(.4, 0, .2, 1); }
+@media (hover: hover) {
+  .card:hover { background: color-mix(in srgb, var(--surface-muted) 70%, transparent); }
+  :global(html[data-theme="dark"]) .card:hover { background: color-mix(in srgb, var(--surface-muted) 60%, transparent); }
+}
+.link { position: absolute; inset: 0; border-radius: inherit; }
+.link:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -3px; }
+.body { position: relative; height: 100%; display: flex; flex-direction: column; pointer-events: none; }
+.source { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.source img, .cover { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 6px; object-fit: cover; }
+.cover { display: grid; place-items: center; }
+.identity { min-width: 0; flex: 1; }
+.identity strong, .identity small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.identity strong { font-size: 14px; font-weight: 400; line-height: 20px; }
+.identity small { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.excerpt { flex: 1; margin-top: 16px; border-radius: 6px; padding: 12px 8px; background: var(--surface-paper); }
+.excerpt h3 { margin: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 500; line-height: 24px; }
+.excerpt p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 10px 0 0; color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+.footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 12px; min-height: 28px; color: var(--text-secondary); font-size: 12px; line-height: 16px; }
+.footer > div { display: flex; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.footer > div > span { display: inline-flex; align-items: center; gap: 4px; }
+.footer > div > span svg { flex: none; }
+.footer button { position: relative; right: -4px; bottom: -4px; flex: 0 0 32px; width: 32px; height: 32px; margin-top: -4px; display: grid; place-items: center; border: 0; border-radius: 6px; padding: 0; background: transparent; color: var(--text-primary); cursor: pointer; pointer-events: auto; }
+.footer button:hover, .footer button:focus-visible { background: var(--surface-paper); }
+@media (max-width: 639px) { .card { padding: 8px; } .footer { margin-top: 8px; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

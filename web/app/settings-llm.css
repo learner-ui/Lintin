@@ -1,0 +1,16 @@
+/* LLM provider profiles own their settings card, profile switcher and local-provider actions. */
+.settings-reference-layout .ai-settings-card { display: grid; gap: 18px; }
+.settings-reference-layout .ai-settings-heading h2 { font-size: 16px; line-height: 24px; }
+.settings-reference-layout .ai-settings-heading p { font-size: 13px; line-height: 20px; }
+.provider-create-actions { max-width: 100%; display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.settings-reference-layout .provider-create-actions .add-provider-button { min-height: 38px; border-radius: 6px; padding: 8px 12px; font-size: 12px; line-height: 18px; }
+.settings-reference-layout .provider-create-actions .local-cpa-provider-button { border-color: var(--border-subtle); background: var(--surface-paper); color: var(--text-primary); }
+.settings-reference-layout .provider-create-actions .local-cpa-provider-button:hover { border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--border-subtle)); background: color-mix(in srgb, var(--accent-primary) 4%, var(--surface-paper)); }
+.settings-reference-layout .provider-switcher > button { min-height: 82px; border-radius: 6px; background: var(--surface-paper); }
+.settings-reference-layout .privacy-card { border-radius: 8px; }
+
+@media (max-width: 600px) {
+  .settings-reference-layout .ai-settings-heading { gap: 12px; }
+  .provider-create-actions { width: 100%; justify-content: flex-start; }
+  .settings-reference-layout .provider-create-actions .add-provider-button { width: 100%; flex: 1 1 100%; }
+}

@@ -1,0 +1,9 @@
+/* Podwise's navigation fades paper over content without backdrop blur.
+ * The 48px stop stays fixed when the home-indicator inset increases the height. */
+@media (max-width: 1023px) {
+  .app-shell .mobile-nav::before {
+    height: calc(104px + var(--app-safe-bottom));
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface-muted) 90%, transparent) 48px, var(--surface-muted));
+    backdrop-filter: none;
+  }
+}

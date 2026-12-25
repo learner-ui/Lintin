@@ -1,0 +1,7 @@
+/* Compatibility manifest for the legacy Podwise alignment cascade. Keep the
+ * import order stable until the remaining selectors migrate to feature-owned
+ * stylesheets. New feature rules must not be added to this manifest. */
+@import "./podwise-shell-episode.css";
+@import "./podwise-workspace-content.css";
+@import "./podwise-responsive.css";
+@import "./podwise-mindmap.css";

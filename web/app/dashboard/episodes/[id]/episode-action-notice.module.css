@@ -1,0 +1,7 @@
+.clipNotice:global(.episode-action-notice) { left: 50%; width: min(356px, calc(100% - 32px)); gap: 10px; min-height: 72px; }
+.icon { flex: none; }
+.copy { min-width: 0; flex: 1; }
+.clipNotice .copy > span { font-weight: 500; }
+.copy p { margin: 2px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 20px; }
+.view { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 24px; border-radius: 4px; padding: 0 8px; background: var(--text-primary); color: var(--surface-paper); font-size: 12px; font-weight: 500; text-decoration: none; }
+.view:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }

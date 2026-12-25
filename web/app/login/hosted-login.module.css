@@ -1,0 +1,4 @@
+/* Filing is separate from the front-end sign-in panel. */
+.page { min-height: 100dvh; position: relative; background: var(--surface-canvas); }
+.page > footer { position: absolute; inset: auto 0 0; }
+@media (max-height: 650px) { .page > footer { position: static; } }

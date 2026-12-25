@@ -1,0 +1,43 @@
+{
+  "TaskId": "fixture-tingwu-task-001",
+  "Transcription": {
+    "AudioInfo": {
+      "Size": 192000,
+      "Duration": 12000,
+      "SampleRate": 16000,
+      "Language": "cn"
+    },
+    "Paragraphs": [
+      {
+        "ParagraphId": "fixture-paragraph-1",
+        "SpeakerId": "1",
+        "Words": [
+          {
+            "Id": 10,
+            "SentenceId": 1,
+            "Start": 200,
+            "End": 1200,
+            "Text": "欢迎来到星河电台。"
+          }
+        ]
+      },
+      {
+        "ParagraphId": "fixture-paragraph-2",
+        "SpeakerId": "2",
+        "Words": [
+          {
+            "Id": 20,
+            "SentenceId": 2,
+            "Start": 2100,
+            "End": 4600,
+            "Text": "今天我们讨论月球种子实验。"
+          }
+        ]
+      }
+    ],
+    "AudioSegments": [
+      [200, 1200],
+      [2100, 4600]
+    ]
+  }
+}

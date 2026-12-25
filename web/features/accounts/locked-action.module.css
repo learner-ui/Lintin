@@ -1,0 +1,2 @@
+.accessLockedAction { position: relative; }
+.accessLockIndicator { position: absolute; top: 1px; right: 1px; width: 16px; height: 16px; color: var(--text-primary); pointer-events: none; }

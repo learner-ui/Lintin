@@ -1,0 +1,547 @@
+.podwise-home-updates {
+  margin-top: 40px;
+}
+
+.podwise-home-for-you {
+  margin-top: 40px;
+}
+
+.podwise-home-for-you > header {
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.podwise-home-for-you .podwise-home-static-heading h2 {
+  font-weight: 400;
+}
+
+.podwise-home-popular-episodes {
+  margin-top: 40px;
+}
+
+.podwise-home-popular-episodes > header {
+  height: 28px;
+}
+
+.podwise-home-popular-episodes > header a {
+  min-height: 28px;
+}
+
+.podwise-home-popular-episodes > header h2 {
+  font-weight: 400;
+}
+
+.podwise-home-popular-body {
+  height: auto;
+}
+
+.podwise-home-popular-rail {
+  position: relative;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  margin-inline: -24px;
+  overscroll-behavior-inline: contain;
+  padding: 0 20px 6px;
+  scrollbar-width: none;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-left: 20px;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+.podwise-home-popular-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.podwise-home-popular-podcast-rail {
+  height: 190px;
+}
+
+.podwise-home-popular-video-rail {
+  height: 94px;
+}
+
+.podwise-home-popular-column {
+  width: 576px;
+  display: flex;
+  flex: 0 0 576px;
+  flex-direction: column;
+  gap: 8px;
+  scroll-snap-align: start;
+}
+
+.podwise-home-popular-video-rail > .podwise-home-popular-card {
+  flex: 0 0 576px;
+  scroll-snap-align: start;
+}
+
+.podwise-home-popular-card {
+  position: relative;
+  width: 576px;
+  height: 88px;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.podwise-home-popular-cover {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.podwise-home-popular-cover > img:first-child,
+.podwise-home-popular-cover > span:first-child {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  object-fit: contain;
+  background: var(--surface-muted);
+  color: var(--accent-primary);
+  font-size: 20px;
+}
+
+.podwise-home-popular-cover .podwise-home-popular-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--surface-canvas);
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgb(35 31 42 / 12%);
+}
+
+.podwise-home-popular-copy {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  padding-right: 24px;
+}
+
+.podwise-home-popular-copy h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.podwise-home-popular-copy small {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podwise-home-popular-copy small svg {
+  flex: 0 0 auto;
+}
+
+.podwise-home-popular-divider {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block: 4px;
+  color: var(--border-subtle);
+}
+
+.podwise-home-popular-divider span {
+  height: 2px;
+  flex: 1;
+  background: var(--surface-muted);
+}
+
+.podwise-home-popular-podcasts {
+  margin-top: 40px;
+}
+
+.podwise-home-popular-podcasts > header {
+  height: 28px;
+}
+
+.podwise-home-popular-podcasts > header a {
+  min-height: 28px;
+}
+
+.podwise-home-popular-podcasts > header h2 {
+  font-weight: 400;
+}
+
+.podwise-home-popular-podcast-list {
+  height: 188px;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  overflow-x: auto;
+  margin-inline: -24px;
+  overscroll-behavior-inline: contain;
+  padding-inline: 20px;
+  scrollbar-width: none;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-left: 20px;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+.podwise-home-popular-podcast-list::-webkit-scrollbar {
+  display: none;
+}
+
+.podwise-home-popular-podcast-list > a {
+  position: relative;
+  width: 128px;
+  box-sizing: content-box;
+  display: flex;
+  flex: 0 0 128px;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 4px;
+  padding: 4px;
+  scroll-snap-align: start;
+}
+
+.podwise-home-popular-podcast-list img,
+.podwise-home-popular-podcast-list a > span {
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--surface-muted);
+  color: var(--accent-primary);
+  font-size: 28px;
+}
+
+.podwise-home-popular-podcast-list h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 4px 0 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  padding-right: 20px;
+}
+
+.podwise-home-latest {
+  margin-top: 40px;
+}
+
+.podwise-home-latest > header {
+  height: 28px;
+}
+
+.podwise-home-latest > header a {
+  min-height: 28px;
+}
+
+.podwise-home-latest > header h2 {
+  font-weight: 400;
+}
+
+.podwise-home-latest-rail {
+  height: 190px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  margin-inline: -24px;
+  overscroll-behavior-inline: contain;
+  padding: 0 20px 6px;
+  scrollbar-width: none;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-left: 20px;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+.podwise-home-latest-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.podwise-home-latest-column {
+  width: 576px;
+  display: flex;
+  flex: 0 0 576px;
+  flex-direction: column;
+  gap: 8px;
+  scroll-snap-align: start;
+}
+
+.podwise-home-update-rail,
+.podwise-home-recommendation-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 576px;
+  grid-template-rows: repeat(3, 88px);
+  gap: 8px;
+  overflow-x: auto;
+  margin-left: -4px;
+  overscroll-behavior-inline: contain;
+  padding-left: 0;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+.podwise-home-recommendation-rail {
+  height: 286px;
+}
+
+.podwise-home-update-rail::-webkit-scrollbar,
+.podwise-home-recommendation-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.podwise-home-update-rail > a,
+.podwise-home-recommendation-rail > a {
+  position: relative;
+  width: 576px;
+  height: 88px;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  padding: 4px;
+  scroll-snap-align: start;
+}
+
+.podwise-home-update-rail img,
+.podwise-home-update-placeholder,
+.podwise-home-recommendation-rail img,
+.podwise-home-recommendation-placeholder {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--surface-muted);
+  color: var(--accent-primary);
+  font-size: 20px;
+}
+
+.podwise-home-update-rail > a > div,
+.podwise-home-recommendation-rail > a > div {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+}
+
+.podwise-home-update-rail h3,
+.podwise-home-recommendation-rail h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.podwise-home-update-rail small,
+.podwise-home-recommendation-rail small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podwise-home-recommendation-rail small {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.podwise-home-update-rail small svg,
+.podwise-home-recommendation-rail small svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .podwise-home-for-you .podwise-home-static-heading h2 {
+    font-size: 18px;
+  }
+
+  .podwise-home-popular-episodes > header,
+  .podwise-home-popular-podcasts > header,
+  .podwise-home-latest > header {
+    margin-inline: 8px;
+  }
+
+  .podwise-home-popular-episodes > header h2,
+  .podwise-home-popular-podcasts > header h2,
+  .podwise-home-latest > header h2 {
+    font-size: 18px;
+  }
+
+  .podwise-home-popular-rail {
+    margin-inline: -24px;
+  }
+
+  .podwise-home-popular-body {
+    margin-inline: 8px;
+  }
+
+  .podwise-home-popular-podcast-list {
+    height: 172px;
+    gap: 8px;
+    margin-inline: -16px;
+  }
+
+  .podwise-home-popular-podcast-list > a {
+    width: 112px;
+    flex-basis: 112px;
+  }
+
+  .podwise-home-popular-podcast-list img,
+  .podwise-home-popular-podcast-list a > span {
+    width: 112px;
+    height: 112px;
+  }
+
+  .podwise-home-latest-rail {
+    margin-inline: -16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .podwise-home-updates,
+  .podwise-home-for-you,
+  .podwise-home-popular-episodes,
+  .podwise-home-popular-podcasts,
+  .podwise-home-latest {
+    margin-top: 40px;
+  }
+
+  .podwise-home-popular-episodes > header,
+  .podwise-home-popular-podcasts > header,
+  .podwise-home-latest > header {
+    margin-inline: 0;
+  }
+
+  .podwise-home-popular-rail {
+    margin-inline: -16px;
+    padding-inline: 12px;
+    scroll-padding-left: 12px;
+  }
+
+  .podwise-home-popular-body {
+    margin-inline: 0;
+  }
+
+  .podwise-home-popular-podcast-list {
+    margin-inline: -16px;
+    padding-inline: 12px;
+    scroll-padding-left: 12px;
+  }
+
+  .podwise-home-popular-podcast-list > a {
+    height: auto;
+  }
+
+  .podwise-home-latest-rail {
+    margin-inline: -16px;
+    padding-inline: 12px;
+    scroll-padding-left: 12px;
+  }
+
+  .podwise-home-latest-column {
+    width: 312px;
+    flex-basis: 312px;
+  }
+
+  .podwise-home-popular-column,
+  .podwise-home-popular-video-rail > .podwise-home-popular-card,
+  .podwise-home-popular-card {
+    width: 312px;
+  }
+
+  .podwise-home-popular-column,
+  .podwise-home-popular-video-rail > .podwise-home-popular-card {
+    flex-basis: 312px;
+  }
+
+  .podwise-home-update-rail,
+  .podwise-home-recommendation-rail {
+    grid-auto-columns: 312px;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+
+  .podwise-home-update-rail > a,
+  .podwise-home-recommendation-rail > a {
+    width: 312px;
+  }
+}
+
+@media (max-width: 360px) {
+  .podwise-home-update-rail,
+  .podwise-home-recommendation-rail {
+    grid-auto-columns: 256px;
+  }
+
+  .podwise-home-update-rail > a,
+  .podwise-home-recommendation-rail > a {
+    width: 256px;
+  }
+
+  .podwise-home-popular-column,
+  .podwise-home-popular-video-rail > .podwise-home-popular-card,
+  .podwise-home-popular-card {
+    width: 256px;
+  }
+
+  .podwise-home-popular-column,
+  .podwise-home-popular-video-rail > .podwise-home-popular-card {
+    flex-basis: 256px;
+  }
+
+  .podwise-home-latest-column {
+    width: 256px;
+    flex-basis: 256px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podwise-home-update-rail,
+  .podwise-home-recommendation-rail,
+  .podwise-home-popular-rail,
+  .podwise-home-popular-podcast-list,
+  .podwise-home-latest-rail {
+    scroll-behavior: auto;
+  }
+}

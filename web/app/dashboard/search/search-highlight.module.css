@@ -1,0 +1,10 @@
+/* Podwise search titles/excerpts, measured in both themes on 2026-10-01.
+ * Marked prose uses the primary ink, including inside a muted excerpt. */
+.match {
+  border-radius: 2px;
+  padding: 0;
+  background: oklch(.945 .129 101.54);
+  color: var(--text-primary);
+  font-style: normal;
+}
+:global(html[data-theme="dark"]) .match { background: oklch(.476 .114 61.907); }

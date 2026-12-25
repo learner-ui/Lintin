@@ -1,0 +1,20 @@
+/* Player-specific touch targets live here; shared gesture defaults stay in touch-interactions.css. */
+body:has(.player-drawer) {
+  overflow: hidden;
+}
+
+.player-drawer,
+.drawer-queue {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .global-player .compact-player-title,
+  .player-drawer .queue-now-card,
+  .player-drawer .queue-drag-handle {
+    min-height: 44px;
+  }
+
+}

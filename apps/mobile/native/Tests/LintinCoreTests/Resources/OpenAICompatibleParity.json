@@ -1,0 +1,820 @@
+{
+ "source": "podcast_news_lab.ai_provider (desktop) via httpx.MockTransport",
+ "cases": [
+  {
+   "name": "auto-falls-back-to-chat",
+   "mode": "auto",
+   "effort": "default",
+   "call": "json",
+   "script": [
+    [
+     404,
+     "json",
+     {
+      "error": "no"
+     }
+    ],
+    [
+     200,
+     "json",
+     {
+      "id": "chatcmpl-1",
+      "choices": [
+       {
+        "message": {
+         "role": "assistant",
+         "content": "{\"a\": 1}"
+        }
+       }
+      ]
+     }
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/responses",
+     "body": {
+      "model": "fixture-model",
+      "instructions": "SYSTEM",
+      "input": "USER",
+      "store": false,
+      "text": {
+       "format": {
+        "type": "json_object"
+       }
+      }
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "result": {
+    "text": "{\"a\": 1}",
+    "mode": "chat_completions",
+    "id": "chatcmpl-1"
+   },
+   "deltas": []
+  },
+  {
+   "name": "responses-compat-retry",
+   "mode": "responses",
+   "effort": "high",
+   "call": "json",
+   "script": [
+    [
+     400,
+     "json",
+     {
+      "error": "bad"
+     }
+    ],
+    [
+     200,
+     "json",
+     {
+      "id": "resp-1",
+      "output_text": "{\"b\": 2}"
+     }
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/responses",
+     "body": {
+      "model": "fixture-model",
+      "instructions": "SYSTEM",
+      "input": "USER",
+      "store": false,
+      "reasoning": {
+       "effort": "high"
+      },
+      "text": {
+       "format": {
+        "type": "json_object"
+       }
+      }
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/v1/responses",
+     "body": {
+      "model": "fixture-model",
+      "instructions": "SYSTEM",
+      "input": "USER",
+      "store": false
+     }
+    }
+   ],
+   "result": {
+    "text": "{\"b\": 2}",
+    "mode": "responses",
+    "id": "resp-1"
+   },
+   "deltas": []
+  },
+  {
+   "name": "chat-compat-retry-list-content",
+   "mode": "chat_completions",
+   "effort": "low",
+   "call": "json",
+   "script": [
+    [
+     422,
+     "json",
+     {
+      "error": "bad"
+     }
+    ],
+    [
+     200,
+     "json",
+     {
+      "id": "c2",
+      "choices": [
+       {
+        "message": {
+         "content": [
+          {
+           "type": "text",
+           "text": "{\"c\""
+          },
+          {
+           "type": "text",
+           "text": ": 3}"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "reasoning_effort": "low",
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ]
+     }
+    }
+   ],
+   "result": {
+    "text": "{\"c\": 3}",
+    "mode": "chat_completions",
+    "id": "c2"
+   },
+   "deltas": []
+  },
+  {
+   "name": "chat-empty-then-content",
+   "mode": "chat_completions",
+   "effort": "default",
+   "call": "json",
+   "script": [
+    [
+     200,
+     "json",
+     {
+      "choices": [
+       {
+        "message": {
+         "content": "  "
+        }
+       }
+      ]
+     }
+    ],
+    [
+     200,
+     "json",
+     {
+      "id": "chatcmpl-1",
+      "choices": [
+       {
+        "message": {
+         "role": "assistant",
+         "content": "{\"a\": 1}"
+        }
+       }
+      ]
+     }
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "result": {
+    "text": "{\"a\": 1}",
+    "mode": "chat_completions",
+    "id": "chatcmpl-1"
+   },
+   "deltas": []
+  },
+  {
+   "name": "responses-output-array",
+   "mode": "auto",
+   "effort": "medium",
+   "call": "json",
+   "script": [
+    [
+     200,
+     "json",
+     {
+      "id": "r3",
+      "output": [
+       {
+        "type": "reasoning"
+       },
+       {
+        "type": "message",
+        "content": [
+         {
+          "type": "output_text",
+          "text": "{\"d\":"
+         },
+         {
+          "type": "text",
+          "text": " 4}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/responses",
+     "body": {
+      "model": "fixture-model",
+      "instructions": "SYSTEM",
+      "input": "USER",
+      "store": false,
+      "reasoning": {
+       "effort": "medium"
+      },
+      "text": {
+       "format": {
+        "type": "json_object"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "text": "{\"d\": 4}",
+    "mode": "responses",
+    "id": "r3"
+   },
+   "deltas": []
+  },
+  {
+   "name": "auto-stream-falls-back-to-chat",
+   "mode": "auto",
+   "effort": "default",
+   "call": "stream",
+   "script": [
+    [
+     404,
+     "json",
+     {
+      "error": "no"
+     }
+    ],
+    [
+     200,
+     "sse",
+     [
+      {
+       "id": "s1",
+       "choices": [
+        {
+         "delta": {
+          "content": "你好"
+         }
+        }
+       ]
+      },
+      {
+       "choices": [
+        {
+         "delta": {
+          "content": "，世界"
+         },
+         "finish_reason": "stop"
+        }
+       ]
+      },
+      {
+       "choices": [],
+       "usage": {
+        "prompt_tokens": 5,
+        "completion_tokens": 2,
+        "total_tokens": 7
+       }
+      },
+      "[DONE]"
+     ]
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/responses",
+     "body": {
+      "model": "fixture-model",
+      "instructions": "SYSTEM",
+      "input": "USER",
+      "store": false,
+      "stream": true
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "stream": true,
+      "stream_options": {
+       "include_usage": true
+      }
+     }
+    }
+   ],
+   "result": {
+    "text": "你好，世界",
+    "mode": "chat_completions_stream",
+    "id": "s1"
+   },
+   "deltas": [
+    "你好",
+    "，世界"
+   ]
+  },
+  {
+   "name": "responses-stream",
+   "mode": "responses",
+   "effort": "high",
+   "call": "stream",
+   "script": [
+    [
+     200,
+     "sse",
+     [
+      {
+       "type": "response.created",
+       "response": {
+        "id": "rs1"
+       }
+      },
+      {
+       "type": "response.output_text.delta",
+       "delta": "Hello"
+      },
+      {
+       "type": "response.output_text.delta",
+       "delta": " there"
+      },
+      {
+       "type": "response.completed",
+       "response": {
+        "id": "rs1",
+        "usage": {
+         "input_tokens": 3,
+         "output_tokens": 2,
+         "total_tokens": 5
+        }
+       }
+      }
+     ]
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/responses",
+     "body": {
+      "model": "fixture-model",
+      "instructions": "SYSTEM",
+      "input": "USER",
+      "store": false,
+      "stream": true,
+      "reasoning": {
+       "effort": "high"
+      }
+     }
+    }
+   ],
+   "result": {
+    "text": "Hello there",
+    "mode": "responses_stream",
+    "id": "rs1"
+   },
+   "deltas": [
+    "Hello",
+    " there"
+   ]
+  },
+  {
+   "name": "chat-stream-compat-retry",
+   "mode": "chat_completions",
+   "effort": "high",
+   "call": "stream",
+   "script": [
+    [
+     400,
+     "json",
+     {
+      "error": "bad"
+     }
+    ],
+    [
+     200,
+     "sse",
+     [
+      {
+       "choices": [
+        {
+         "delta": {
+          "content": "ok"
+         },
+         "finish_reason": "stop"
+        }
+       ]
+      },
+      "[DONE]"
+     ]
+    ]
+   ],
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "reasoning_effort": "high",
+      "stream": true,
+      "stream_options": {
+       "include_usage": true
+      }
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "body": {
+      "model": "fixture-model",
+      "messages": [
+       {
+        "role": "system",
+        "content": "SYSTEM"
+       },
+       {
+        "role": "user",
+        "content": "USER"
+       }
+      ],
+      "stream": true
+     }
+    }
+   ],
+   "result": {
+    "text": "ok",
+    "mode": "chat_completions_stream",
+    "id": null
+   },
+   "deltas": [
+    "ok"
+   ]
+  },
+  {
+   "name": "models",
+   "mode": "auto",
+   "effort": "default",
+   "call": "models",
+   "script": [
+    [
+     200,
+     "json",
+     {
+      "data": [
+       {
+        "id": "b-model"
+       },
+       {
+        "id": "a-model"
+       },
+       {
+        "id": "b-model"
+       },
+       {
+        "x": 1
+       }
+      ]
+     }
+    ]
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/v1/models",
+     "body": null
+    }
+   ],
+   "result": {
+    "models": [
+     "a-model",
+     "b-model"
+    ]
+   },
+   "deltas": []
+  }
+ ],
+ "extraction": [
+  {
+   "input": "{\"a\":1}",
+   "output": {
+    "a": 1
+   }
+  },
+  {
+   "input": "```json\n{\"a\": {\"b\": [1, 2]}}\n```",
+   "output": {
+    "a": {
+     "b": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "input": "Here you go:\n{\"x\": \"}\"} trailing",
+   "output": {
+    "x": "}"
+   }
+  },
+  {
+   "input": "﻿  {\"k\": \"v\"}  ",
+   "output": {
+    "k": "v"
+   }
+  },
+  {
+   "input": "[{\"a\": 1}]",
+   "error": "Model response must be a JSON object"
+  },
+  {
+   "input": "prefix {broken {\"ok\": true} suffix",
+   "error": "Model did not return a valid JSON object"
+  },
+  {
+   "input": "{\"a\": \"esc \\\" }\"}",
+   "output": {
+    "a": "esc \" }"
+   }
+  },
+  {
+   "input": "no json here",
+   "error": "Model did not return a valid JSON object"
+  },
+  {
+   "input": "",
+   "error": "Model did not return a JSON object"
+  },
+  {
+   "input": "```\n{\"fenced\": 1}\n``` and {\"later\": 2}",
+   "output": {
+    "fenced": 1
+   }
+  },
+  {
+   "input": "{\"outer\": {\"inner\": 1}} {\"second\": 2}",
+   "output": {
+    "outer": {
+     "inner": 1
+    }
+   }
+  },
+  {
+   "input": "中文前缀 {\"键\": \"值\"}",
+   "output": {
+    "键": "值"
+   }
+  }
+ ],
+ "urls": [
+  [
+   "https://api.example.com/v1",
+   "https://api.example.com/v1"
+  ],
+  [
+   "https://api.example.com/v1/",
+   "https://api.example.com/v1"
+  ],
+  [
+   "https://api.example.com/v1/chat/completions",
+   "https://api.example.com/v1"
+  ],
+  [
+   "https://api.example.com/v1/responses",
+   "https://api.example.com/v1"
+  ],
+  [
+   "https://api.example.com/v1/models/",
+   "https://api.example.com/v1"
+  ],
+  [
+   "http://192.168.1.20:8317/v1",
+   "http://192.168.1.20:8317/v1"
+  ],
+  [
+   "http://10.0.0.5:8317/v1/chat/completions",
+   "http://10.0.0.5:8317/v1"
+  ],
+  [
+   "http://172.16.3.4/v1",
+   "http://172.16.3.4/v1"
+  ],
+  [
+   "http://172.32.0.1/v1",
+   null
+  ],
+  [
+   "http://127.0.0.1:8317/v1",
+   "http://127.0.0.1:8317/v1"
+  ],
+  [
+   "http://localhost:8317/v1",
+   "http://localhost:8317/v1"
+  ],
+  [
+   "http://[::1]:8317/v1",
+   "http://[::1]:8317/v1"
+  ],
+  [
+   "http://[fd12::1]:8317/v1",
+   "http://[fd12::1]:8317/v1"
+  ],
+  [
+   "http://example.com/v1",
+   null
+  ],
+  [
+   "http://8.8.8.8/v1",
+   null
+  ],
+  [
+   "ftp://example.com/v1",
+   null
+  ],
+  [
+   "https://user:pw@example.com/v1",
+   null
+  ],
+  [
+   "https://example.com/v1?x=1",
+   null
+  ],
+  [
+   "https://example.com/v1#f",
+   null
+  ],
+  [
+   "https://example.com",
+   "https://example.com"
+  ],
+  [
+   "  https://example.com/v1  ",
+   "https://example.com/v1"
+  ],
+  [
+   "https://EXAMPLE.com/V1",
+   "https://EXAMPLE.com/V1"
+  ],
+  [
+   "http://192.168.1.20",
+   "http://192.168.1.20"
+  ],
+  [
+   "http://169.254.1.1/v1",
+   null
+  ],
+  [
+   "",
+   null
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+.action-notice {
+  position: fixed;
+  z-index: 105;
+  top: 32px;
+  left: 50%;
+  width: min(356px, calc(100vw - 32px));
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-paper);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 19.5px;
+  transform: translateX(-50%);
+  animation: action-notice-enter 400ms ease both;
+}
+
+.action-notice[data-state="closed"] {
+  animation: action-notice-exit 400ms ease forwards;
+}
+
+@keyframes action-notice-enter {
+  from { opacity: 0; transform: translate(-50%, -100%); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes action-notice-exit {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, -100%); }
+}
+
+
+.action-notice { display: flex; align-items: center; gap: 6px; pointer-events: none; }
+.action-notice-icon {
+  display: flex;
+  align-items: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-left: -3px;
+  margin-right: 4px;
+}
+.action-notice-icon svg { flex: 0 0 20px; margin-left: -1px; }
+.action-notice > span:last-child { font-weight: 500; }
+@media (max-width: 639px) { .action-notice { top: 20px; width: calc(100vw - 32px); } }
+@media (prefers-reduced-motion: reduce) { .action-notice { animation: none; } }

@@ -1,0 +1,85 @@
+.developer-settings { display: grid; gap: 16px; }
+.developer-settings .developer-provider-tabs { margin: 0; }
+.developer-settings .settings-panel { box-shadow: none; }
+.developer-settings .eyebrow { display: none; }
+.developer-settings .ai-settings-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.developer-settings .ai-settings-heading h2, .developer-settings .asr-section-heading h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.developer-settings .ai-settings-heading > div:first-child { flex: 1; }
+.developer-settings .provider-create-actions { width: auto; gap: 8px; }
+.developer-settings .provider-create-actions .add-provider-button { width: auto; flex: initial; min-height: 36px; padding: 6px 12px; font-size: 13px; border: 1px solid var(--border-subtle); background: var(--surface-paper); color: var(--text-primary); }
+.developer-service-picker { display: grid; gap: 8px; min-width: 0; }
+.developer-service-picker > span { font-size: 14px; font-weight: 500; }
+.developer-service-picker select { width: 100%; min-width: 0; height: 40px; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 8px 12px; background: var(--surface-paper); color: var(--text-primary); font: inherit; font-size: 14px; text-overflow: ellipsis; }
+.developer-service-picker small { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.developer-add-service { position: relative; font-size: 13px; }
+.developer-add-service summary { list-style: none; cursor: pointer; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 8px 12px; }
+.developer-add-service summary::-webkit-details-marker { display: none; }
+.developer-add-service > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; width: 220px; padding: 4px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-paper); box-shadow: 0 4px 12px #0001; }
+.developer-add-service button { padding: 8px 12px; border: 0; border-radius: 4px; text-align: left; background: transparent; color: var(--text-primary); cursor: pointer; }
+.developer-add-service button:hover { background: var(--surface-muted); }
+.developer-field-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.developer-model-field { display: grid; align-content: start; gap: 6px; min-width: 0; font-size: 13px; }
+.developer-field-heading button { padding: 3px 8px; border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); background: var(--surface-paper); font-size: 12px; cursor: pointer; }
+.developer-field-heading button:disabled { opacity: .5; cursor: not-allowed; }
+.developer-active-status { color: var(--text-secondary); font-size: 12px; font-weight: 400; line-height: 20px; white-space: nowrap; }
+.developer-settings .developer-name-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.developer-settings .developer-name-heading > label { min-width: 0; color: var(--text-primary); font-size: 13px; cursor: text; }
+.developer-settings .developer-name-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.developer-settings .developer-name-field { grid-area: name; }
+.developer-settings .developer-url-field { grid-area: url; }
+.developer-settings .developer-key-field { grid-area: key; }
+.developer-settings .developer-model-field { grid-area: model; }
+.developer-settings .ai-settings-card > .ai-form-grid { grid-template-areas: "name url" "model key"; }
+.developer-secondary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 400px); gap: 12px; margin-top: 12px; }
+.developer-secondary-actions button { min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--text-primary); background: var(--surface-paper); cursor: pointer; font-size: 13px; line-height: 20px; font-weight: 500; }
+.developer-secondary-actions .danger-button { color: #b13b3b; }
+.developer-secondary-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.developer-test-note { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 18px; }
+.developer-settings .developer-select { width: 100%; min-width: 0; }
+.developer-select .library-select-trigger { grid-template-columns: minmax(0,1fr) 16px; background: var(--surface-paper); }
+.developer-select .library-select-trigger:disabled { cursor: not-allowed; opacity: .5; }
+.settings-select-options [role="option"] > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-select-options[data-side="top"][data-state="open"] { animation-name: settings-select-up-in; }
+.settings-select-options[data-side="top"][data-state="closed"] { animation-name: settings-select-up-out; }
+@keyframes settings-select-up-in { from { opacity: 0; transform: translateY(2px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes settings-select-up-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(2px) scale(.98); } }
+.developer-settings .provider-edit-heading { padding-top: 16px; border-top: 1px solid var(--border-subtle); align-items: center; }
+.developer-settings .provider-edit-heading h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
+.developer-settings .enable-switch { border: 0; padding: 0; background: transparent; font-size: 12px; }
+.developer-settings .ai-form-grid { gap: 16px; }
+.developer-settings .ai-form-grid label { min-width: 0; font-size: 13px; color: var(--text-primary); }
+.developer-settings .ai-form-grid small { color: var(--text-secondary); font-size: 12px; line-height: 18px; }
+.developer-settings .ai-form-grid input, .developer-settings .ai-form-grid select { font-size: 14px; padding: 8px 12px; }
+.developer-settings .ai-form-actions { display: flex; gap: 8px; border-top: 1px solid var(--border-subtle); padding-top: 16px; }
+.developer-settings .ai-form-actions button { width: auto; min-height: 40px; padding: 8px 12px; border-radius: 6px; font-size: 13px; line-height: 20px; font-weight: 500; }
+.developer-settings .ai-form-actions .primary-button { background: var(--text-primary); color: var(--surface-paper); }
+.developer-disclosure { border-top: 1px solid var(--border-subtle); padding-top: 12px; }
+.developer-disclosure > summary { width: fit-content; cursor: pointer; color: var(--text-secondary); font-size: 13px; line-height: 24px; }
+.developer-disclosure[open] > summary { margin-bottom: 12px; }
+.developer-settings .ai-safety-note { border: 0; padding: 0; background: transparent; }
+.developer-settings .ai-safety-note strong { display: none; }
+.developer-settings .ai-safety-note p { margin: 0; font-size: 12px; line-height: 20px; }
+.developer-settings .asr-section-heading p { margin-top: 4px; font-size: 12px; line-height: 20px; }
+.developer-settings .asr-provider-overview { display: grid; gap: 16px; }
+.developer-settings .asr-task-boundary { margin: 0; }
+.developer-settings .asr-capabilities { grid-column: 1 / -1; }
+.developer-settings .asr-profile-editor .provider-edit-heading { padding-top: 0; border-top: 0; }
+.developer-settings select:focus-visible, .developer-disclosure summary:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .developer-settings .provider-create-actions { width: 100%; }
+  .developer-settings .ai-form-grid { grid-template-columns: minmax(0,1fr); }
+  .developer-settings .ai-settings-card > .ai-form-grid { grid-template-areas: "name" "url" "key" "model"; }
+  .developer-secondary-actions { width: 100%; }
+  .developer-settings .ai-form-actions button { flex: 1 1 calc(50% - 8px); }
+  .developer-settings .ai-form-actions .primary-button { flex-basis: 100%; }
+  .developer-settings .asr-profile-controls { justify-content: flex-start; }
+}
+
+.developer-settings .ai-settings-heading, .developer-settings .provider-edit-heading { text-align: left; }
+.developer-settings .developer-disclosure .ai-form-actions { border: 0; padding-top: 0; }
+@media (max-width: 600px) {
+  .developer-settings .ai-settings-heading { flex-direction: row; align-items: center; }
+  .developer-settings .ai-settings-heading > div:first-child { width: 100%; }
+  .developer-settings .provider-edit-heading { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .developer-settings .provider-edit-heading > div { min-width: 0; }
+}

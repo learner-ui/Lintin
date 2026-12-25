@@ -1,0 +1,9 @@
+.native-queue { margin-block: 16px; border-block: 1px solid var(--line); }
+.native-queue summary { padding: 12px 0; cursor: pointer; }
+.native-queue ol { margin: 0; padding: 0; list-style: none; }
+.native-queue li { display: flex; align-items: center; gap: 8px; padding-block: 8px; }
+.native-queue button { min-height: 40px; border: 0; border-radius: var(--radius-control); color: var(--ink); background: var(--surface-muted); padding: 8px; }
+.native-queue .native-queue-title { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; background: transparent; }
+.native-queue small { display: block; color: var(--muted); }
+.native-queue button:disabled { opacity: .5; }
+.native-player-controls { flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,6 @@
+.legalDocument { max-width: 720px; margin: 0 auto; padding: 40px 24px; color: var(--text-primary); line-height: 1.8; }
+.legalDocument h1 { margin: 24px 0; font-size: 26px; font-weight: 650; }
+.legalDocument h2 { margin-top: 28px; font-size: 18px; font-weight: 600; }
+.legalDocument p { margin: 12px 0; }
+.legalDocument a { text-decoration: underline; text-underline-offset: 3px; }
+.legalDocument footer { margin-top: 40px; color: var(--text-secondary); font-size: 12px; }

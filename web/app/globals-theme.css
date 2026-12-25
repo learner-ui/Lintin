@@ -1,0 +1,34 @@
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .topbar:not(.dashboard-topbar) { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+html[data-theme="dark"] .main-stage:not(:has(.episode-topbar)):not(:has(.podcast-detail-topbar)) > .dashboard-scroll-scrim,
+html[data-theme="dark"] .library-scrollarea > .dashboard-scroll-scrim {
+  background: color-mix(in srgb, var(--surface-muted) 70%, transparent);
+}
+html[data-theme="dark"] .profile-chip,
+html[data-theme="dark"] .language-switch,
+html[data-theme="dark"] .ghost-button,
+html[data-theme="dark"] .episode-actions button,
+html[data-theme="dark"] .episode-actions a,
+html[data-theme="dark"] .main-search,
+html[data-theme="dark"] .small-search,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .tool-card input,
+html[data-theme="dark"] .tool-card textarea,
+html[data-theme="dark"] .podcast-mindmap-outline,
+html[data-theme="dark"] .ask-hero form { background: var(--surface-strong); color: var(--ink); }
+html[data-theme="dark"] .podcast-mindmap-outline,
+.mindmap-fullscreen .podcast-mindmap-outline { --mindmap-outline-background: var(--surface-strong); }
+html[data-theme="dark"] .hero-panel,
+html[data-theme="dark"] .episode-hero,
+html[data-theme="dark"] .ask-hero { background: #29232d; border-color: var(--line); }
+html[data-theme="dark"] .hero-copy p { color: var(--muted); }
+html[data-theme="dark"] .placeholder,
+html[data-theme="dark"] .episode-main-cover,
+html[data-theme="dark"] .mindmap,
+html[data-theme="dark"] .drop-zone { background: var(--surface-strong); }
+html[data-theme="dark"] .podcast-mindmap-stage,
+html[data-theme="dark"] .mindmap-loading { background: var(--surface); }
+html[data-theme="dark"] .podcast-mindmap-graph me-main > me-wrapper > me-parent > me-tpc,
+html[data-theme="dark"] .podcast-mindmap-graph me-children me-tpc { color: var(--ink) !important; }
+html[data-theme="dark"] .ai-review-panel { background: #30291c; }
+html[data-theme="dark"] .qa-answer { background: #2b2825; }

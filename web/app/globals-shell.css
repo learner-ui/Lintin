@@ -1,0 +1,53 @@
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: var(--app-sidebar-width) minmax(0, 1fr); }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--app-sidebar-width); padding: 23px 18px 18px; background: #fbf9f5; border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 30; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 12px 24px; font-family: "Maple Mono NF CN", "PingFang SC", monospace; font-size: 27px; font-weight: 700; }
+.brand-mark { width: 34px; height: 34px; border-radius: 0; display: block; background: transparent; object-fit: contain; box-shadow: none; }
+.side-nav { display: grid; gap: 6px; }
+.library-mini-nav { display: grid; gap: 2px; margin: 10px 12px 0 48px; padding-left: 10px; border-left: 1px solid var(--line); }
+.library-mini-nav a { padding: 5px 0; color: var(--muted); font-size: 11px; }
+.library-mini-nav a:hover, .library-mini-nav a.active { color: var(--purple-dark); font-weight: 750; }
+.nav-item { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 12px; color: #6d6771; font-weight: 650; }
+.nav-item:hover { background: #f1ece5; color: var(--ink); }
+.nav-item.active { background: var(--purple-soft); color: var(--purple-dark); }
+.nav-icon { width: 22px; font-size: 19px; text-align: center; }
+.sidebar-spacer { flex: 1; }
+.sidebar-help { margin: 0 12px 8px; color: var(--muted); font-size: 12px; }
+.sidebar-help:hover { color: var(--purple-dark); }
+.theme-switch { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 8px 7px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.theme-switch button { border: 0; border-radius: 7px; padding: 5px; background: transparent; color: var(--muted); cursor: pointer; }
+.theme-switch button.active { background: var(--purple-soft); color: var(--purple-dark); }
+.profile-chip { border: 1px solid var(--line); background: white; border-radius: 13px; padding: 10px; display: flex; gap: 10px; align-items: center; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #28232d; color: white; font-weight: 800; }
+.profile-chip > span:last-child { display: grid; gap: 2px; font-size: 12px; }
+.profile-chip small { width: fit-content; padding: 1px 5px; border-radius: 5px; background: #def0a1; color: #36580e; font-size: 9px; }
+.main-stage { position: relative; grid-column: 2; min-width: 0; }
+.topbar { height: 68px; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: rgba(255, 253, 249, 0.94); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); }
+.topbar > div { display: flex; align-items: center; gap: 16px; }
+.topbar-note { color: var(--muted); font-size: 12px; }
+.episode-topbar { position: fixed; z-index: 40; top: 0; right: 0; left: var(--app-sidebar-width); width: auto; pointer-events: none; }
+.episode-topbar-scrim { position: absolute; z-index: 0; inset: 0 0 auto; height: 0; overflow: hidden; pointer-events: none; background: color-mix(in srgb, var(--surface-paper) 65%, transparent); backdrop-filter: blur(24px) saturate(1.5); transition: height .15s cubic-bezier(.4, 0, .2, 1); }
+.episode-topbar-scrim.is-compact { height: 48px; }
+.episode-topbar-scrim.is-compact.is-toolbar-docked { height: 137px; }
+.episode-topbar-back, .episode-topbar-context, .episode-topbar .topbar-actions { position: relative; z-index: 1; }
+.episode-topbar .topbar-actions { margin-left: auto; }
+.episode-topbar button, .episode-topbar a { pointer-events: auto; }
+.episode-topbar-context { min-width: 0; height: 48px; flex: 1 1 auto; display: flex; align-items: center; gap: 6px; overflow: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .16s ease-out, transform .16s ease-out; }
+.episode-topbar-context.is-compact { opacity: 1; transform: translateY(0); }
+.episode-topbar-context img, .episode-topbar-context-cover { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 4px; object-fit: cover; }
+.episode-topbar-context-cover { display: grid; place-items: center; background: var(--purple-soft); color: var(--purple-dark); font-size: 9px; }
+.episode-topbar-context > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 14px; }
+.episode-go-top { opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .16s ease-out, transform .16s ease-out; }
+.episode-go-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.language-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.language-switch button { min-width: 42px; border: 0; border-radius: 7px; padding: 6px 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 750; }
+.language-switch button.active { background: var(--purple-soft); color: var(--purple-dark); }
+.topbar-icon { position: relative; min-width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.topbar-icon span { position: absolute; right: -5px; top: -6px; min-width: 17px; height: 17px; display: grid; place-items: center; padding: 0 4px; border-radius: 999px; background: var(--purple); color: white; font-size: 9px; }
+.ghost-button, .episode-actions button, .episode-actions a { border: 1px solid var(--line); background: white; border-radius: 10px; padding: 9px 13px; cursor: pointer; font-weight: 650; }
+@media (hover: hover) and (pointer: fine) {
+  .ghost-button:hover, .episode-actions button:hover, .episode-actions a:hover { border-color: #cdbff0; background: #faf7ff; }
+}
+.quality-pill, .quality-pass, .ready-badge { border-radius: 999px; color: var(--green); background: #e6f6ef; padding: 6px 10px; font-size: 11px; font-weight: 800; }
+.page-frame { width: min(1220px, calc(100% - 56px)); margin: 0 auto; padding: 34px 0 110px; }
+.page-frame.episode-page-frame { width: 100%; margin: 0; padding: 0; }
+.mobile-nav { display: none; }

@@ -1,0 +1,126 @@
+.layer[data-state="open"] { animation: overlayIn 150ms ease both; }
+.layer[data-state="closed"] { pointer-events: auto; animation: overlayOut 150ms ease both; }
+.dialog[data-state="open"] { animation: dialogIn 200ms ease both; }
+.dialog[data-state="closed"] { animation: dialogOut 200ms ease both; }
+.dialog[data-read="true"] { height: 550px; }
+.dialog[data-read="true"] :global(.library-episode-control-panel) { height: 550px; }
+.dialog[data-read="true"] :global(.library-episode-control-main) { flex-basis: 476px; }
+/* The read state adds Mark Unread to the status group. Keep the action
+ * viewport in step with the extra 40px row so the final Share action remains
+ * visible instead of being clipped by the scroll container. */
+.dialog[data-read="true"] :global(.library-episode-control-actions) { height: 396px; }
+.dialog :global(.library-episode-control-group).fourRows {
+  height: 160px;
+  grid-template-rows: repeat(4, 1fr);
+}
+.dialog .fourRows button:first-child { border-radius: 6px 6px 0 0; }
+.dialog .fourRows button:last-child { border-radius: 0 0 6px 6px; }
+.processLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-paper);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: inherit;
+  border-radius: 6px;
+}
+.processLink:hover { background: var(--surface-muted); }
+.dialog :global(.library-episode-control-group button).queued { color: #8a8492; }
+@media (max-width: 1023px) {
+  .dialog[data-state="open"] { animation: sheetIn 500ms cubic-bezier(.32,.72,0,1) both; }
+  .dialog[data-state="closed"] { animation: sheetOut 500ms cubic-bezier(.32,.72,0,1) both; }
+  .layer[data-state="closed"] { animation-duration: 500ms; }
+  .layer { place-items: end center; padding: 0; }
+  .dialog { width: min(576px, 100%); min-width: 0; height: min(526px, 100dvh); }
+  .dialog[data-read="true"] { height: min(566px, 100dvh); }
+  .dialog :global(.library-episode-control-panel) { height: min(510px, calc(100dvh - 16px)); margin-top: 16px; border-radius: 10px 10px 0 0; }
+  .dialog[data-read="true"] :global(.library-episode-control-panel) { height: min(550px, calc(100dvh - 16px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer[data-state], .dialog[data-state] { animation: none; }
+  .layer[data-state="closed"] { opacity: 0; }
+}
+@media (max-height: 620px) {
+  .dialog :global(.library-episode-control-panel) { max-height: calc(100dvh - 32px); }
+  .dialog :global(.library-episode-control-main) { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .dialog :global(.library-episode-control-actions) { flex: 1 1 auto; min-height: 0; }
+}
+
+/* A library item can expose the additional Remove action only outside Inbox.
+ * Its 40px row adds one 52px (row + group gap) increment to the measured menu. */
+.dialog[data-remove="true"] { height: 562px; }
+.dialog[data-remove="true"] :global(.library-episode-control-panel) { height: 562px; }
+.dialog[data-remove="true"] :global(.library-episode-control-main) { flex-basis: 488px; }
+.dialog[data-remove="true"] :global(.library-episode-control-actions) { height: 408px; }
+.dialog[data-read="true"][data-remove="true"] { height: 602px; }
+.dialog[data-read="true"][data-remove="true"] :global(.library-episode-control-panel) { height: 602px; }
+.dialog[data-read="true"][data-remove="true"] :global(.library-episode-control-main) { flex-basis: 528px; }
+.dialog[data-read="true"][data-remove="true"] :global(.library-episode-control-actions) { height: 448px; }
+@media (max-width: 1023px) {
+  .dialog[data-remove="true"] { height: min(578px, 100dvh); }
+  .dialog[data-remove="true"] :global(.library-episode-control-panel) { height: min(562px, calc(100dvh - 16px)); }
+  .dialog[data-read="true"][data-remove="true"] { height: min(618px, 100dvh); }
+  .dialog[data-read="true"][data-remove="true"] :global(.library-episode-control-panel) { height: min(602px, calc(100dvh - 16px)); }
+}
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes overlayOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dialogIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes dialogOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.95); } }
+@keyframes sheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sheetOut { from { transform: translateY(0); } to { transform: translateY(100%); } }
+
+/* Queue uses the same identity and grouped actions, with only queue commands. */
+.dialog[data-guest="true"] { height: auto; }
+.dialog[data-guest="true"] :global(.library-episode-control-panel) { height: auto; }
+.dialog[data-guest="true"] :global(.library-episode-control-main) { flex: 0 1 auto; min-height: 0; }
+.dialog[data-guest="true"] :global(.library-episode-control-actions) { height: auto; max-height: calc(100dvh - 192px); }
+.queueDialog { height: auto; }
+.queueDialog :global(.library-episode-control-panel) { height: auto; }
+.queueDialog :global(.library-episode-control-main) { flex: 0 1 auto; min-height: 0; }
+.queueDialog :global(.library-episode-control-actions) { height: auto; max-height: calc(100dvh - 192px); }
+.queueDialog :global(.library-episode-control-group button) { font-weight: 500; }
+.queueDialog :global(footer) { flex-basis: 72px; }
+.queueDialog :global(footer button) { font-size: 14px; line-height: 20px; font-weight: 500; }
+.queueDialog :global(.library-episode-control-group button).removeFromQueue {
+  border-color: transparent;
+  background: #ff293e;
+  color: white;
+}
+.queueDialog :global(.library-episode-control-group button).removeFromQueue:hover { background: #e62538; }
+:global(html[data-theme="dark"]) .queueDialog :global(.library-episode-control-group button).removeFromQueue { background: #82181a; }
+.queueLayer { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.queueLayer[data-state] { animation: none; }
+.queueLayer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--surface-canvas) 80%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: overlayIn 200ms ease both;
+}
+.queueLayer[data-state="closed"]::before { animation-name: overlayOut; }
+.queueLayer .queueDialog { z-index: 1; }
+@media (max-width: 1023px) {
+  .queueDialog :global(.library-episode-control-panel) { height: auto; }
+  .queueLayer::before { animation-duration: 500ms; animation-timing-function: cubic-bezier(.32,.72,0,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .queueLayer::before { animation: none; }
+  .queueLayer[data-state="closed"] { opacity: 0; }
+}
+
+/* List-specific reference: 7 actions, 482px desktop / 498px mobile sheet. */
+.dialog[data-list="true"][data-remove="true"] { height: min(482px, calc(100dvh - 32px)); }
+.dialog[data-list="true"] :global(.library-episode-control-panel) { height: 100%; }
+.dialog[data-list="true"][data-remove="true"] :global(.library-episode-control-main) { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.dialog[data-list="true"][data-remove="true"] :global(.library-episode-control-actions) { height: 328px; flex: 1 1 auto; min-height: 0; }
+@media (max-width: 1023px) {
+  .dialog[data-list="true"][data-remove="true"] { height: min(498px, 100dvh); }
+  .dialog[data-list="true"] :global(.library-episode-control-panel) { height: calc(100% - 16px); }
+}

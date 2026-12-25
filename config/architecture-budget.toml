@@ -1,0 +1,605 @@
+version = 2
+
+[thresholds]
+source_warn_lines = 800
+source_fail_lines = 1200
+react_warn_lines = 500
+react_warn_hooks = 20
+router_warn_lines = 400
+css_warn_bytes = 40960
+# Keep the combined Web/iOS baseline explicit. Global collisions and names
+# reused only across isolated CSS modules have independent ceilings.
+css_duplicate_selectors = 371
+css_module_reuse = 87
+test_warn_lines = 1500
+test_fail_lines = 1500
+test_warn_bytes = 75000
+test_fail_bytes = 100000
+script_warn_lines = 800
+
+# Browser fetches outside same-origin /api/*: each one is a recorded user decision.
+[[external_fetch]]
+path = "web/lib/youtube-oembed.ts"
+target_prefix = "https://www.youtube.com/oembed?"
+reason = "The hosted server in mainland China cannot reach YouTube; the user decided (2026-10-29) that the browser reads one video's oEmbed fields for an import. Only the video URL is sent, without cookies; the server cleans the fields and keeps members' imports private."
+owner = "hosted-import"
+removal_plan = "Remove once the server reaches YouTube through an approved overseas relay (ADR 0002 option 2) and imports look videos up server-side again."
+
+[[generated]]
+path = "web/lib/generated/openapi.d.ts"
+reason = "Deterministic OpenAPI declaration output; freshness is checked separately in CI."
+
+[[legacy]]
+path = "scripts/transcript_readability.py"
+max_lines = 867
+max_bytes = 33045
+reason = "Cohesive deterministic transcript normalization, alignment, heading/render and readability-gate algorithms; one read-only raw JSON adapter preserves the existing CLI import contract."
+owner = "transcript-quality"
+removal_plan = "Do not grow this module. Extract a semantic subdomain only if it gains independent consumers or if filesystem writes, database, provider or CLI orchestration would otherwise enter the algorithm boundary."
+
+[[css_manifests]]
+path = "web/app/globals.css"
+imports = [
+  "tailwindcss",
+  "./globals-foundation.css",
+  "./globals-shell.css",
+  "./globals-home-library.css",
+  "./globals-episode.css",
+  "./globals-mindmap.css",
+  "./globals-shownotes-dialogs.css",
+  "./globals-settings.css",
+  "./globals-theme.css",
+  "./globals-ask-jobs-upload.css",
+  "./globals-responsive.css",
+]
+
+[[css_manifests]]
+path = "web/app/podwise-alignment.css"
+imports = [
+  "./podwise-shell-episode.css",
+  "./podwise-workspace-content.css",
+  "./podwise-responsive.css",
+  "./podwise-mindmap.css",
+]
+
+[[css_route_owners]]
+stylesheet = "web/app/episode-transcript.css"
+owner = "web/app/dashboard/episodes/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/asr/NativeTranscriptReader.tsx", "web/app/dashboard/downloads/[id]/layout.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/episode-chat.css"
+owner = "web/app/dashboard/episodes/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/chat/DeviceEpisodeChat.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/episode-export.css"
+owner = "web/app/dashboard/episodes/[id]/episode-export-dialog-surface.tsx"
+
+[[css_route_owners]]
+stylesheet = "web/app/episode-unprocessed.css"
+owner = "web/app/dashboard/episodes/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/episodes/DeviceEpisodeWorkspace.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/episode-workspace-loading.css"
+owner = "web/app/dashboard/episodes/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/episodes/DeviceEpisodeWorkspace.tsx", "apps/mobile/src/search/DeviceCatalogOpen.tsx", "web/app/dashboard/downloads/[id]/layout.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/home-shell.css"
+owner = "web/app/dashboard/home/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/home-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/home-rails.css"
+owner = "web/app/dashboard/home/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/home-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/home-discovery-rails.css"
+owner = "web/app/dashboard/home/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/home-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/home-customize.css"
+owner = "web/app/dashboard/home/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/home-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/home-add-content.css"
+owner = "web/app/dashboard/home/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/home-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/settings-alignment.css"
+owner = "web/app/dashboard/settings/layout.tsx"
+runtime_loaders = ["apps/mobile/src/settings/DeviceSettings.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/settings-asr.css"
+owner = "web/app/dashboard/settings/layout.tsx"
+runtime_loaders = ["apps/mobile/src/settings/DeviceSettings.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/settings-provider.css"
+owner = "web/app/dashboard/settings/layout.tsx"
+runtime_loaders = ["apps/mobile/src/settings/DeviceSettings.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/settings-llm.css"
+owner = "web/app/dashboard/settings/layout.tsx"
+runtime_loaders = ["apps/mobile/src/settings/DeviceSettings.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/billing.css"
+owner = "web/app/dashboard/billing/layout.tsx"
+runtime_loaders = ["apps/mobile/src/settings/DeviceBilling.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/public-corpus.css"
+owner = "web/app/dashboard/public-corpus/layout.tsx"
+runtime_loaders = ["apps/mobile/src/admin/DevicePublicCorpus.tsx"]
+
+[[css_route_owners]]
+stylesheet = "web/app/podcast-detail.css"
+owner = "web/app/dashboard/podcasts/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/podcasts/podcast-detail-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/global-search.css"
+owner = "web/app/dashboard/search/layout.tsx"
+runtime_loaders = ["apps/mobile/src/search/search-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/discovery-pages.css"
+owner = "web/app/dashboard/trending/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/discovery-page-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/collections-editorial.css"
+owner = "web/app/dashboard/collections/layout.tsx"
+runtime_loaders = ["apps/mobile/src/discovery/collections-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/collections-personal.css"
+owner = "web/app/dashboard/lists/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/lists/list-detail-styles.ts"]
+
+[[css_route_owners]]
+stylesheet = "web/app/collections-detail.css"
+owner = "web/app/dashboard/lists/[id]/layout.tsx"
+runtime_loaders = ["apps/mobile/src/lists/list-detail-styles.ts"]
+
+[[css_shared_owners]]
+stylesheet = "web/app/ask-workbench.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/ask/ask-welcome-surface.tsx", marker = "ask-workbench" },
+  { path = "web/app/dashboard/ask/ask-history-surface.tsx", marker = "ask-history-page" },
+  { path = "web/app/dashboard/answer/[id]/answer-workspace.tsx", marker = "ask-answer-stage" },
+]
+contract_tests = ["web/tests/render/ask.test.mjs"]
+reason = "Ask welcome/history and the sibling Answer route share one visual system, so no single nested route can own it."
+
+[[css_shared_owners]]
+stylesheet = "web/app/add-content.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/AddContentWorkbenchSurface.tsx", marker = "add-content-workbench" },
+  { path = "web/app/dashboard/upload/audio-upload-form.tsx", marker = "upload-page" },
+]
+contract_tests = [
+  "web/tests/render/home.test.mjs",
+  "web/tests/render/library.test.mjs",
+]
+reason = "Home, Add Content and Upload share the content intake surface; shared ImportFlowSurface owns its own stylesheet."
+
+[[css_shared_owners]]
+stylesheet = "web/app/clip-workflow.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/episodes/[id]/episode-clips.tsx", marker = "episode-clips-panel" },
+  { path = "web/app/dashboard/clips/clips-library-surface.tsx", marker = "clips-library-page" },
+]
+contract_tests = [
+  "web/tests/render/episode-actions-dialogs.test.mjs",
+]
+reason = "Episode Clips and Library Clips retain cross-route workflow styles; Clip Review now owns components/clip-review-player.css."
+
+[[css_shared_owners]]
+stylesheet = "web/app/episode-add-to-list.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/episodes/[id]/workspace.tsx", source_marker = "EpisodeAddToListDialog", css_marker = "episode-list-dialog" },
+  { path = "web/app/dashboard/episodes/library-episode-row.tsx", source_marker = "EpisodeAddToListDialog", css_marker = "episode-list-dialog" },
+  { path = "web/app/dashboard/podcasts/library-podcast-row-surface.tsx", source_marker = "EpisodeAddToListDialog", css_marker = "episode-list-dialog" },
+  { path = "web/app/dashboard/podcasts/[id]/podcast-detail-actions-surface.tsx", source_marker = "EpisodeAddToListDialog", css_marker = "episode-list-dialog" },
+  { path = "web/app/dashboard/podcasts/[id]/podcast-episode-row.tsx", source_marker = "EpisodeAddToListDialog", css_marker = "episode-list-dialog" },
+]
+contract_tests = [
+  "web/tests/render/episode-actions-dialogs.test.mjs",
+  "web/tests/render/library.test.mjs",
+]
+reason = "One shared Add to List dialog is mounted from Episode Workspace, Episode/Podcast library rows and Podcast Detail surfaces."
+
+[[css_shared_owners]]
+stylesheet = "web/app/player-alignment.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/PlayerProvider.tsx", source_marker = "GlobalPlayer", css_marker = "global-player" },
+  { path = "web/components/GlobalPlayer.tsx", marker = "global-player" },
+  { path = "web/components/CompactPlayerSurface.tsx", marker = "compact-player-controls" },
+  { path = "web/components/PlayerProgress.tsx", marker = "compact-player-progress" },
+  { path = "web/components/YouTubePlayerFrame.tsx", marker = "youtube-player-frame" },
+]
+contract_tests = [
+  "web/tests/render/player.test.mjs",
+  "web/tests/render/shell.test.mjs",
+]
+reason = "The root-mounted global player, workspace player surface and stable YouTube frame share one persistent cross-route geometry owner."
+
+[[css_shared_owners]]
+stylesheet = "web/app/player-settings.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/PlayerProvider.tsx", source_marker = "PlayerSettingsDialog", css_marker = "player-settings-dialog" },
+  { path = "web/components/PlayerSettingsDialog.tsx", marker = "player-settings-layer" },
+]
+contract_tests = ["web/tests/render/shell.test.mjs"]
+reason = "Player settings is a root-mounted modal opened from persistent compact and expanded player surfaces."
+
+[[css_shared_owners]]
+stylesheet = "web/app/player-queue.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/PlayerProvider.tsx", source_marker = "PlayerQueueDrawer", css_marker = "queue-drawer" },
+  { path = "web/components/PlayerQueueDrawer.tsx", marker = "queue-drawer-layer" },
+]
+contract_tests = ["web/tests/render/shell.test.mjs"]
+reason = "The queue drawer is mounted by the persistent PlayerProvider and can be opened from player and library routes."
+
+[[css_shared_owners]]
+stylesheet = "web/app/player-hotkeys.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/PlayerProvider.tsx", source_marker = "PlayerHotkeysDialog", css_marker = "hotkeys-dialog" },
+  { path = "web/components/Shell.tsx", source_marker = "openHotkeys", css_marker = "hotkeys-dialog" },
+  { path = "web/components/PlayerHotkeysDialog.tsx", marker = "hotkeys-dialog" },
+]
+contract_tests = ["web/tests/render/shell.test.mjs"]
+reason = "The shell trigger opens a root-mounted keyboard dialog that remains available across dashboard routes."
+
+[[css_shared_owners]]
+stylesheet = "web/app/player-touch.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/GlobalPlayer.tsx", marker = "global-player" },
+  { path = "web/components/CompactPlayerSurface.tsx", marker = "compact-player-title" },
+  { path = "web/components/PlayerQueueDrawer.tsx", marker = "player-drawer" },
+]
+contract_tests = ["web/tests/render/player.test.mjs"]
+reason = "Touch targets and scroll locking coordinate the persistent global player with its queue drawer across mobile routes."
+
+[[css_shared_owners]]
+stylesheet = "web/app/library-alignment.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/episodes/page.tsx", marker = "podwise-library-page" },
+  { path = "web/app/dashboard/podcasts/podcasts-library-surface.tsx", marker = "podwise-library-page" },
+  { path = "web/app/dashboard/clips/clips-library-surface.tsx", marker = "podwise-library-page" },
+  { path = "web/app/dashboard/lists/lists-content.tsx", marker = "podwise-library-page" },
+  { path = "web/components/LibraryNav.tsx", marker = "library-section-header" },
+]
+contract_tests = ["web/tests/render/library.test.mjs"]
+reason = "The four sibling Library indexes share one shell and navigation component without a common nested layout owner."
+
+[[css_shared_owners]]
+stylesheet = "web/app/library-controls.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/episodes/library-episodes-toolbar.tsx", marker = "library-status-tabs" },
+  { path = "web/app/dashboard/podcasts/podcasts-library-surface.tsx", marker = "library-status-tabs" },
+  { path = "web/app/dashboard/clips/clips-library-surface.tsx", marker = "library-single-search" },
+  { path = "web/app/dashboard/lists/lists-content.tsx", marker = "library-single-search" },
+  { path = "web/components/LibrarySelect.tsx", marker = "library-select" },
+]
+contract_tests = ["web/tests/render/library.test.mjs"]
+reason = "Episode, Podcast, Clip and List indexes share status, filter, select and search controls."
+
+[[css_shared_owners]]
+stylesheet = "web/app/library-dialogs.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/episodes/library-episode-help-dialog.tsx", marker = "library-episode-help-layer" },
+  { path = "web/app/dashboard/episodes/library-episode-control-surface.tsx", marker = "library-episode-control-layer" },
+  { path = "web/components/PlayerQueueDrawer.tsx", source_marker = "LibraryEpisodeControlDialog", css_marker = "library-episode-control-layer" },
+  { path = "web/app/dashboard/podcasts/library-podcast-control-dialog.tsx", marker = "library-episode-control-layer" },
+  { path = "web/app/dashboard/podcasts/library-podcast-row-surface.tsx", source_marker = "LibraryPodcastControlDialog", css_marker = "library-episode-control-layer" },
+  { path = "web/app/dashboard/lists/list-editor.tsx", marker = "library-list-dialog" },
+  { path = "web/app/dashboard/podcasts/[id]/podcast-episode-row.tsx", source_marker = "LibraryEpisodeControlDialog", css_marker = "library-episode-control-layer" },
+  { path = "web/app/dashboard/lists/[id]/collection-detail.tsx", source_marker = "LibraryPodcastRow", css_marker = "library-episode-control-layer" },
+]
+contract_tests = ["web/tests/render/library.test.mjs"]
+reason = "Library help/create/control dialogs are shared by index rows, Podcast Detail episodes, Personal List Detail and the queue-specific control dialog."
+
+[[css_shared_owners]]
+stylesheet = "web/app/library-touch.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/LibraryNav.tsx", marker = "library-tabs" },
+  { path = "web/app/dashboard/episodes/library-episodes-toolbar.tsx", marker = "library-status-tabs" },
+  { path = "web/app/dashboard/podcasts/library-podcast-row-surface.tsx", marker = "library-podcast-main" },
+  { path = "web/app/dashboard/lists/[id]/collection-detail.tsx", source_marker = "LibraryPodcastRow", css_marker = "library-podcast-main" },
+]
+contract_tests = ["web/tests/render/library.test.mjs"]
+reason = "Library navigation, status controls and the reusable Podcast row share touch behavior across indexes and Personal List Detail."
+
+[[css_shared_owners]]
+stylesheet = "web/app/library-rows.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/app/dashboard/episodes/library-episode-row-surface.tsx", marker = "library-episode-row" },
+  { path = "web/app/dashboard/podcasts/library-podcast-row-surface.tsx", marker = "library-podcast-row" },
+  { path = "web/app/dashboard/lists/lists-content.tsx", marker = "library-list-row" },
+  { path = "web/app/dashboard/lists/[id]/collection-detail.tsx", source_marker = "LibraryPodcastRow", css_marker = "library-podcast-row" },
+]
+contract_tests = ["web/tests/render/library.test.mjs"]
+reason = "Episode, Podcast, Clip and List row geometry is shared across Library indexes, while the Podcast row is also reused on Personal List Detail."
+
+[[css_shared_owners]]
+stylesheet = "web/app/sidebar-alignment.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/Shell.tsx", marker = "sidebar" },
+  { path = "web/components/Shell.tsx", marker = "mobile-nav" },
+  { path = "web/components/Shell.tsx", marker = "sidebar-help-dialog" },
+  { path = "web/components/Shell.tsx", marker = "account-demo-menu" },
+  { path = "web/app/dashboard/episodes/[id]/workspace.tsx", marker = "episode-workspace" },
+]
+contract_tests = ["web/tests/render/shell.test.mjs"]
+reason = "The root-mounted Shell owns desktop navigation, mobile navigation, help/account overlays and one audited legacy Episode topbar visibility bridge."
+
+[[css_shared_owners]]
+stylesheet = "web/app/ui-framework.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/DashboardTopbar.tsx", marker = "dashboard-topbar" },
+  { path = "web/components/Shell.tsx", marker = "dashboard-scroll-scrim" },
+  { path = "web/components/GlobalPlayer.tsx", marker = "expanded-player" },
+  { path = "web/app/dashboard/episodes/[id]/episode-workspace-frame.tsx", marker = "episode-layout" },
+  { path = "web/app/dashboard/episodes/[id]/transcript-reader.tsx", marker = "ui-glass-control" },
+  { path = "web/app/dashboard/episodes/[id]/episode-action-notice-surface.tsx", marker = "episode-action-notice" },
+  { path = "web/app/dashboard/home/home-surface.tsx", marker = "ui-reveal-card" },
+  { path = "web/app/dashboard/trending/discovery-page-surface.tsx", marker = "ui-reveal-card" },
+  { path = "web/components/ContentSourceMark.tsx", marker = "content-source-mark" },
+]
+contract_tests = [
+  "web/tests/render/shell.test.mjs",
+  "web/tests/render/player.test.mjs",
+  "web/tests/render/episode-workspace.test.mjs",
+  "web/tests/render/episode-actions-dialogs.test.mjs",
+  "web/tests/render/home.test.mjs",
+  "web/tests/render/discovery.test.mjs",
+]
+reason = "Dashboard chrome and shared glass/reveal/toast/source primitives remain root-owned alongside explicitly audited Player and Episode layout bridges."
+
+[[css_shared_owners]]
+stylesheet = "web/app/responsive-system.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/Shell.tsx", marker = "mobile-nav" },
+  { path = "web/components/GlobalPlayer.tsx", marker = "global-player" },
+  { path = "web/app/dashboard/episodes/[id]/episode-related-section.tsx", marker = "related-episodes" },
+  { path = "web/app/dashboard/ask/ask-welcome-surface.tsx", marker = "ask-workbench" },
+  { path = "web/components/PodcastCard.tsx", marker = "podcast-card" },
+  { path = "web/components/HomeSupportedSourcesDialog.tsx", marker = "modal-card" },
+]
+contract_tests = [
+  "web/tests/render/shell.test.mjs",
+  "web/tests/render/player.test.mjs",
+  "web/tests/render/library.test.mjs",
+  "web/tests/render/episode-workspace.test.mjs",
+]
+reason = "Safe-area tokens and mobile geometry coordinate the persistent Shell/Player with Episode, Ask, Library/Home cards and shared dialogs across route families."
+
+[[css_shared_owners]]
+stylesheet = "web/app/touch-interactions.css"
+owner = "web/app/layout.tsx"
+runtime_loaders = ["apps/mobile/src/navigation/web-shell-styles.ts"]
+consumers = [
+  { path = "web/components/Shell.tsx", marker = "mobile-nav" },
+  { path = "web/app/dashboard/episodes/[id]/episode-workspace-actions.tsx", marker = "episode-action-group" },
+  { path = "web/app/dashboard/episodes/[id]/episode-workspace-navigation.tsx", marker = "workspace-tabs" },
+  { path = "web/components/HomeSupportedSourcesDialog.tsx", marker = "modal-card" },
+  { path = "web/app/dashboard/upload/audio-upload-form.tsx", marker = "audio-drop-zone" },
+  { path = "web/components/AddContentWorkbenchSurface.tsx", marker = "upload-entry" },
+]
+contract_tests = [
+  "web/tests/render/shell.test.mjs",
+  "web/tests/render/player.test.mjs",
+  "web/tests/render/library.test.mjs",
+  "web/tests/render/episode-workspace.test.mjs",
+]
+reason = "Global control semantics, modal scrolling and cross-feature touch targets are shared by Shell, Episode, Home/Add Content and Upload surfaces."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/web_api.py"
+max_routes = 0
+reason = "Compatibility import surface; route ownership has moved to explicit domain routers."
+owner = "backend-architecture"
+removal_plan = "Permanent zero-route guard; remove the module only after all external create_app imports migrate."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/ai/provider_api.py"
+max_routes = 10
+reason = "AI provider HTTP boundary; settings, profile CRUD, saved/draft model listing and explicit connection tests."
+owner = "backend-architecture"
+removal_plan = "Keep thin while later episode AI routes move to their own domain routers."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/ai/run_api.py"
+max_routes = 2
+reason = "Audited AI run read boundary."
+owner = "backend-architecture"
+removal_plan = "Keep thin; run generation remains in AIRunService."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/translation_api.py"
+max_routes = 2
+reason = "Episode translation HTTP boundary; source validation remains in the application service."
+owner = "episode-architecture"
+removal_plan = "Keep translation endpoint thin while Knowledge, Review and Cleanup move in later slices."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/ai_api.py"
+max_routes = 1
+reason = "Episode AI task dispatch HTTP boundary; task workflows remain in dedicated application services."
+owner = "episode-architecture"
+removal_plan = "Keep one stable AI endpoint while task-specific services evolve independently."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/processing_api.py"
+max_routes = 1
+reason = "Episode ASR confirmation HTTP boundary; orchestration remains in EpisodeProcessingService."
+owner = "episode-architecture"
+removal_plan = "Keep the process endpoint thin while ASR provider adapters and post-processing remain behind services."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/ai_processing_api.py"
+max_routes = 1
+reason = "Episode AI-only post-processing retry HTTP boundary; orchestration remains in EpisodeProcessingService."
+owner = "episode-architecture"
+removal_plan = "Keep the retry endpoint thin while cleanup and knowledge remain behind EpisodeAIService."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/detail_api.py"
+max_routes = 3
+reason = "Episode detail, related and deferred speaker-name reads; joins and projections remain in EpisodeDetailService."
+owner = "episode-architecture"
+removal_plan = "Keep the read router thin while remaining episode list/detail actions leave web_api.py."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/media_api.py"
+max_routes = 3
+reason = "Episode audio GET/HEAD and export HTTP boundary; HEAD shares visibility and Range streaming with GET, artifact selection remains in EpisodeMediaService."
+owner = "episode-architecture"
+removal_plan = "Keep media responses thin and preserve existing redirect/file contracts."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/state_api.py"
+max_routes = 4
+reason = "Read/update state plus atomic playback start/advance; transactions live in EpisodeStateStore."
+owner = "episode-architecture"
+removal_plan = "Keep these four thin account-state routes together; review any additional workflow before expanding."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/episodes/list_api.py"
+max_routes = 3
+reason = "Episode index, inbox and non-destructive library removal; persistence stays in EpisodeListService."
+owner = "episode-architecture"
+removal_plan = "Keep list responses thin while remaining episode actions leave web_api.py."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/search/legacy_api.py"
+max_routes = 2
+reason = "Compatibility library-search HTTP boundary; SQL projection remains in LegacySearchService."
+owner = "search-architecture"
+removal_plan = "Keep legacy response shape while callers migrate to the canonical retrieval API."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/ask/api.py"
+max_routes = 2
+reason = "JSON Ask and incremental episode-only SSE; both remain thin delegates to AskService (2026-09-15)."
+owner = "search-architecture"
+removal_plan = "Keep the route thin while legacy citation helpers are consolidated behind the Ask domain port."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/library/highlight_api.py"
+max_routes = 3
+reason = "Highlight HTTP boundary; validation and persistence remain in HighlightService."
+owner = "library-architecture"
+removal_plan = "Keep highlight routes thin while Clip/List/Podcast resources move out of web_api.py."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/library/podcast_api.py"
+max_routes = 2
+reason = "Podcast detail and user state HTTP boundary; SQL and state merging remain in PodcastService."
+owner = "library-architecture"
+removal_plan = "Keep podcast routes thin while import, refresh and list membership workflows move by resource."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/library/podcast_catalog_api.py"
+max_routes = 4
+reason = "Podcast catalog read, user import, library refresh, and public metadata-only refresh HTTP boundary."
+owner = "library-architecture"
+removal_plan = "Keep catalog routes thin while Apple directory search moves behind its own provider boundary."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/library/apple_search_api.py"
+max_routes = 2
+reason = "Apple directory search HTTP boundary; identity mapping remains in AppleSearchService."
+owner = "library-architecture"
+removal_plan = "Keep provider errors at the HTTP edge while directory search remains metadata-only."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/library/list_api.py"
+max_routes = 9
+reason = "List and membership HTTP boundary; persistence and projections remain in ListService."
+owner = "library-architecture"
+removal_plan = "Keep list routes thin while Clip membership and upload/job workflows move by resource."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/library/clip_api.py"
+max_routes = 7
+reason = "Clip media and membership HTTP boundary; ffmpeg and persistence remain in ClipService."
+owner = "library-architecture"
+removal_plan = "Keep Clip responses thin while Jobs/Upload and remaining legacy resources move."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/jobs/api.py"
+max_routes = 3
+reason = "Processing-job read boundary; SQL and progress projection remain in JobQueryService."
+owner = "backend-architecture"
+removal_plan = "Keep job reads thin while Upload and remaining legacy workflows move."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/uploads/api.py"
+max_routes = 3
+reason = "Upload HTTP boundary: create, private-space usage and delete (ADR 0002); quota, retention and file removal stay in UploadAudioService/UploadStore."
+owner = "backend-architecture"
+removal_plan = "Keep upload validation and multipart mapping thin while remaining legacy workflows move."
+
+[[route_budgets]]
+path = "src/podcast_news_lab/api/system_api.py"
+max_routes = 3
+reason = "Read-only local liveness, bounded on-demand integrity diagnostics and statistics HTTP boundary."
+owner = "backend-architecture"
+removal_plan = "Keep system probes thin; process resource composition is owned by api/runtime.py and api/composition/system.py."
+
+[[css_shared_owners]]
+stylesheet = "web/components/home-supported-sources.css"
+owner = "web/components/HomeSupportedSourcesDialog.tsx"
+consumers = [
+  { path = "web/components/AddContentWorkbenchSurface.tsx", source_marker = "HomeSupportedSourcesDialog", css_marker = "home-source-dialog" },
+  { path = "web/app/dashboard/import/import-page-surface.tsx", source_marker = "HomeSupportedSourcesDialog", css_marker = "home-source-dialog" },
+]
+contract_tests = ["web/tests/render/home.test.mjs"]
+reason = "The source dialog is shared by search/Home and direct Import navigation; its component owns the stylesheet so cold routes cannot omit it."

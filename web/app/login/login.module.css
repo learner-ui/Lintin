@@ -1,0 +1,39 @@
+/* Email branch measured from the original public UI. Authentication stays in the injected port. */
+.loginPage { --login-muted: #8a8492; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--surface-canvas); color: var(--text-primary); }
+:global(html[data-theme="dark"]) .loginPage { --login-muted: var(--text-secondary); }
+.loginStack { width: 100%; max-width: 512px; display: flex; flex-direction: column; align-items: center; }
+.loginBrand { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 4px 8px; color: var(--text-primary); }
+.loginBrand img { width: 48px; height: 48px; }
+.loginBrand span { font-size: 36px; font-weight: 650; line-height: 48px; }
+.loginPanelSlot { margin-top: 48px; width: 100%; flex: 1; display: flex; align-items: center; }
+.loginCard { width: 100%; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; border: 1px solid color-mix(in srgb, var(--border-subtle) 85%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--surface-paper) 86%, transparent); box-shadow: 0 22px 80px rgb(23 20 29 / 10%); }
+.loginCard h1 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; text-align: center; }
+.loginForm { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.loginForm input { width: 100%; min-width: 0; height: 40px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-paper); color: var(--text-primary); font: inherit; font-size: 14px; line-height: 20px; }
+.loginForm input::placeholder { color: color-mix(in srgb, var(--login-muted) 70%, transparent); }
+.loginForm input:focus-visible { border-color: var(--accent-primary); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 15%, transparent); }
+.loginCode { letter-spacing: .4em; font-variant-numeric: tabular-nums; }
+.loginPrimary, .loginSecondary { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 8px 16px; border: 0; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; cursor: pointer; transition: background-color 150ms; }
+.loginPrimary { background: var(--text-primary); color: var(--surface-canvas); }
+.loginPrimary:hover { background: color-mix(in srgb, var(--text-primary) 90%, transparent); }
+.loginSecondary { background: transparent; color: var(--text-primary); }
+.loginEmailChoice { background: var(--surface-muted); gap: 8px; }
+.loginOutline { border: 1px solid var(--border-subtle); }
+.loginSecondary svg { flex: 0 0 16px; margin-right: 8px; }
+.loginSecondary.loginEmailChoice svg { flex-basis: 20px; margin-right: 0; }
+.loginSecondary:hover { background: var(--surface-muted); }
+.loginPrimary:focus-visible, .loginSecondary:focus-visible, .loginBrand:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
+.loginPrimary:disabled, .loginSecondary:disabled { opacity: .5; cursor: not-allowed; }
+.loginSecondaryRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.loginHint, .loginError { margin: 0; font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+.loginHint { color: var(--text-secondary); }
+.loginError { color: #c2410c; }
+.loginLegal { margin: 16px 0 0; text-align: center; color: var(--login-muted); font-size: 14px; line-height: 24px; }
+.loginLegal a { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 639px) {
+  .loginBrand { height: 52px; }
+  .loginBrand img { width: 44px; height: 44px; }
+  .loginBrand span { font-size: 32px; line-height: 44px; }
+  .loginPanelSlot { margin-top: 40px; }
+  .loginCard { padding: 24px 20px; }
+}

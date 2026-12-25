@@ -1,0 +1,36 @@
+[Unit]
+Description=Lintin Web
+After=network-online.target lintin-api.service
+Wants=network-online.target lintin-api.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+User=lintin
+Group=lintin
+WorkingDirectory=/srv/lintin/current/web
+EnvironmentFile=/etc/lintin/web.env
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/local/bin/node /srv/lintin/current/web/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+ExecStartPost=/usr/bin/curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-connrefused --max-time 2 http://127.0.0.1:3000/api/health
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+# Next only serves nginx and calls the API, both on loopback.
+IPAddressDeny=any
+IPAddressAllow=localhost
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/lintin/current/web/.next/cache
+RestrictSUIDSGID=true
+MemoryHigh=768M
+MemoryMax=1200M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

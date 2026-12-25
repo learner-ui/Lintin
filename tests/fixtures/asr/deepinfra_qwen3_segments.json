@@ -1,0 +1,27 @@
+{
+  "text": "欢迎来到星河电台。今天我们讨论火箭回收。",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.2,
+      "end": 1.8,
+      "text": "欢迎来到星河电台。"
+    },
+    {
+      "id": 1,
+      "start": 2.0,
+      "end": 4.6,
+      "text": "今天我们讨论火箭回收。"
+    }
+  ],
+  "language": "chinese",
+  "input_length_ms": 4600,
+  "words": [],
+  "duration": 4.6,
+  "request_id": "fixture-deepinfra-001",
+  "inference_status": {
+    "status": "succeeded",
+    "runtime_ms": 123,
+    "cost": 0.0001
+  }
+}

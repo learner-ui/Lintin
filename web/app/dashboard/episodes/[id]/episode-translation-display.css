@@ -1,0 +1,40 @@
+/* Bilingual display projection. Original transcript/knowledge content stays immutable. */
+.episode-workspace :is(.episode-translation-secondary-copy, .episode-highlight-translation:not(.is-only)) {
+  border-left: 4px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  border-radius: 2px;
+  color: var(--text-secondary);
+}
+.episode-workspace .summary-lead > .episode-translation-secondary-copy,
+.episode-workspace .summary-outline-copy > h3 > .episode-translation-secondary-copy,
+.episode-workspace .summary-outline-region p > .episode-translation-secondary-copy,
+.episode-workspace .qa-answer p > .episode-translation-secondary-copy { margin-top: 0; }
+.episode-workspace .summary-takeaway-list > .episode-translation-secondary-copy { margin-top: 4px; padding-left: 8px; display: list-item; }
+.episode-workspace .qa-question-row h3 > .episode-translation-secondary-copy { display: block; margin-top: 8px; color: var(--text-secondary); }
+.episode-workspace .episode-keyword-copy { display: flex; align-items: center; flex-wrap: wrap; }
+.episode-workspace .episode-keyword-copy > .episode-translation-secondary-copy { display: block; border: 0; border-radius: 4px; margin: 0 0 0 12px; padding: 0 4px; background: color-mix(in srgb, var(--accent-primary) 10%, transparent); color: var(--text-secondary); }
+.episode-workspace .episode-keyword-description .episode-translation-source-copy { display: block; }
+.episode-workspace .episode-highlight-translation:not(.is-only) { margin-top: 0; padding: 8px 12px; }
+.episode-workspace .episode-highlight-translation.is-only { border: 0; color: inherit; }
+.episode-workspace .podcast-mindmap .mindmap-outline-label-line.translation-block {
+  display: block;
+  border-left: 4px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  border-radius: 2px;
+  padding-left: 8px;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: inherit;
+}
+.episode-workspace .podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label:has(> .translation-block) {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (max-width: 1023px) {
+  .episode-workspace .podcast-mindmap .mindmap-outline-topic:has(> .mindmap-timestamp) .mindmap-outline-label-line.translation-block {
+    clear: both;
+  }
+  .episode-workspace .episode-keyword-title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

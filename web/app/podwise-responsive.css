@@ -1,0 +1,460 @@
+@media (max-width: 1023px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main-stage {
+    width: 100%;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: var(--z-mobile-nav);
+    inset: auto 0 0;
+    height: 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .mobile-nav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -48px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 104px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface-paper) 96%, transparent) 46%);
+    backdrop-filter: blur(12px);
+  }
+
+  .mobile-nav a {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .mobile-nav a svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-nav a > span {
+    height: 20px;
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .mobile-nav a.active {
+    color: var(--accent-primary);
+  }
+
+  .episode-topbar {
+    left: 0;
+    height: 48px;
+    padding: 0 24px;
+  }
+
+  .episode-topbar-scrim {
+    left: 0;
+  }
+
+  .episode-topbar .quality-pill,
+  .episode-topbar .ghost-button {
+    display: none;
+  }
+
+  .episode-hero {
+    min-height: 265px;
+    padding: 64px 24px 15px;
+  }
+
+  .episode-identity {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .episode-cover-column > img,
+  .episode-main-cover {
+    width: 112px;
+    height: 112px;
+  }
+
+  .episode-navigation {
+    min-height: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .episode-navigation a,
+  .episode-navigation > span {
+    height: 24px;
+    min-height: 24px;
+    padding: 4px 0;
+  }
+
+  .episode-navigation-label {
+    display: none;
+  }
+
+  .episode-actions {
+    margin-right: -24px;
+    margin-left: -24px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .episode-identity h1 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .episode-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .episode-primary-actions .episode-actions > .episode-action-group:first-child,
+  .episode-primary-actions .episode-actions > .episode-action-group {
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+
+  .episode-actions .episode-action-next,
+  .episode-actions .episode-action-end,
+  .episode-actions .episode-action-complete,
+  .episode-actions .episode-action-star,
+  .episode-actions .episode-action-list {
+    display: none;
+  }
+
+  .episode-queue-actions {
+    display: none;
+  }
+
+  .action-menu-compact-only {
+    display: flex !important;
+  }
+
+  .episode-actions .play-button {
+    border: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--surface-paper) 55%, transparent);
+    color: var(--text-primary);
+  }
+
+  /* Touch browsers may retain :hover after a tap. Podwise does not keep the
+   * fine-pointer hover surface on mobile, including while playback is active. */
+  @media (hover: none), (pointer: coarse) {
+    .episode-actions button.play-button:hover {
+      border-color: var(--border-subtle);
+      background: color-mix(in srgb, var(--surface-paper) 55%, transparent);
+      color: var(--text-primary);
+    }
+  }
+
+  .episode-actions-right button {
+    width: 42px;
+    min-width: 42px;
+    padding: 0;
+  }
+
+  .episode-actions-right button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .workspace-tabs {
+    width: 100%;
+    padding-inline: 24px;
+  }
+
+  .workspace-view-controls {
+    display: none;
+  }
+
+  .workspace-tabs button {
+    gap: 0;
+  }
+
+  .workspace-tabs button svg {
+    display: none;
+  }
+
+  .workspace-content-summary {
+    width: calc(100% - 48px);
+    padding-top: 16px;
+  }
+
+  .workspace-content-shownotes {
+    width: calc(100% - 48px);
+    padding-top: 16px;
+  }
+
+  .workspace-content-keywords {
+    width: calc(100% - 48px);
+    padding-top: 16px;
+  }
+
+  .episode-keyword-description {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .workspace-content-transcript {
+    padding-top: 16px;
+  }
+
+  .workspace-content-summary .summary-view {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .workspace-content-summary .summary-lead {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .workspace-content-summary .summary-section-heading,
+  .workspace-content-summary .summary-takeaway-list li,
+  .workspace-content-summary .summary-outline-header,
+  .workspace-content-summary .summary-outline-copy > h3,
+  .workspace-content-summary .summary-outline-region p,
+  .workspace-content-summary .qa-question-row h3,
+  .workspace-content-summary .qa-answer p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .transcription-tier-note {
+    display: none;
+  }
+
+  .page-frame.episode-page-frame {
+    padding-bottom: var(--mobile-nav-height);
+  }
+}
+
+@media (max-width: 639px) {
+  .topbar.episode-topbar {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 16px;
+  }
+
+  .episode-topbar .topbar-actions {
+    gap: 4px !important;
+  }
+
+  .episode-topbar-context {
+    height: 40px;
+  }
+
+  .episode-topbar-scrim.is-compact {
+    height: 40px;
+  }
+
+  .episode-topbar-scrim.is-compact.is-toolbar-docked {
+    height: 129px;
+  }
+
+  .episode-primary-actions {
+    top: 40px;
+  }
+
+  .episode-sticky-nav {
+    top: 88px;
+  }
+
+  .episode-topbar .language-switch {
+    display: none;
+  }
+
+  .episode-hero {
+    min-height: 217px;
+    padding: 48px 16px 56px;
+  }
+
+  .episode-hero .episode-identity {
+    height: 112px;
+  }
+
+  .episode-identity {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .episode-cover-column > img,
+  .episode-main-cover {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+  }
+
+  .episode-cover-column {
+    grid-template-rows: 80px 24px;
+  }
+
+  .episode-identity-copy {
+    height: 112px;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .episode-meta {
+    max-width: 100%;
+    overflow: hidden;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .episode-playback-meta {
+    flex-basis: 50px;
+  }
+
+  .episode-playback-progress {
+    width: 28px;
+    min-width: 12px;
+    flex-basis: 28px;
+  }
+
+  .episode-queue-meta {
+    flex: 0 0 24px;
+    padding: 0 6px;
+  }
+
+  .episode-queue-meta > svg {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+  }
+
+  .episode-queue-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .podcast-byline {
+    display: inline-flex;
+    height: 24px;
+  }
+
+  .podcast-byline > img,
+  .podcast-byline-cover {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .podcast-byline > span:last-of-type {
+    margin-left: 8px;
+  }
+
+  .episode-navigation {
+    width: 80px;
+    min-height: 24px;
+    height: 24px;
+    gap: 2px;
+    padding: 0;
+    font-size: 11px;
+  }
+
+  .episode-identity h1 {
+    height: 48px;
+    margin: 0;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .episode-actions {
+    margin-top: 0;
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .episode-actions .episode-action-group {
+    padding-bottom: 0;
+  }
+
+  .episode-primary-actions {
+    padding-inline: 16px;
+  }
+
+  .transcription-tier-note {
+    display: none;
+  }
+
+  .workspace-view-controls {
+    display: none;
+  }
+
+  .workspace-tabs {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .workspace-content-summary {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+
+  .workspace-content-shownotes {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+
+  .workspace-content-keywords {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+
+  .workspace-content-transcript {
+    padding-top: 16px;
+  }
+
+
+  .transcript-more-menu {
+    top: 72px;
+    right: 0;
+    bottom: auto;
+    width: 240px;
+  }
+
+}

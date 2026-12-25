@@ -1,0 +1,3520 @@
+{
+  "cases": [
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "basic",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": [
+        0
+      ],
+      "error": null,
+      "name": "allowed-time",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": [
+        99
+      ],
+      "error": "Chapter timestamp has no supplied source anchor",
+      "name": "unknown-source",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": [],
+      "error": "Chapter timestamp has no supplied source anchor",
+      "name": "empty-source",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level chapters must contain named topic objects",
+      "name": "strict-direct-leaf",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "strict-valid",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    "Fact",
+                    {
+                      "kind": null,
+                      "name": "命名事实"
+                    }
+                  ],
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level chapters must contain topics",
+      "name": "strict-no-topics",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level chapters must contain named topic objects",
+      "name": "strict-topic-marker",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    "Fact",
+                    {
+                      "kind": null,
+                      "name": "命名事实"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level topics must contain facts",
+      "name": "strict-topic-no-facts",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level facts must be leaf text or named leaf objects",
+      "name": "strict-nested-fact",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    "Fact",
+                    {
+                      "children": [],
+                      "kind": null,
+                      "name": "命名事实"
+                    }
+                  ],
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level facts must be leaf text or named leaf objects",
+      "name": "strict-null-fact-children",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    "Fact",
+                    {
+                      "children": null,
+                      "kind": null,
+                      "name": "命名事实"
+                    }
+                  ],
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level facts must be leaf text or named leaf objects",
+      "name": "strict-fact-marker",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    "Fact",
+                    {
+                      "kind": "chapter",
+                      "name": "命名事实"
+                    }
+                  ],
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Three-level facts must be leaf text or named leaf objects",
+      "name": "strict-empty-fact",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    " \t",
+                    {
+                      "kind": null,
+                      "name": "命名事实"
+                    }
+                  ],
+                  "name": "Topic 主题"
+                }
+              ],
+              "kind": "chapter",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter titles/groups differ",
+      "name": "outline-title-different",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "different"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter titles/groups differ",
+      "name": "outline-title-None",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": null
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter titles/groups differ",
+      "name": "outline-group-Part",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter titles/groups differ",
+      "name": "outline-group-False",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": false,
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter preview must be text",
+      "name": "outline-preview-None",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": null,
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter timestamps differ",
+      "name": "outline-start_seconds-1",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 1,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "empty-preview-valid",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter counts differ",
+      "name": "outline-count",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": []
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline must be an array",
+      "name": "outline-not-array",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": {}
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter titles must be nonempty text",
+      "name": "outline-item-not-object",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          "News 新闻"
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap children must be arrays",
+      "name": "bad-facts-0",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": null,
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap children must be arrays",
+      "name": "bad-facts-1",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": {},
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap facts must be nonempty text or named objects",
+      "name": "bad-facts-2",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                3
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap facts must be nonempty text or named objects",
+      "name": "bad-facts-3",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                ""
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap children must be arrays",
+      "name": "bad-facts-4",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": {},
+                  "name": "Fact"
+                }
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Part/chapter markers cannot occur inside chapter facts",
+      "name": "bad-facts-5",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "kind": "group",
+                  "name": "Part"
+                }
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "recursive-facts-valid",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact"
+                      ],
+                      "name": "More"
+                    }
+                  ],
+                  "name": "Nested"
+                }
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "missing-facts-valid",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "null-kind-valid",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "kind": null,
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Nested Part groups or unknown chapter kinds are not supported",
+      "name": "unknown-kind",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "kind": "part",
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "empty-chapter",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " \u001c　",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap must be an object",
+      "name": "nonobject-mindmap",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": [],
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap children must be arrays",
+      "name": "null-roots",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": null,
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "nonobject-root",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            "Chapter"
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "empty-valid",
+      "output": {
+        "mindmap": {},
+        "outline": []
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "time-0",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": null
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": null,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "time-1",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0.25
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0.25,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline timestamps must be finite nonnegative numbers",
+      "name": "time-2",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": -1
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": -1,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline timestamps must be finite nonnegative numbers",
+      "name": "time-3",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": true
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": true,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline timestamps must be finite nonnegative numbers",
+      "name": "time-4",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": "00:10"
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": "00:10",
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline timestamps must be finite nonnegative numbers",
+      "name": "time-5",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": false
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": false,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline timestamps must be finite nonnegative numbers",
+      "name": "boolean-outline-vs-zero",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": false,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter timestamps must be finite, nonnegative and ordered",
+      "name": "boolean-node-vs-zero",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": false
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": [],
+      "error": null,
+      "name": "missing-times",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻"
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-9",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "\t",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-13",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "\r",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-28",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "\u001c",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-31",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "\u001f",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-32",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-133",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-160",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-5760",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-8192",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-8202",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-8232",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-8233",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-8239",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-8287",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": " ",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap chapters must be named objects",
+      "name": "python-whitespace-12288",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "　",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "unicode-é",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "é",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "é"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "unicode-👩🏽‍💻中文",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "👩🏽‍💻中文",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "👩🏽‍💻中文"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "unicode-​",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "​",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "​"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter titles/groups differ",
+      "name": "unicode-normalization-not-identity",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "é",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "é"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "grouped-strict-valid",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": true
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap groups must contain chapters",
+      "name": "empty-group",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Mindmap groups must contain named chapters",
+      "name": "group-child-scalar",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Chapter"
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter titles must be nonempty text",
+      "name": "empty-group-chapter",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Nested Part groups or unknown chapter kinds are not supported",
+      "name": "nested-group",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "group",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Part timestamp must equal its first chapter",
+      "name": "group-time-mismatch",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 1
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Part timestamps must be finite nonnegative numbers",
+      "name": "group-boolean-time",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": false
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Part timestamps must be finite nonnegative numbers",
+      "name": "group-invalid-time",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": -1
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Outline and mindmap chapter titles/groups differ",
+      "name": "group-normalization-mismatch",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "different",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Grouped and ungrouped chapters cannot be mixed",
+      "name": "mixed-groups",
+      "output": {
+        "future_field": {
+          "preserve": [
+            false,
+            3,
+            "原文"
+          ]
+        },
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        "Fact",
+                        {
+                          "kind": null,
+                          "name": "命名事实"
+                        }
+                      ],
+                      "name": "Topic 主题"
+                    }
+                  ],
+                  "kind": "chapter",
+                  "name": "News 新闻",
+                  "timestamp": 0
+                }
+              ],
+              "kind": "group",
+              "name": "Part 一",
+              "timestamp": 0
+            },
+            {
+              "children": [
+                "Fact 事实"
+              ],
+              "name": "News 新闻",
+              "timestamp": 0
+            }
+          ],
+          "name": "Episode"
+        },
+        "outline": [
+          {
+            "group": "Part 一",
+            "preview": "Preview",
+            "start_seconds": 0,
+            "title": "News 新闻"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "ordered",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 0
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": 10
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": 20
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": 10,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": 20,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "equal-times",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 0
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": 0
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": 0
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter timestamps must be finite, nonnegative and ordered",
+      "name": "reverse",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 2
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": 1
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": 0
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 2,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter timestamps must be finite, nonnegative and ordered",
+      "name": "unknown-between",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 2
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": null
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": 1
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 2,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": null,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "unknown-between-valid",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 0
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": null
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": 10
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": null,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": 10,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": "Chapter timestamps must be finite, nonnegative and ordered",
+      "name": "precise-integer-order",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 9007199254740993
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": 9007199254740992
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": null
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 9007199254740993,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": 9007199254740992,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": null,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "precise-integer-valid",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 9007199254740992
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": 9007199254740993
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": null
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 9007199254740992,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": 9007199254740993,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": null,
+            "title": "2"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "long-episode",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "0",
+              "timestamp": 0
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "1",
+              "timestamp": 100
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "2",
+              "timestamp": 200
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "3",
+              "timestamp": 300
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "4",
+              "timestamp": 400
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "5",
+              "timestamp": 500
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "6",
+              "timestamp": 600
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "7",
+              "timestamp": 700
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "8",
+              "timestamp": 800
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "9",
+              "timestamp": 900
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "10",
+              "timestamp": 1000
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "11",
+              "timestamp": 1100
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "12",
+              "timestamp": 1200
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "13",
+              "timestamp": 1300
+            },
+            {
+              "children": [
+                "Fact"
+              ],
+              "name": "14",
+              "timestamp": 1400
+            }
+          ]
+        },
+        "outline": [
+          {
+            "preview": "",
+            "start_seconds": 0,
+            "title": "0"
+          },
+          {
+            "preview": "",
+            "start_seconds": 100,
+            "title": "1"
+          },
+          {
+            "preview": "",
+            "start_seconds": 200,
+            "title": "2"
+          },
+          {
+            "preview": "",
+            "start_seconds": 300,
+            "title": "3"
+          },
+          {
+            "preview": "",
+            "start_seconds": 400,
+            "title": "4"
+          },
+          {
+            "preview": "",
+            "start_seconds": 500,
+            "title": "5"
+          },
+          {
+            "preview": "",
+            "start_seconds": 600,
+            "title": "6"
+          },
+          {
+            "preview": "",
+            "start_seconds": 700,
+            "title": "7"
+          },
+          {
+            "preview": "",
+            "start_seconds": 800,
+            "title": "8"
+          },
+          {
+            "preview": "",
+            "start_seconds": 900,
+            "title": "9"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1000,
+            "title": "10"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1100,
+            "title": "11"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1200,
+            "title": "12"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1300,
+            "title": "13"
+          },
+          {
+            "preview": "",
+            "start_seconds": 1400,
+            "title": "14"
+          }
+        ]
+      },
+      "strict": false
+    },
+    {
+      "allowed_times": null,
+      "error": null,
+      "name": "long-grouped-episode",
+      "output": {
+        "mindmap": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "0",
+                  "timestamp": 0
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "1",
+                  "timestamp": 100
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "2",
+                  "timestamp": 200
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "3",
+                  "timestamp": 300
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "4",
+                  "timestamp": 400
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "5",
+                  "timestamp": 500
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "6",
+                  "timestamp": 600
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "7",
+                  "timestamp": 700
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "8",
+                  "timestamp": 800
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "9",
+                  "timestamp": 900
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "10",
+                  "timestamp": 1000
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "11",
+                  "timestamp": 1100
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "12",
+                  "timestamp": 1200
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "13",
+                  "timestamp": 1300
+                },
+                {
+                  "children": [
+                    "Fact"
+                  ],
+                  "name": "14",
+                  "timestamp": 1400
+                }
+              ],
+              "kind": "group",
+              "name": "Part",
+              "timestamp": 0
+            }
+          ]
+        },
+        "outline": [
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 0,
+            "title": "0"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 100,
+            "title": "1"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 200,
+            "title": "2"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 300,
+            "title": "3"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 400,
+            "title": "4"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 500,
+            "title": "5"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 600,
+            "title": "6"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 700,
+            "title": "7"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 800,
+            "title": "8"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 900,
+            "title": "9"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 1000,
+            "title": "10"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 1100,
+            "title": "11"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 1200,
+            "title": "12"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 1300,
+            "title": "13"
+          },
+          {
+            "group": "Part",
+            "preview": "",
+            "start_seconds": 1400,
+            "title": "14"
+          }
+        ]
+      },
+      "strict": false
+    }
+  ],
+  "format_version": 1,
+  "source": "src/podcast_news_lab/episodes/knowledge_chapters.py",
+  "source_sha256": "412b9d365fe3930074ae0869615c3eb203c6eceb9ac682c26ace1217007a9eef"
+}

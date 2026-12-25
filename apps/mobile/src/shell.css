@@ -1,0 +1,8 @@
+.mobile-pilot-route { padding: 16px; }
+.device-library-cover { width: 48px; height: 48px; flex: 0 0 48px; object-fit: cover; border-radius: 6px; background: var(--surface-muted); }
+@media (min-width: 768px) { .mobile-pilot-route { padding-inline: 24px; } }
+html[data-page-hidden="true"] *,
+html[data-page-hidden="true"] *::before,
+html[data-page-hidden="true"] *::after {
+  animation-play-state: paused !important;
+}

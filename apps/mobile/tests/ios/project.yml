@@ -1,0 +1,29 @@
+name: LintinPilotUI
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  PilotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - ${LINTIN_PILOT_UI_SOURCES}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lintin.pilot.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  PilotUITests:
+    build:
+      targets:
+        PilotUITests: [test]
+    test:
+      environmentVariables:
+        LINTIN_PILOT_PUBLIC_RSS: ${LINTIN_PILOT_PUBLIC_RSS}
+        LINTIN_PILOT_WEB_RELOAD: ${LINTIN_PILOT_WEB_RELOAD}
+        LINTIN_PILOT_FEED_URL: ${LINTIN_PILOT_FEED_URL}
+      targets:
+        - PilotUITests
+      gatherCoverageData: false

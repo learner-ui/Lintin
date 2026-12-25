@@ -1,0 +1,25 @@
+.rail { display: grid; grid-auto-flow: column; overflow: hidden; margin-right: -24px; gap: 16px; }
+.item { min-width: 0; }
+.cover, .line, .short { background: var(--surface-muted); border-radius: 6px; animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite; }
+.collections { grid-auto-columns: 256px; }
+.collections .cover { height: 152px; }
+.podcasts { grid-auto-columns: 128px; }
+.podcasts .cover { aspect-ratio: 1; }
+.copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.podcasts .copy { margin-top: 4px; }
+.line { height: 20px; width: 100%; }
+.short { height: 20px; width: 50%; }
+.episodes { grid-auto-columns: 576px; grid-template-rows: repeat(3, auto); }
+.episodes .item { display: flex; align-items: center; gap: 8px; }
+.episodes .cover { width: 80px; height: 80px; flex: 0 0 80px; }
+.episodes .copy { flex: 1; gap: 8px; }
+.episodes .short { height: 16px; width: 38%; }
+@media (max-width: 639px) {
+  .rail { margin-right: -16px; }
+  .collections { grid-auto-columns: 232px; gap: 12px; margin-left: -4px; }
+  .podcasts { grid-auto-columns: 112px; }
+  .episodes { grid-auto-columns: 344px; }
+}
+@media (max-width: 360px) { .episodes { grid-auto-columns: 288px; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .cover, .line, .short { animation: none; } }

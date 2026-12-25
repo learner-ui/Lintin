@@ -1,0 +1,9 @@
+.orbit { position: relative; width: 50px; height: 50px; flex: 0 0 50px; border-radius: 50%; background: linear-gradient(#9b59b6, #84cdfa, #5ad1cd); animation: spin 1s linear infinite; }
+.orbit::after { content: ""; position: absolute; z-index: 1; inset: 6px; border-radius: 50%; background: var(--surface-paper); }
+.orbit span { position: absolute; inset: 0; border-radius: 50%; background: inherit; }
+.orbit span:nth-child(1) { filter: blur(5px); }
+.orbit span:nth-child(2) { filter: blur(10px); }
+.orbit span:nth-child(3) { filter: blur(25px); }
+.orbit span:nth-child(4) { filter: blur(50px); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }

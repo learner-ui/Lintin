@@ -1,0 +1,14 @@
+.memberGate {
+  min-height: calc(100dvh - 128px);
+  display: grid;
+  place-items: center;
+  padding: 48px 24px 80px;
+  text-align: center;
+}
+.memberGateContent { max-width: 440px; }
+.memberGateContent h2 { font-size: 24px; line-height: 32px; font-weight: 650; }
+.memberGateContent p { margin-top: 12px; color: var(--text-secondary); line-height: 24px; }
+.memberGateActions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+.memberGatePrimary { padding: 10px 18px; border-radius: 6px; background: var(--text-primary); color: var(--surface-paper); font-size: 14px; font-weight: 600; }
+.memberGateSecondary { color: var(--text-secondary); font-size: 13px; }
+.memberGatePrimary:focus-visible, .memberGateSecondary:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }

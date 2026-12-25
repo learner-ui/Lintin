@@ -1,0 +1,25 @@
+.grid.grid { width: 100%; max-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 16px; margin-top: 28px; }
+.grid .card { position: relative; display: flex; align-items: stretch; min-width: 0; min-height: 0; margin: 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; transition: background-color 150ms cubic-bezier(.4,0,.2,1); }
+.card .main { position: relative; display: flex; align-items: flex-start; align-self: stretch; flex: 1; min-width: 0; min-height: 0; gap: 8px; padding: 16px 4px 8px 12px; }
+.main .icon { width: 20px; height: 20px; flex: 0 0 20px; display: block; margin-top: 2px; overflow: visible; }
+.main .copy { display: block; min-width: 0; }
+.main .copy strong { display: block; white-space: normal; overflow-wrap: anywhere; font-size: 16px; line-height: 24px; font-weight: 400; }
+.main .badges { position: absolute; top: -12px; left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; gap: 4px; pointer-events: none; }
+.kind { display: inline-flex; align-items: center; gap: 2px; height: 18px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); font: 12px/16px "Roboto Mono", monospace; }
+.covers { display: flex; flex-direction: row-reverse; align-items: center; }
+.covers > * { width: 24px; height: 24px; flex: 0 0 24px; border: 2px solid var(--line); border-radius: 4px; transform: rotate(6deg); background: var(--surface); object-fit: cover; }
+.covers > img { margin-right: -4px; }
+.count { display: grid; place-items: center; color: var(--muted); font-size: 12px; line-height: 16px; }
+.card .menu { position: relative; inset: auto; flex: 0 0 40px; width: 40px; align-self: stretch; }
+.menu .trigger { position: static; width: 100%; height: 100%; min-height: 48px; padding: 0 12px; display: grid; place-items: center; }
+.empty { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .card .main { padding: 16px 8px 8px 24px; }
+  .main .icon { margin-top: 4px; }
+  .main .copy strong { font-size: 18px; line-height: 28px; }
+  .card .menu { width: 49px; flex-basis: 49px; }
+  .menu .trigger { min-height: 52px; padding: 0 16px; }
+}
+@media (min-width: 1024px) { .grid.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (hover: hover) and (pointer: fine) { .grid .card:hover { background: var(--surface-muted); } }
+@media (prefers-reduced-motion: reduce) { .grid .card { transition: none; } }

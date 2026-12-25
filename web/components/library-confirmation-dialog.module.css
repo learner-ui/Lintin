@@ -1,0 +1,25 @@
+.dialog { composes: surface from "./library-modal-backdrop.module.css"; position: fixed; inset: 0; margin: auto; width: 512px; max-width: 100%; height: fit-content; max-height: calc(100dvh - 24px); overflow-y: auto; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); animation: appear 150ms ease-out; }
+.dialog:not([open]) { display: none; }
+.dialog header { height: 36px; }
+.dialog h2 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; }
+.dialog p { margin: 16px 0; font-size: 14px; line-height: 20px; }
+.actions { display: grid; gap: 8px; }
+.actions button { height: 40px; padding: 8px 16px; border: 0; border-radius: 6px; font: 500 14px/20px var(--font-ui); background: var(--surface-muted); color: var(--ink); cursor: pointer; }
+.actions .delete { background: #ef4444; color: white; }
+.actions .confirm { background: var(--ink); color: var(--surface); }
+.actions button:disabled { opacity: .5; cursor: default; }
+.dialog .error { color: var(--danger, #b42318); }
+.download { background: var(--surface-paper); }
+.download h2, .download p { text-align: center; }
+.download p { color: var(--muted); }
+.download .actions button[data-cancel] { border: 1px solid var(--line); background: transparent; }
+.accountConfirmation { background: var(--surface-paper); padding: 28px 26px; }
+.accountConfirmation header { height: 28px; }
+.accountConfirmation h2 { font-size: 20px; line-height: 28px; text-align: center; }
+.accountConfirmation p { margin: 24px 0; font-size: 16px; line-height: 24px; text-align: center; color: var(--muted); }
+.accountConfirmation .actions button { height: 44px; font-size: 16px; }
+.accountConfirmation .actions .delete { background: #ff293d; }
+.accountConfirmation .actions button[data-cancel] { border: 1px solid var(--line); background: transparent; }
+@keyframes appear { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }
+@media(max-width:639px) { .dialog { width: 100%; border-radius: 0; } }
+@media(prefers-reduced-motion:reduce) { .dialog { animation: none; } }

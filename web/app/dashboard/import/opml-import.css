@@ -1,0 +1,64 @@
+.opml-dialog { position: fixed; inset: 0; width: min(896px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--surface-paper); color: var(--text-primary); box-shadow: 0 10px 20px #0002; overflow: hidden; }
+.opml-dialog[open]:not(.is-confirm) { display: flex; flex-direction: column; }
+.opml-dialog::backdrop { background: color-mix(in srgb,var(--surface-canvas) 80%, transparent); backdrop-filter: blur(4px); }
+.opml-dialog > header { flex-shrink: 0; padding: 20px; border-bottom: 1px solid var(--border-subtle); }
+.content-import-page .opml-dialog h2 { display: block; margin: 0; padding-right: 20px; font-size: 18px; font-weight: 600; line-height: 18px; }
+.content-import-page .opml-dialog > header > p { margin: 6px 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.opml-dialog button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; height: 40px; padding: 8px 16px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-paper); color: var(--text-primary); font-size: 14px; font-weight: 500; line-height: 20px; cursor: pointer; white-space: nowrap; }
+.opml-dialog button:hover { background: var(--surface-muted); }
+.opml-dialog button:disabled { opacity: .5; cursor: default; }
+.opml-validation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; padding-top: 12px; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.opml-validation progress { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 8px; overflow: hidden; }
+.opml-validation progress::-webkit-progress-bar { background: var(--surface-muted); }
+.opml-validation progress::-webkit-progress-value { background: var(--accent-primary); border-radius: 8px; }
+.opml-toolbar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-bottom: 1px solid var(--border-subtle); }
+.opml-toolbar label { display: flex; align-items: center; gap: 12px; margin-left: 8px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.opml-dialog input[type=checkbox] { appearance: auto; width: 16px; height: 16px; margin: 0; accent-color: var(--accent-primary); flex-shrink: 0; }
+.opml-bulk { position: relative; }
+.opml-toolbar button { height: 36px; padding: 0 12px; }
+.opml-bulk-menu { position: absolute; right: 0; top: 40px; min-width: 170px; z-index: 1; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 4px; background: var(--surface-paper); box-shadow: 0 4px 12px #0002; }
+.opml-bulk-menu button { width: 100%; border: 0; justify-content: flex-start; }
+.opml-feed-list { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 16px; }
+.opml-feed { display: grid; grid-template-columns: 16px 40px minmax(0,1fr); gap: 12px; padding: 16px 4px; }
+.opml-feed + .opml-feed { border-top: 1px solid var(--border-subtle); }
+.opml-dialog .opml-feed > input { margin-top: 12px; }
+.opml-cover { width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-muted); overflow: hidden; }
+.opml-cover img { width: 100%; height: 100%; object-fit: cover; }
+.opml-feed-main { min-width: 0; }
+.opml-feed-meta { position: relative; min-height: 76px; padding-right: 70px; }
+.opml-feed-main strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 500; }
+.content-import-page .opml-feed-main p { margin: 0; font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opml-status { position: absolute; top: 0; right: 0; display: inline-block; border-radius: 16px; padding: 2px 12px; font-size: 12px; line-height: 18px; background: var(--surface-muted); color: var(--text-primary); font-weight: 500; }
+.opml-status.is-invalid,.opml-status.is-failed,.content-import-page .opml-feed-main .opml-error { color: var(--danger, #b42318); }
+.content-import-page .opml-feed-main .opml-error { white-space: normal; overflow-wrap: anywhere; }
+.opml-settings { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.opml-visibility { display: flex; background: var(--surface-muted); border-radius: 6px; padding: 4px; }
+.opml-visibility button { height: 32px; width: 96px; padding: 6px 12px; border: 0; background: transparent; }
+.opml-visibility button[aria-pressed=true] { background: var(--surface-paper); box-shadow: 0 1px 2px #0001; }
+.opml-notification { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.opml-notification > svg { color: var(--text-secondary); }
+.opml-dialog .opml-notification input { appearance: none; width: 44px; height: 24px; padding: 2px; border-radius: 20px; background: var(--border-subtle); }
+.opml-notification input::before { content: ''; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-paper); transition: transform 150ms; }
+.opml-dialog .opml-notification input:checked { background: var(--accent-primary); }
+.opml-notification input:checked::before { transform: translateX(20px); }
+.opml-dialog footer { flex-shrink: 0; display: flex; gap: 8px; padding: 16px; border-top: 1px solid var(--border-subtle); }
+.opml-dialog footer > span { flex: 1; }
+.opml-dialog .opml-primary { background: var(--text-primary); color: var(--surface-paper); }
+.opml-dialog .opml-close { position: absolute; right: 16px; top: 16px; padding: 0; border: 0; width: 16px; height: 16px; min-width: 0; background: transparent; }
+.opml-dialog.is-confirm { width: min(512px,calc(100% - 32px)); padding: 24px; }
+.opml-dialog.is-confirm footer { margin-top: 16px; padding: 0; border: 0; }
+@media (max-width: 639px) {
+  .opml-dialog:not(.is-confirm) { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .opml-dialog > header { padding: 16px; }
+  .opml-dialog .opml-toolbar label { margin-left: 4px; }
+  .opml-dialog .opml-feed-list { flex: 1; padding: 0 12px; }
+  .opml-feed-meta { min-height: 0; padding: 0; }
+  .opml-status { position: static; margin-top: 4px; }
+  .opml-settings { flex-direction: column; align-items: stretch; margin-top: 52px; }
+  .opml-visibility { align-self: flex-start; }
+  .opml-notification input { margin-left: auto !important; }
+  .opml-dialog footer { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px; }
+  .opml-dialog footer > span { display: none; }
+  .opml-dialog footer button { width: 100%; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .opml-notification input::before { transition: none; } }

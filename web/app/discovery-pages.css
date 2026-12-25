@@ -1,0 +1,273 @@
+.app-shell:has(.discovery-page) {
+  grid-template-columns: var(--app-sidebar-width) minmax(0, 1fr);
+}
+
+body:has(.discovery-page) .sidebar {
+  width: var(--app-sidebar-width);
+  padding-inline: 12px;
+}
+
+body:has(.discovery-page) .topbar {
+  height: 52px;
+  padding-inline: 24px;
+  border-bottom-color: transparent;
+  background: var(--surface-canvas);
+  backdrop-filter: none;
+}
+
+body:has(.discovery-page) .topbar-actions {
+  gap: 8px;
+  margin-left: auto;
+}
+
+body:has(.discovery-page) .topbar-icon,
+body:has(.discovery-page) .topbar-back {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+
+body:has(.discovery-page) .topbar-icon:hover,
+body:has(.discovery-page) .topbar-back:hover {
+  background: var(--surface-muted);
+}
+
+body:has(.discovery-page) .page-frame {
+  width: calc(100% - 48px);
+  max-width: none;
+  padding: 16px 0 110px;
+}
+
+.discovery-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.discovery-page > h1 {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.discovery-page > h1 svg {
+  margin-right: 4px;
+  flex: 0 0 auto;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.discovery-episode-card {
+  position: relative;
+  width: 100%;
+  height: 88px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.discovery-episode-card .discovery-card-copy {
+  padding-right: 24px;
+}
+
+.discovery-episode-card.ui-reveal-card.is-episode .discovery-card-chevron.ui-reveal-card-chevron {
+  top: calc(100% - 16px);
+}
+
+.discovery-episode-cover {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+}
+
+.discovery-episode-cover > img:first-child,
+.discovery-episode-cover > span:first-child {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+.discovery-episode-cover .discovery-podcast-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--surface-canvas);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.discovery-card-copy {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 8px;
+}
+
+.discovery-card-copy h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.discovery-card-copy small {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discovery-card-copy small svg {
+  flex: 0 0 auto;
+}
+
+.discovery-podcast-card {
+  width: 100%;
+  height: 96px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.discovery-podcast-card:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.discovery-podcast-card > img,
+.discovery-podcast-placeholder {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 96px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+.discovery-podcast-card .discovery-card-copy {
+  margin-left: 12px;
+}
+
+.discovery-status {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.discovery-error {
+  color: #a33636;
+}
+
+@media (max-width: 1279px) {
+  .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell:has(.discovery-page) {
+    display: block;
+  }
+
+  body:has(.discovery-page) .sidebar {
+    display: none;
+  }
+
+  body:has(.discovery-page) .main-stage {
+    width: 100%;
+  }
+
+  body:has(.discovery-page) .topbar {
+    height: 40px;
+  }
+
+  body:has(.discovery-page) .page-frame {
+    width: calc(100% - 48px);
+    padding-top: 24px;
+  }
+
+  body:has(.discovery-page) .mobile-nav {
+    display: grid;
+  }
+
+  .discovery-page > h1 {
+    font-size: 18px;
+  }
+
+  .discovery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(.discovery-page) .topbar {
+    height: 32px;
+    min-height: 32px;
+    padding-inline: 12px;
+  }
+
+  body:has(.discovery-page) .topbar-actions {
+    width: auto;
+    gap: 2px;
+    margin-left: auto;
+  }
+
+  body:has(.discovery-page) .topbar-icon,
+  body:has(.discovery-page) .topbar-back {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+  }
+
+  body:has(.discovery-page) .page-frame {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-podcast-card {
+    transition: none;
+  }
+}

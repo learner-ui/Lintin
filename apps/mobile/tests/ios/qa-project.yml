@@ -1,0 +1,25 @@
+name: LintinQADriver
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  QADriverUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - ${LINTIN_QA_SOURCES}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lintin.qa.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  QADriverUITests:
+    build:
+      targets:
+        QADriverUITests: [test]
+    test:
+      targets:
+        - QADriverUITests
+      gatherCoverageData: false

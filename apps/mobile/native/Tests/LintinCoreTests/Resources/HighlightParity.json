@@ -1,0 +1,4243 @@
+{
+  "cases": [
+    {
+      "arguments": {
+        "text": "\t中\t文\t。\tEnglish\twords\t"
+      },
+      "error": null,
+      "name": "normalize-space-9",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": "\n中\n文\n。\nEnglish\nwords\n"
+      },
+      "error": null,
+      "name": "normalize-space-10",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": "\u000b中\u000b文\u000b。\u000bEnglish\u000bwords\u000b"
+      },
+      "error": null,
+      "name": "normalize-space-11",
+      "operation": "normalize",
+      "output": "中文。\u000bEnglish\u000bwords"
+    },
+    {
+      "arguments": {
+        "text": "\f中\f文\f。\fEnglish\fwords\f"
+      },
+      "error": null,
+      "name": "normalize-space-12",
+      "operation": "normalize",
+      "output": "中文。\fEnglish\fwords"
+    },
+    {
+      "arguments": {
+        "text": "\r中\r文\r。\rEnglish\rwords\r"
+      },
+      "error": null,
+      "name": "normalize-space-13",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": "\u001c中\u001c文\u001c。\u001cEnglish\u001cwords\u001c"
+      },
+      "error": null,
+      "name": "normalize-space-28",
+      "operation": "normalize",
+      "output": "中文。\u001cEnglish\u001cwords"
+    },
+    {
+      "arguments": {
+        "text": "\u001d中\u001d文\u001d。\u001dEnglish\u001dwords\u001d"
+      },
+      "error": null,
+      "name": "normalize-space-29",
+      "operation": "normalize",
+      "output": "中文。\u001dEnglish\u001dwords"
+    },
+    {
+      "arguments": {
+        "text": "\u001e中\u001e文\u001e。\u001eEnglish\u001ewords\u001e"
+      },
+      "error": null,
+      "name": "normalize-space-30",
+      "operation": "normalize",
+      "output": "中文。\u001eEnglish\u001ewords"
+    },
+    {
+      "arguments": {
+        "text": "\u001f中\u001f文\u001f。\u001fEnglish\u001fwords\u001f"
+      },
+      "error": null,
+      "name": "normalize-space-31",
+      "operation": "normalize",
+      "output": "中文。\u001fEnglish\u001fwords"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-32",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": "中文。Englishwords"
+      },
+      "error": null,
+      "name": "normalize-space-133",
+      "operation": "normalize",
+      "output": "中文。Englishwords"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-160",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-5760",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8192",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8193",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8194",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8195",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8196",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8197",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8198",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8199",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8200",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8201",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8202",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8232",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8233",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8239",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": " 中 文 。 English words "
+      },
+      "error": null,
+      "name": "normalize-space-8287",
+      "operation": "normalize",
+      "output": "中文。 English words"
+    },
+    {
+      "arguments": {
+        "text": "　中　文　。　English　words　"
+      },
+      "error": null,
+      "name": "normalize-space-12288",
+      "operation": "normalize",
+      "output": "中文。　English　words"
+    },
+    {
+      "arguments": {
+        "text": "​中​文​。​English​words​"
+      },
+      "error": null,
+      "name": "normalize-space-8203",
+      "operation": "normalize",
+      "output": "​中​文​。​English​words​"
+    },
+    {
+      "arguments": {
+        "text": "﻿中﻿文﻿。﻿English﻿words﻿"
+      },
+      "error": null,
+      "name": "normalize-space-65279",
+      "operation": "normalize",
+      "output": "﻿中﻿文﻿。﻿English﻿words﻿"
+    },
+    {
+      "arguments": {
+        "text": ""
+      },
+      "error": null,
+      "name": "normalize-0",
+      "operation": "normalize",
+      "output": ""
+    },
+    {
+      "arguments": {
+        "text": " \t "
+      },
+      "error": null,
+      "name": "normalize-1",
+      "operation": "normalize",
+      "output": ""
+    },
+    {
+      "arguments": {
+        "text": "（ 韩 国 ） 한 글 。"
+      },
+      "error": null,
+      "name": "normalize-2",
+      "operation": "normalize",
+      "output": "（韩国）한글。"
+    },
+    {
+      "arguments": {
+        "text": "á b é"
+      },
+      "error": null,
+      "name": "normalize-3",
+      "operation": "normalize",
+      "output": "á b é"
+    },
+    {
+      "arguments": {
+        "text": "中 文 、 日 本 語"
+      },
+      "error": null,
+      "name": "normalize-4",
+      "operation": "normalize",
+      "output": "中文、日本語"
+    },
+    {
+      "arguments": {
+        "text": "Open  AI costs 3.5%"
+      },
+      "error": null,
+      "name": "normalize-5",
+      "operation": "normalize",
+      "output": "Open AI costs 3.5%"
+    },
+    {
+      "arguments": {
+        "text": "漢 𠀀 字"
+      },
+      "error": null,
+      "name": "normalize-6",
+      "operation": "normalize",
+      "output": "漢 𠀀 字"
+    },
+    {
+      "arguments": {
+        "text": "「 中 文 」"
+      },
+      "error": null,
+      "name": "normalize-7",
+      "operation": "normalize",
+      "output": "「中文」"
+    },
+    {
+      "arguments": {
+        "text": "Ａ Ｂ １ ２"
+      },
+      "error": null,
+      "name": "normalize-8",
+      "operation": "normalize",
+      "output": "Ａ Ｂ １ ２"
+    },
+    {
+      "arguments": {
+        "source": "Good ideas, still need feedback",
+        "target": "Good ideas still need feedback."
+      },
+      "error": null,
+      "name": "lossless-0",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "source": "become, you",
+        "target": "becomeyou"
+      },
+      "error": null,
+      "name": "lossless-1",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "增长3.5%",
+        "target": "增长35%"
+      },
+      "error": null,
+      "name": "lossless-2",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "增长3.5%",
+        "target": "增长3.5"
+      },
+      "error": null,
+      "name": "lossless-3",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "变化-3.5%",
+        "target": "变化3.5%"
+      },
+      "error": null,
+      "name": "lossless-4",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "尚未批准",
+        "target": "已经批准"
+      },
+      "error": null,
+      "name": "lossless-5",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "Don’t change",
+        "target": "Don't change"
+      },
+      "error": null,
+      "name": "lossless-6",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "source": "十二点五万元",
+        "target": "十二点五万元。"
+      },
+      "error": null,
+      "name": "lossless-7",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "source": "一。分钱",
+        "target": "一分钱"
+      },
+      "error": null,
+      "name": "lossless-8",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "source": "3.5",
+        "target": "3。5"
+      },
+      "error": null,
+      "name": "lossless-9",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "á",
+        "target": "a"
+      },
+      "error": null,
+      "name": "lossless-10",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "source": "é",
+        "target": "é"
+      },
+      "error": null,
+      "name": "lossless-11",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "ＡＢ１２",
+        "target": "ＡＢ１２。"
+      },
+      "error": null,
+      "name": "lossless-12",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "source": "x_1",
+        "target": "x1"
+      },
+      "error": null,
+      "name": "lossless-13",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "value +٣.٥%",
+        "target": "value ٣.٥%"
+      },
+      "error": null,
+      "name": "lossless-14",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "⁴",
+        "target": "4"
+      },
+      "error": null,
+      "name": "lossless-15",
+      "operation": "lossless",
+      "output": false
+    },
+    {
+      "arguments": {
+        "source": "３.５%",
+        "target": "３５%"
+      },
+      "error": null,
+      "name": "lossless-16",
+      "operation": "lossless",
+      "output": true
+    },
+    {
+      "arguments": {
+        "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。",
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": null,
+      "name": "select-raw-codepoints",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 34,
+            "start_character": 4,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "产品对用户干扰更少可以远离屏幕追踪健康状况",
+        "text": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "Good ideas still need feedback from customers.",
+        "sources": [
+          "Earlier. Good ideas still",
+          "need feedback",
+          "from customers. Later."
+        ]
+      },
+      "error": null,
+      "name": "select-cross-units",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 25,
+            "start_character": 9,
+            "unit_index": 0
+          },
+          {
+            "end_character": 13,
+            "start_character": 0,
+            "unit_index": 1
+          },
+          {
+            "end_character": 14,
+            "start_character": 0,
+            "unit_index": 2
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "Good ideas still need feedback from customers",
+        "text": "Good ideas still need feedback from customers."
+      }
+    },
+    {
+      "arguments": {
+        "quote": "Good ideas still need feedback.",
+        "sources": [
+          "Good ideas",
+          "",
+          "still need feedback."
+        ]
+      },
+      "error": null,
+      "name": "select-empty-middle",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 10,
+            "start_character": 0,
+            "unit_index": 0
+          },
+          {
+            "end_character": 0,
+            "start_character": 0,
+            "unit_index": 1
+          },
+          {
+            "end_character": 19,
+            "start_character": 0,
+            "unit_index": 2
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "Good ideas  still need feedback",
+        "text": "Good ideas still need feedback."
+      }
+    },
+    {
+      "arguments": {
+        "quote": "",
+        "sources": [
+          ""
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-length-0",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "字",
+        "sources": [
+          "字"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-length-1",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "字字字字字字字字字字字",
+        "sources": [
+          "字字字字字字字字字字字"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-length-11",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "字字字字字字字字字字字字",
+        "sources": [
+          "字字字字字字字字字字字字"
+        ]
+      },
+      "error": null,
+      "name": "select-length-12",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 12,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "字字字字字字字字字字字字",
+        "text": "字字字字字字字字字字字字"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "sources": [
+          "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+        ]
+      },
+      "error": null,
+      "name": "select-length-799",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 799,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "text": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "sources": [
+          "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+        ]
+      },
+      "error": null,
+      "name": "select-length-800",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 800,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "text": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "sources": [
+          "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-length-801",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": null,
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-bad-0",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": true,
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-bad-1",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": 12,
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-bad-2",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": [],
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-bad-3",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": {},
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-bad-4",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "。。。。。。。。。。。。",
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote is not a contiguous passage of its selected source",
+      "name": "select-bad-5",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "            ",
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-bad-6",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "😀😀😀😀😀😀😀😀😀😀😀😀",
+        "sources": [
+          "😀😀😀😀😀😀😀😀😀😀😀😀"
+        ]
+      },
+      "error": null,
+      "name": "select-unicode-0",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 12,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "😀😀😀😀😀😀😀😀😀😀😀😀",
+        "text": "😀😀😀😀😀😀😀😀😀😀😀😀"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "éééééé",
+        "sources": [
+          "éééééé"
+        ]
+      },
+      "error": null,
+      "name": "select-unicode-1",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 12,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "éééééé",
+        "text": "éééééé"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "éééééé",
+        "sources": [
+          "éééééé"
+        ]
+      },
+      "error": "Highlight quote needs 12 to 800 nonspace source characters",
+      "name": "select-unicode-2",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻",
+        "sources": [
+          "👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻"
+        ]
+      },
+      "error": null,
+      "name": "select-unicode-3",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 18,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻",
+        "text": "👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻👩‍💻"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "a​ba​ba​ba​ba​ba​b",
+        "sources": [
+          "a​ba​ba​ba​ba​ba​b"
+        ]
+      },
+      "error": null,
+      "name": "select-unicode-4",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 18,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "a​ba​ba​ba​ba​ba​b",
+        "text": "a​ba​ba​ba​ba​ba​b"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字",
+        "sources": [
+          "\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字\u001c字"
+        ]
+      },
+      "error": null,
+      "name": "select-unicode-5",
+      "operation": "select",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 24,
+            "start_character": 1,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "字字字字字字字字字字字字",
+        "text": "字字字字字字字字字字字字"
+      }
+    },
+    {
+      "arguments": {
+        "quote": "字字字字字字字字字字字字",
+        "sources": [
+          "字字字字字字字字字字字字字"
+        ]
+      },
+      "error": "Highlight quote is ambiguous within its selected source",
+      "name": "select-overlap",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。",
+        "sources": [
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。",
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        ]
+      },
+      "error": "Highlight quote is ambiguous within its selected source",
+      "name": "select-duplicate",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "Good ideas need feedback",
+        "sources": [
+          "Good ideas still need feedback"
+        ]
+      },
+      "error": "Highlight quote is not a contiguous passage of its selected source",
+      "name": "select-noncontiguous",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "Goodideas still need feedback",
+        "sources": [
+          "Good ideas still need feedback"
+        ]
+      },
+      "error": "Highlight quote changes source words, numbers or their meaning",
+      "name": "select-english-join",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "Costs increased to 35% today",
+        "sources": [
+          "Costs increased to 3.5% today"
+        ]
+      },
+      "error": "Highlight quote changes source words, numbers or their meaning",
+      "name": "select-decimal",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "éééééééééééé",
+        "sources": [
+          "éééééééééééé"
+        ]
+      },
+      "error": "Highlight quote is not a contiguous passage of its selected source",
+      "name": "select-canonical",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。",
+        "sources": []
+      },
+      "error": "Highlight quote is not a contiguous passage of its selected source",
+      "name": "select-no-source",
+      "operation": "select",
+      "output": null
+    },
+    {
+      "arguments": {
+        "end": "feedback",
+        "sources": [
+          "Good ideas still need feedback. Next thought."
+        ],
+        "start": "Good ideas"
+      },
+      "error": null,
+      "name": "between-0",
+      "operation": "between",
+      "output": "Good ideas still need feedback."
+    },
+    {
+      "arguments": {
+        "end": "健康状况",
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ],
+        "start": "产 品"
+      },
+      "error": null,
+      "name": "between-1",
+      "operation": "between",
+      "output": "产品对用户干扰更少可以远离屏幕追踪健康状况"
+    },
+    {
+      "arguments": {
+        "end": "ideas",
+        "sources": [
+          "Good ideas are here."
+        ],
+        "start": "ideas"
+      },
+      "error": null,
+      "name": "between-2",
+      "operation": "between",
+      "output": "ideas"
+    },
+    {
+      "arguments": {
+        "end": "feedback",
+        "sources": [],
+        "start": null
+      },
+      "error": "Highlight needs exact source start and end anchors",
+      "name": "between-3",
+      "operation": "between",
+      "output": null
+    },
+    {
+      "arguments": {
+        "end": "feedback",
+        "sources": [],
+        "start": " "
+      },
+      "error": "Highlight needs exact source start and end anchors",
+      "name": "between-4",
+      "operation": "between",
+      "output": null
+    },
+    {
+      "arguments": {
+        "end": "。",
+        "sources": [
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        ],
+        "start": "。"
+      },
+      "error": "Highlight anchors must uniquely match the consecutive original source",
+      "name": "between-5",
+      "operation": "between",
+      "output": null
+    },
+    {
+      "arguments": {
+        "end": "feedback",
+        "sources": [
+          "Good ideas need feedback. Good ideas."
+        ],
+        "start": "Good"
+      },
+      "error": "Highlight anchors must uniquely match the consecutive original source",
+      "name": "between-6",
+      "operation": "between",
+      "output": null
+    },
+    {
+      "arguments": {
+        "end": "Good",
+        "sources": [
+          "Good ideas need feedback."
+        ],
+        "start": "feedback"
+      },
+      "error": "Highlight anchors must uniquely match the consecutive original source",
+      "name": "between-7",
+      "operation": "between",
+      "output": null
+    },
+    {
+      "arguments": {
+        "end": "feedback",
+        "sources": [
+          "Good ideas need feedback. More feedback."
+        ],
+        "start": "Good"
+      },
+      "error": "Highlight anchors must uniquely match the consecutive original source",
+      "name": "between-8",
+      "operation": "between",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "成本",
+            "mark": ""
+          },
+          {
+            "after": "上升",
+            "mark": "。"
+          }
+        ],
+        "text": "成本。仍然会上升，"
+      },
+      "error": null,
+      "name": "punctuate-0",
+      "operation": "punctuate",
+      "output": "成本仍然会上升。"
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "become,",
+            "mark": ""
+          }
+        ],
+        "text": "Models become, you know, useful."
+      },
+      "error": null,
+      "name": "punctuate-1",
+      "operation": "punctuate",
+      "output": "Models become you know, useful."
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "一。",
+            "mark": ""
+          }
+        ],
+        "text": "基础投入不止一。分钱。"
+      },
+      "error": null,
+      "name": "punctuate-2",
+      "operation": "punctuate",
+      "output": "基础投入不止一分钱。"
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "3",
+            "mark": ""
+          }
+        ],
+        "text": "增长3.5%"
+      },
+      "error": "Punctuation edits change source words or numeric meaning",
+      "name": "punctuate-3",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "业务",
+            "mark": "。"
+          }
+        ],
+        "text": "业务业务"
+      },
+      "error": "Punctuation needs a unique exact source anchor and separator",
+      "name": "punctuate-4",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "原文",
+            "mark": "已经"
+          }
+        ],
+        "text": "原文"
+      },
+      "error": "Punctuation needs a unique exact source anchor and separator",
+      "name": "punctuate-5",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "原文",
+            "mark": "。。。。"
+          }
+        ],
+        "text": "原文"
+      },
+      "error": "Punctuation needs a unique exact source anchor and separator",
+      "name": "punctuate-6",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "",
+            "mark": ""
+          }
+        ],
+        "text": "原文"
+      },
+      "error": "Punctuation needs a unique exact source anchor and separator",
+      "name": "punctuate-7",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "原文",
+            "extra": 1,
+            "mark": "。"
+          }
+        ],
+        "text": "原文"
+      },
+      "error": "Punctuation edit requires after and mark",
+      "name": "punctuate-8",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          null
+        ],
+        "text": "原文"
+      },
+      "error": "Punctuation edit requires after and mark",
+      "name": "punctuate-9",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": {},
+        "text": "原文"
+      },
+      "error": "Highlight punctuation edits must be an array",
+      "name": "punctuate-10",
+      "operation": "punctuate",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [],
+        "text": "原文"
+      },
+      "error": null,
+      "name": "punctuate-11",
+      "operation": "punctuate",
+      "output": "原文"
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "after": "a a",
+            "mark": "。"
+          }
+        ],
+        "text": "a a a"
+      },
+      "error": null,
+      "name": "punctuate-12",
+      "operation": "punctuate",
+      "output": "a a。 a"
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "you know, ",
+            "target": ""
+          },
+          {
+            "kind": "repetition",
+            "source": "to, to",
+            "target": "to"
+          }
+        ],
+        "text": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": null,
+      "name": "clean-sequential-audit",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 14,
+            "kind": "filler",
+            "source": "you know, ",
+            "start_character": 4,
+            "target": ""
+          },
+          {
+            "end_character": 15,
+            "kind": "repetition",
+            "source": "to, to",
+            "start_character": 9,
+            "target": "to"
+          }
+        ],
+        "text": "We, need to keep the difficult conditions, not remove them."
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "like",
+            "target": ""
+          }
+        ],
+        "text": "Unlike other products"
+      },
+      "error": "Highlight cleanup cannot remove part of an English word",
+      "name": "clean-0",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "repetition",
+            "source": "not not",
+            "target": "not"
+          }
+        ],
+        "text": "not not approved"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-1",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "might",
+            "target": ""
+          }
+        ],
+        "text": "might be approved"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-2",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "repetition",
+            "source": "33",
+            "target": "3"
+          }
+        ],
+        "text": "33 results"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-3",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "repetition",
+            "source": "不不",
+            "target": "不"
+          }
+        ],
+        "text": "不不可以这样"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-4",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "repetition",
+            "source": "We we",
+            "target": "we"
+          }
+        ],
+        "text": "We we care"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-5",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "repetition",
+            "source": "we we",
+            "target": "we"
+          }
+        ],
+        "text": "we we care"
+      },
+      "error": null,
+      "name": "clean-6",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 5,
+            "kind": "repetition",
+            "source": "we we",
+            "start_character": 0,
+            "target": "we"
+          }
+        ],
+        "text": "we care"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "word_boundary",
+            "source": "CE O",
+            "target": "CEO"
+          }
+        ],
+        "text": "the CE O cares"
+      },
+      "error": null,
+      "name": "clean-7",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 8,
+            "kind": "word_boundary",
+            "source": "CE O",
+            "start_character": 4,
+            "target": "CEO"
+          }
+        ],
+        "text": "the CEO cares"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "word_boundary",
+            "source": "CE O",
+            "target": "CTO"
+          }
+        ],
+        "text": "the CE O cares"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-8",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "kind of",
+            "target": ""
+          }
+        ],
+        "text": "kind of clear"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-9",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "嗯",
+            "target": ""
+          }
+        ],
+        "text": "中文嗯English"
+      },
+      "error": null,
+      "name": "clean-10",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 3,
+            "kind": "filler",
+            "source": "嗯",
+            "start_character": 2,
+            "target": ""
+          }
+        ],
+        "text": "中文 English"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "嗯-",
+            "target": ""
+          }
+        ],
+        "text": "嗯-内容"
+      },
+      "error": null,
+      "name": "clean-11",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 2,
+            "kind": "filler",
+            "source": "嗯-",
+            "start_character": 0,
+            "target": ""
+          }
+        ],
+        "text": "内容"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "word_boundary",
+            "source": "A\u001cB",
+            "target": "AB"
+          }
+        ],
+        "text": "A\u001cB"
+      },
+      "error": null,
+      "name": "clean-12",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 3,
+            "kind": "word_boundary",
+            "source": "A\u001cB",
+            "start_character": 0,
+            "target": "AB"
+          }
+        ],
+        "text": "AB"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "like",
+            "target": ""
+          }
+        ],
+        "text": "like liked"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-13",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": null,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-0",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": true,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-1",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": 1.0,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-2",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": 0,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-3",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": -1,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-4",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": 1,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": null,
+      "name": "clean-occurrence-5",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 10,
+            "kind": "filler",
+            "occurrence": 1,
+            "source": "you know, ",
+            "start_character": 0,
+            "target": ""
+          }
+        ],
+        "text": "you know, the idea"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": 2,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": null,
+      "name": "clean-occurrence-6",
+      "operation": "clean",
+      "output": {
+        "edits": [
+          {
+            "end_character": 20,
+            "kind": "filler",
+            "occurrence": 2,
+            "source": "you know, ",
+            "start_character": 10,
+            "target": ""
+          }
+        ],
+        "text": "you know, the idea"
+      }
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": 3,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-7",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": "2",
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-8",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "occurrence": 9223372036854775808,
+            "source": "you know, ",
+            "target": ""
+          }
+        ],
+        "text": "you know, you know, the idea"
+      },
+      "error": "Highlight cleanup source must match uniquely or specify occurrence",
+      "name": "clean-occurrence-9",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": null,
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup edits must be an array",
+      "name": "clean-malformed-0",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": {},
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup edits must be an array",
+      "name": "clean-malformed-1",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          null
+        ],
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup needs source, target, kind and optional occurrence",
+      "name": "clean-malformed-2",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {}
+        ],
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup needs exact source and target strings",
+      "name": "clean-malformed-3",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "filler",
+            "source": "",
+            "target": ""
+          }
+        ],
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup needs exact source and target strings",
+      "name": "clean-malformed-4",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "kind": "unknown",
+            "source": "uh",
+            "target": ""
+          }
+        ],
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup may only remove fillers/repeated words or join acronym fragments",
+      "name": "clean-malformed-5",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "edits": [
+          {
+            "extra": 1,
+            "kind": "filler",
+            "source": "uh",
+            "target": ""
+          }
+        ],
+        "text": "uh complete source thought"
+      },
+      "error": "Highlight cleanup needs source, target, kind and optional occurrence",
+      "name": "clean-malformed-6",
+      "operation": "clean",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "So I think you can pay lip service and say that you care, or you can be: we actually care.",
+        "source": "So I think you can pay lip service and say that you care, or, you know, you can be like, you know, we actually care."
+      },
+      "error": null,
+      "name": "display-0",
+      "operation": "display",
+      "output": {
+        "edits": [
+          {
+            "end_character": 70,
+            "kind": "filler",
+            "source": [
+              "you",
+              "know"
+            ],
+            "start_character": 62,
+            "target": []
+          },
+          {
+            "end_character": 87,
+            "kind": "filler",
+            "source": [
+              "like"
+            ],
+            "start_character": 83,
+            "target": []
+          },
+          {
+            "end_character": 97,
+            "kind": "filler",
+            "source": [
+              "you",
+              "know"
+            ],
+            "start_character": 89,
+            "target": []
+          }
+        ],
+        "text": "So I think you can pay lip service and say that you care, or you can be: we actually care."
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "So I think you can pay lip service and say that you care, or you can be: we actually care.",
+          "quote": "So I think you can pay lip service and say that you care, or, you know, you can be like, you know, we actually care."
+        },
+        "sources": [
+          "So I think you can pay lip service and say that you care, or, you know, you can be like, you know, we actually care."
+        ]
+      },
+      "error": null,
+      "name": "render-display-0",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [
+            {
+              "end_character": 70,
+              "kind": "filler",
+              "source": [
+                "you",
+                "know"
+              ],
+              "start_character": 62,
+              "target": []
+            },
+            {
+              "end_character": 87,
+              "kind": "filler",
+              "source": [
+                "like"
+              ],
+              "start_character": 83,
+              "target": []
+            },
+            {
+              "end_character": 97,
+              "kind": "filler",
+              "source": [
+                "you",
+                "know"
+              ],
+              "start_character": 89,
+              "target": []
+            }
+          ],
+          "input_quote": "So I think you can pay lip service and say that you care, or, you know, you can be like, you know, we actually care.",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 115,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "So I think you can pay lip service and say that you care, or, you know, you can be like, you know, we actually care",
+        "text": "So I think you can pay lip service and say that you care, or you can be: we actually care."
+      }
+    },
+    {
+      "arguments": {
+        "display": "当时公司的 CEO 说，我只能解释规则，但不能改变决定。",
+        "source": "当时公司的 CE O 说，嗯，我我只能解释规则，但不能改变决定。"
+      },
+      "error": null,
+      "name": "display-1",
+      "operation": "display",
+      "output": {
+        "edits": [
+          {
+            "end_character": 10,
+            "kind": "word_boundary",
+            "source": [
+              "ce",
+              "o"
+            ],
+            "start_character": 6,
+            "target": [
+              "ceo"
+            ]
+          },
+          {
+            "end_character": 14,
+            "kind": "filler",
+            "source": [
+              "嗯"
+            ],
+            "start_character": 13,
+            "target": []
+          },
+          {
+            "end_character": 16,
+            "kind": "repetition",
+            "source": [
+              "我"
+            ],
+            "start_character": 15,
+            "target": []
+          }
+        ],
+        "text": "当时公司的 CEO 说，我只能解释规则，但不能改变决定。"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "当时公司的 CEO 说，我只能解释规则，但不能改变决定。",
+          "quote": "当时公司的 CE O 说，嗯，我我只能解释规则，但不能改变决定。"
+        },
+        "sources": [
+          "当时公司的 CE O 说，嗯，我我只能解释规则，但不能改变决定。"
+        ]
+      },
+      "error": null,
+      "name": "render-display-1",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [
+            {
+              "end_character": 10,
+              "kind": "word_boundary",
+              "source": [
+                "ce",
+                "o"
+              ],
+              "start_character": 6,
+              "target": [
+                "ceo"
+              ]
+            },
+            {
+              "end_character": 14,
+              "kind": "filler",
+              "source": [
+                "嗯"
+              ],
+              "start_character": 13,
+              "target": []
+            },
+            {
+              "end_character": 16,
+              "kind": "repetition",
+              "source": [
+                "我"
+              ],
+              "start_character": 15,
+              "target": []
+            }
+          ],
+          "input_quote": "当时公司的 CE O 说，嗯，我我只能解释规则，但不能改变决定。",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 31,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "当时公司的 CE O 说，嗯，我我只能解释规则，但不能改变决定",
+        "text": "当时公司的 CEO 说，我只能解释规则，但不能改变决定。"
+      }
+    },
+    {
+      "arguments": {
+        "display": "you can keep the source",
+        "source": "you know, you can keep the source"
+      },
+      "error": null,
+      "name": "display-2",
+      "operation": "display",
+      "output": {
+        "edits": [
+          {
+            "end_character": 8,
+            "kind": "filler",
+            "source": [
+              "you",
+              "know"
+            ],
+            "start_character": 0,
+            "target": []
+          }
+        ],
+        "text": "you can keep the source"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "you can keep the source",
+          "quote": "you know, you can keep the source"
+        },
+        "sources": [
+          "you know, you can keep the source"
+        ]
+      },
+      "error": null,
+      "name": "render-display-2",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [
+            {
+              "end_character": 8,
+              "kind": "filler",
+              "source": [
+                "you",
+                "know"
+              ],
+              "start_character": 0,
+              "target": []
+            }
+          ],
+          "input_quote": "you know, you can keep the source",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 33,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "you know, you can keep the source",
+        "text": "you can keep the source"
+      }
+    },
+    {
+      "arguments": {
+        "display": "I mean that it works",
+        "source": "I mean, I mean that it works"
+      },
+      "error": null,
+      "name": "display-3",
+      "operation": "display",
+      "output": {
+        "edits": [
+          {
+            "end_character": 14,
+            "kind": "filler",
+            "source": [
+              "i",
+              "mean"
+            ],
+            "start_character": 8,
+            "target": []
+          }
+        ],
+        "text": "I mean that it works"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "I mean that it works",
+          "quote": "I mean, I mean that it works"
+        },
+        "sources": [
+          "I mean, I mean that it works"
+        ]
+      },
+      "error": null,
+      "name": "render-display-3",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [
+            {
+              "end_character": 14,
+              "kind": "filler",
+              "source": [
+                "i",
+                "mean"
+              ],
+              "start_character": 8,
+              "target": []
+            }
+          ],
+          "input_quote": "I mean, I mean that it works",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 28,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "I mean, I mean that it works",
+        "text": "I mean that it works"
+      }
+    },
+    {
+      "arguments": {
+        "display": "three offers still remain",
+        "source": "three three offers still remain"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-4",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "three offers still remain",
+          "quote": "three three offers still remain"
+        },
+        "sources": [
+          "three three offers still remain"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-4",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "We accept three offers",
+        "source": "We might only accept three offers"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-5",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "We accept three offers",
+          "quote": "We might only accept three offers"
+        },
+        "sources": [
+          "We might only accept three offers"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-5",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "The original conclusion matters",
+        "source": "I think the original conclusion matters"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-6",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "The original conclusion matters",
+          "quote": "I think the original conclusion matters"
+        },
+        "sources": [
+          "I think the original conclusion matters"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-6",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "Costs increased to 35% today",
+        "source": "Costs increased to 3.5% today"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-7",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "Costs increased to 35% today",
+          "quote": "Costs increased to 3.5% today"
+        },
+        "sources": [
+          "Costs increased to 3.5% today"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-7",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "This source keeps",
+        "source": "This source keeps its entire ending"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-8",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "This source keeps",
+          "quote": "This source keeps its entire ending"
+        },
+        "sources": [
+          "This source keeps its entire ending"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-8",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "原来的结论不允许改变任何一个条件",
+        "source": "原来的结论不不允许改变任何一个条件"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-9",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "原来的结论不允许改变任何一个条件",
+          "quote": "原来的结论不不允许改变任何一个条件"
+        },
+        "sources": [
+          "原来的结论不不允许改变任何一个条件"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-9",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "ABCDEF is an acronym",
+        "source": "A B C D E F is an acronym"
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-10",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "ABCDEF is an acronym",
+          "quote": "A B C D E F is an acronym"
+        },
+        "sources": [
+          "A B C D E F is an acronym"
+        ]
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "render-display-10",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "你好 this is the complete source",
+        "source": "你好 😀 this is the complete source"
+      },
+      "error": "Highlight display contains unsupported lexical symbols",
+      "name": "display-11",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "你好 this is the complete source",
+          "quote": "你好 😀 this is the complete source"
+        },
+        "sources": [
+          "你好 😀 this is the complete source"
+        ]
+      },
+      "error": "Highlight display contains unsupported lexical symbols",
+      "name": "render-display-11",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "WE CAN KEEP THESE WORDS",
+        "source": "We can keep these words"
+      },
+      "error": null,
+      "name": "display-12",
+      "operation": "display",
+      "output": {
+        "edits": [],
+        "text": "WE CAN KEEP THESE WORDS"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "WE CAN KEEP THESE WORDS",
+          "quote": "We can keep these words"
+        },
+        "sources": [
+          "We can keep these words"
+        ]
+      },
+      "error": null,
+      "name": "render-display-12",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [],
+          "input_quote": "We can keep these words",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 23,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "We can keep these words",
+        "text": "WE CAN KEEP THESE WORDS"
+      }
+    },
+    {
+      "arguments": {
+        "display": "αβγ this is original",
+        "source": "αβγ this is original"
+      },
+      "error": "Highlight display contains unsupported lexical symbols",
+      "name": "display-13",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "αβγ this is original",
+          "quote": "αβγ this is original"
+        },
+        "sources": [
+          "αβγ this is original"
+        ]
+      },
+      "error": "Highlight display contains unsupported lexical symbols",
+      "name": "render-display-13",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "we keep all these words",
+        "source": "uh, we we we keep all these words"
+      },
+      "error": null,
+      "name": "display-14",
+      "operation": "display",
+      "output": {
+        "edits": [
+          {
+            "end_character": 2,
+            "kind": "filler",
+            "source": [
+              "uh"
+            ],
+            "start_character": 0,
+            "target": []
+          },
+          {
+            "end_character": 6,
+            "kind": "repetition",
+            "source": [
+              "we"
+            ],
+            "start_character": 4,
+            "target": []
+          },
+          {
+            "end_character": 9,
+            "kind": "repetition",
+            "source": [
+              "we"
+            ],
+            "start_character": 7,
+            "target": []
+          }
+        ],
+        "text": "we keep all these words"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_quote": "we keep all these words",
+          "quote": "uh, we we we keep all these words"
+        },
+        "sources": [
+          "uh, we we we keep all these words"
+        ]
+      },
+      "error": null,
+      "name": "render-display-14",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [
+            {
+              "end_character": 2,
+              "kind": "filler",
+              "source": [
+                "uh"
+              ],
+              "start_character": 0,
+              "target": []
+            },
+            {
+              "end_character": 6,
+              "kind": "repetition",
+              "source": [
+                "we"
+              ],
+              "start_character": 4,
+              "target": []
+            },
+            {
+              "end_character": 9,
+              "kind": "repetition",
+              "source": [
+                "we"
+              ],
+              "start_character": 7,
+              "target": []
+            }
+          ],
+          "input_quote": "uh, we we we keep all these words",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 33,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "uh, we we we keep all these words",
+        "text": "we keep all these words"
+      }
+    },
+    {
+      "arguments": {
+        "display": null,
+        "source": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "display-malformed-0",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": true,
+        "source": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "display-malformed-1",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": 12,
+        "source": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "display-malformed-2",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": [],
+        "source": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "display-malformed-3",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "short",
+        "source": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "display-malformed-4",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "display": "。。。。。。。。。。。。",
+        "source": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": "Highlight display changes source words; only fillers, immediate repetitions and acronym spaces may change. Keep all other words and their order.",
+      "name": "display-malformed-5",
+      "operation": "display",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        },
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": null,
+      "name": "render-plain",
+      "operation": "render",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 34,
+            "start_character": 4,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "产品对用户干扰更少可以远离屏幕追踪健康状况",
+        "text": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "punctuation_edits": null,
+          "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        },
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": null,
+      "name": "render-punctuation-alone-ignored",
+      "operation": "render",
+      "output": {
+        "display_span": [
+          {
+            "end_character": 34,
+            "start_character": 4,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "产品对用户干扰更少可以远离屏幕追踪健康状况",
+        "text": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": [
+            {
+              "kind": "filler",
+              "source": "you know, ",
+              "target": ""
+            },
+            {
+              "kind": "repetition",
+              "source": "to, to",
+              "target": "to"
+            }
+          ],
+          "punctuation_edits": [
+            {
+              "after": "We,",
+              "mark": " "
+            }
+          ],
+          "quote": "We, you know, need to, to keep the difficult conditions, not remove them."
+        },
+        "sources": [
+          "We, you know, need to, to keep the difficult conditions, not remove them."
+        ]
+      },
+      "error": null,
+      "name": "render-explicit-cleanup",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [
+            {
+              "end_character": 14,
+              "kind": "filler",
+              "source": "you know, ",
+              "start_character": 4,
+              "target": ""
+            },
+            {
+              "end_character": 15,
+              "kind": "repetition",
+              "source": "to, to",
+              "start_character": 9,
+              "target": "to"
+            }
+          ],
+          "input_quote": "We, you know, need to, to keep the difficult conditions, not remove them.",
+          "punctuation_edits": [
+            {
+              "after": "We,",
+              "mark": " "
+            }
+          ],
+          "version": "highlight-speech-cleanup-v1"
+        },
+        "display_span": [
+          {
+            "end_character": 72,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "We, you know, need to, to keep the difficult conditions, not remove them",
+        "text": "We need to keep the difficult conditions, not remove them."
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": [
+            {
+              "kind": "repetition",
+              "source": "you know you know",
+              "target": "you know"
+            }
+          ],
+          "quote": "you know you know"
+        },
+        "sources": [
+          "you know you know"
+        ]
+      },
+      "error": "Highlight cleanup removed the complete thought",
+      "name": "render-cleanup-too-short",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": null,
+          "display_mode": "faithful_edit",
+          "display_quote": null,
+          "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        },
+        "sources": [
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        ]
+      },
+      "error": "Highlight reading text needs a complete, nonempty thought",
+      "name": "render-faithful-0",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": null,
+          "display_mode": "faithful_edit",
+          "display_quote": "short",
+          "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        },
+        "sources": [
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        ]
+      },
+      "error": "Highlight reading text needs a complete, nonempty thought",
+      "name": "render-faithful-1",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": null,
+          "display_mode": "faithful_edit",
+          "display_quote": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+          "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        },
+        "sources": [
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        ]
+      },
+      "error": "Highlight reading text needs a complete, nonempty thought",
+      "name": "render-faithful-2",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": null,
+          "display_mode": "faithful_edit",
+          "display_quote": "这个编辑器可能让新手少做几次选择，但尚未完成测试。",
+          "quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        },
+        "sources": [
+          "产品对用户干扰更少，可以远离屏幕追踪健康状况。"
+        ]
+      },
+      "error": null,
+      "name": "render-faithful-3",
+      "operation": "render",
+      "output": {
+        "display_rendition": {
+          "input_quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。",
+          "kind": "faithful_edit",
+          "text": "这个编辑器可能让新手少做几次选择，但尚未完成测试。",
+          "version": "highlight-faithful-display-v1"
+        },
+        "display_span": [
+          {
+            "end_character": 22,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况",
+        "text": "这个编辑器可能让新手少做几次选择，但尚未完成测试。"
+      }
+    },
+    {
+      "arguments": {
+        "item": {
+          "display_mode": "faithful_edit",
+          "display_quote": "产品对用户干扰更少，可以远离屏幕追踪健康状况。",
+          "quote": "这段话从来没有在原始录音中出现过"
+        },
+        "sources": [
+          "😀背景 产品 对 用户 干扰 更少 可以 远离 屏幕 追踪 健康状况 下一条报道"
+        ]
+      },
+      "error": "Highlight quote is not a contiguous passage of its selected source",
+      "name": "render-faithful-cannot-invent-source",
+      "operation": "render",
+      "output": null
+    },
+    {
+      "arguments": {
+        "item": {
+          "cleanup_edits": null,
+          "display_quote": "We, you know, need to, to keep the difficult conditions, not remove them.",
+          "punctuation_edits": null,
+          "quote": "We, you know, need to, to keep the difficult conditions, not remove them."
+        },
+        "sources": [
+          "We, you know, need to, to keep the difficult conditions, not remove them."
+        ]
+      },
+      "error": null,
+      "name": "render-display-precedence",
+      "operation": "render",
+      "output": {
+        "display_cleanup": {
+          "edits": [],
+          "input_quote": "We, you know, need to, to keep the difficult conditions, not remove them.",
+          "version": "highlight-speech-display-v2"
+        },
+        "display_span": [
+          {
+            "end_character": 72,
+            "start_character": 0,
+            "unit_index": 0
+          }
+        ],
+        "display_unit_index": 0,
+        "source_quote": "We, you know, need to, to keep the difficult conditions, not remove them",
+        "text": "We, you know, need to, to keep the difficult conditions, not remove them."
+      }
+    },
+    {
+      "arguments": {
+        "text": "We, you know, need to, to keep the difficult conditions, not remove them."
+      },
+      "error": null,
+      "name": "clean_selected-0",
+      "operation": "clean_selected",
+      "output": "We need to keep the difficult conditions, not remove them."
+    },
+    {
+      "arguments": {
+        "text": "当时公司的 CE O 说，嗯，我我只能解释规则，但不能改变决定。"
+      },
+      "error": null,
+      "name": "clean_selected-1",
+      "operation": "clean_selected",
+      "output": "当时公司的 CEO 说，我只能解释规则，但不能改变决定。"
+    },
+    {
+      "arguments": {
+        "text": "you know the answer but you might not agree."
+      },
+      "error": null,
+      "name": "clean_selected-2",
+      "operation": "clean_selected",
+      "output": "You know the answer but you might not agree."
+    },
+    {
+      "arguments": {
+        "text": "it is like a real example and only a possibility."
+      },
+      "error": null,
+      "name": "clean_selected-3",
+      "operation": "clean_selected",
+      "output": "It is like a real example and only a possibility."
+    },
+    {
+      "arguments": {
+        "text": "everyone everyone matters and 人人都可以慢慢地学习。"
+      },
+      "error": null,
+      "name": "clean_selected-4",
+      "operation": "clean_selected",
+      "output": "Everyone everyone matters and 人人都可以慢慢地学习。"
+    },
+    {
+      "arguments": {
+        "text": "three three offers are still not accepted."
+      },
+      "error": null,
+      "name": "clean_selected-5",
+      "operation": "clean_selected",
+      "output": "Three three offers are still not accepted."
+    },
+    {
+      "arguments": {
+        "text": "uh, this is a complete original thought."
+      },
+      "error": null,
+      "name": "clean_selected-6",
+      "operation": "clean_selected",
+      "output": "This is a complete original thought."
+    },
+    {
+      "arguments": {
+        "text": "Uh\u001cthis is a complete original thought."
+      },
+      "error": null,
+      "name": "clean_selected-7",
+      "operation": "clean_selected",
+      "output": "This is a complete original thought."
+    },
+    {
+      "arguments": {
+        "text": "we we we keep all the original conditions."
+      },
+      "error": null,
+      "name": "clean_selected-8",
+      "operation": "clean_selected",
+      "output": "We we keep all the original conditions."
+    },
+    {
+      "arguments": {
+        "text": "我们我们必须保留所有原始条件不能随意改变。"
+      },
+      "error": null,
+      "name": "clean_selected-9",
+      "operation": "clean_selected",
+      "output": "我们我们必须保留所有原始条件不能随意改变。"
+    },
+    {
+      "arguments": {
+        "text": "我我我们必须保留所有原始条件不能随意改变。"
+      },
+      "error": null,
+      "name": "clean_selected-10",
+      "operation": "clean_selected",
+      "output": "我我们必须保留所有原始条件不能随意改变。"
+    },
+    {
+      "arguments": {
+        "text": "就是就是需要保留这句话里的全部限制条件。"
+      },
+      "error": null,
+      "name": "clean_selected-11",
+      "operation": "clean_selected",
+      "output": "就是需要保留这句话里的全部限制条件。"
+    },
+    {
+      "arguments": {
+        "text": "“The original statement has no closing quote."
+      },
+      "error": null,
+      "name": "clean_selected-12",
+      "operation": "clean_selected",
+      "output": "The original statement has no closing quote."
+    },
+    {
+      "arguments": {
+        "text": "The original statement has no opening quote.”"
+      },
+      "error": null,
+      "name": "clean_selected-13",
+      "operation": "clean_selected",
+      "output": "The original statement has no opening quote."
+    },
+    {
+      "arguments": {
+        "text": "“The statement retains balanced quotation marks.”"
+      },
+      "error": null,
+      "name": "clean_selected-14",
+      "operation": "clean_selected",
+      "output": "“The statement retains balanced quotation marks.”"
+    },
+    {
+      "arguments": {
+        "text": "Hello,, ,， world, this remains the original text."
+      },
+      "error": null,
+      "name": "clean_selected-15",
+      "operation": "clean_selected",
+      "output": "Hello, world, this remains the original text."
+    },
+    {
+      "arguments": {
+        "text": "A I and G P U keep the original meaning."
+      },
+      "error": null,
+      "name": "clean_selected-16",
+      "operation": "clean_selected",
+      "output": "AI and GPU keep the original meaning."
+    },
+    {
+      "arguments": {
+        "text": "X Y Z is an unknown acronym in this quote."
+      },
+      "error": null,
+      "name": "clean_selected-17",
+      "operation": "clean_selected",
+      "output": "X Y Z is an unknown acronym in this quote."
+    },
+    {
+      "arguments": {
+        "text": "The CE O and C T O agree with the API."
+      },
+      "error": null,
+      "name": "clean_selected-18",
+      "operation": "clean_selected",
+      "output": "The CEO and CTO agree with the API."
+    },
+    {
+      "arguments": {
+        "text": "嗯，原来的条件依然存在不能删掉任何限制。"
+      },
+      "error": null,
+      "name": "clean_selected-19",
+      "operation": "clean_selected",
+      "output": "原来的条件依然存在不能删掉任何限制。"
+    },
+    {
+      "arguments": {
+        "text": "哎呀，原来的条件依然存在不能删掉任何限制。"
+      },
+      "error": null,
+      "name": "clean_selected-20",
+      "operation": "clean_selected",
+      "output": "原来的条件依然存在不能删掉任何限制。"
+    },
+    {
+      "arguments": {
+        "text": "呀，原来的条件依然存在不能删掉任何限制。"
+      },
+      "error": null,
+      "name": "clean_selected-21",
+      "operation": "clean_selected",
+      "output": "呀，原来的条件依然存在不能删掉任何限制。"
+    },
+    {
+      "arguments": {
+        "text": "An under_score and emoji 😀 remain unsupported."
+      },
+      "error": "Highlight display contains unsupported lexical symbols",
+      "name": "clean_selected-22",
+      "operation": "clean_selected",
+      "output": null
+    },
+    {
+      "arguments": {
+        "text": "éuh, this remains the original text."
+      },
+      "error": "Highlight display contains unsupported lexical symbols",
+      "name": "clean_selected-23",
+      "operation": "clean_selected",
+      "output": null
+    },
+    {
+      "arguments": {
+        "text": "短句"
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "clean_selected-24",
+      "operation": "clean_selected",
+      "output": null
+    },
+    {
+      "arguments": {
+        "text": ""
+      },
+      "error": "Highlight display needs a complete source thought",
+      "name": "clean_selected-25",
+      "operation": "clean_selected",
+      "output": null
+    },
+    {
+      "arguments": {
+        "text": "。。。。。。。。。。。。"
+      },
+      "error": null,
+      "name": "clean_selected-26",
+      "operation": "clean_selected",
+      "output": "。。。。。。。。。。。。"
+    },
+    {
+      "arguments": {
+        "indices": [],
+        "sentences_only": false,
+        "sources": []
+      },
+      "error": null,
+      "name": "candidates-0-False",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [],
+        "sentences_only": true,
+        "sources": []
+      },
+      "error": null,
+      "name": "candidates-0-True",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          ""
+        ]
+      },
+      "error": null,
+      "name": "candidates-1-False",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          ""
+        ]
+      },
+      "error": null,
+      "name": "candidates-1-True",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "short sentence."
+        ]
+      },
+      "error": null,
+      "name": "candidates-2-False",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "short sentence."
+        ]
+      },
+      "error": null,
+      "name": "candidates-2-True",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "Good ideas still need useful feedback from customers."
+        ]
+      },
+      "error": null,
+      "name": "candidates-3-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "Good ideas still need useful feedback from customers.",
+          "words": 8
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "Good ideas still need useful feedback from customers."
+        ]
+      },
+      "error": null,
+      "name": "candidates-3-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "Good ideas still need useful feedback from customers.",
+          "words": 8
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "First we must keep every condition. Then we can consider the next option."
+        ]
+      },
+      "error": null,
+      "name": "candidates-4-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "First we must keep every condition.",
+          "words": 6
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "First we must keep every condition. Then we can consider the next option.",
+          "words": 13
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "Then we can consider the next option.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "First we must keep every condition. Then we can consider the next option."
+        ]
+      },
+      "error": null,
+      "name": "candidates-4-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "First we must keep every condition.",
+          "words": 6
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "Then we can consider the next option.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "A run on thought, with useful context, and the complete conclusion."
+        ]
+      },
+      "error": null,
+      "name": "candidates-5-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A run on thought, with useful context,",
+          "words": 7
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "A run on thought, with useful context, and the complete conclusion.",
+          "words": 11
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "with useful context, and the complete conclusion.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "A run on thought, with useful context, and the complete conclusion."
+        ]
+      },
+      "error": null,
+      "name": "candidates-5-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A run on thought, with useful context, and the complete conclusion.",
+          "words": 11
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "with useful context, and the complete conclusion.",
+          "words": 7
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "and the complete conclusion.",
+          "words": 4
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "Growth was 3.5 percent, not 35 percent. The distinction matters for this source."
+        ]
+      },
+      "error": null,
+      "name": "candidates-6-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "Growth was 3.5 percent, not 35 percent.",
+          "words": 7
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "Growth was 3.5 percent, not 35 percent. The distinction matters for this source.",
+          "words": 13
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "not 35 percent. The distinction matters for this source.",
+          "words": 9
+        },
+        {
+          "quote_id": "q3",
+          "source_indices": [
+            2
+          ],
+          "text": "The distinction matters for this source.",
+          "words": 6
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "Growth was 3.5 percent, not 35 percent. The distinction matters for this source."
+        ]
+      },
+      "error": null,
+      "name": "candidates-6-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "Growth was 3.5 percent, not 35 percent.",
+          "words": 7
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "The distinction matters for this source.",
+          "words": 6
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "本次讨论提出了一个明确的条件，所有后续行动必须遵守原来的限制。下一段有独立的结论。"
+        ]
+      },
+      "error": null,
+      "name": "candidates-7-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "characters": 15,
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "本次讨论提出了一个明确的条件，"
+        },
+        {
+          "characters": 31,
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "本次讨论提出了一个明确的条件，所有后续行动必须遵守原来的限制。"
+        },
+        {
+          "characters": 41,
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "本次讨论提出了一个明确的条件，所有后续行动必须遵守原来的限制。下一段有独立的结论。"
+        },
+        {
+          "characters": 16,
+          "quote_id": "q3",
+          "source_indices": [
+            2
+          ],
+          "text": "所有后续行动必须遵守原来的限制。"
+        },
+        {
+          "characters": 26,
+          "quote_id": "q4",
+          "source_indices": [
+            2
+          ],
+          "text": "所有后续行动必须遵守原来的限制。下一段有独立的结论。"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "本次讨论提出了一个明确的条件，所有后续行动必须遵守原来的限制。下一段有独立的结论。"
+        ]
+      },
+      "error": null,
+      "name": "candidates-7-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "characters": 31,
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "本次讨论提出了一个明确的条件，所有后续行动必须遵守原来的限制。"
+        },
+        {
+          "characters": 16,
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "所有后续行动必须遵守原来的限制。"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2,
+          5
+        ],
+        "sentences_only": false,
+        "sources": [
+          "Earlier words. Good ideas still",
+          "need feedback from customers. Later words."
+        ]
+      },
+      "error": null,
+      "name": "candidates-8-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2,
+            5
+          ],
+          "text": "Earlier words. Good ideas still need feedback from customers.",
+          "words": 9
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2,
+            5
+          ],
+          "text": "Earlier words. Good ideas still need feedback from customers. Later words.",
+          "words": 11
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2,
+            5
+          ],
+          "text": "Good ideas still need feedback from customers.",
+          "words": 7
+        },
+        {
+          "quote_id": "q3",
+          "source_indices": [
+            2,
+            5
+          ],
+          "text": "Good ideas still need feedback from customers. Later words.",
+          "words": 9
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2,
+          5
+        ],
+        "sentences_only": true,
+        "sources": [
+          "Earlier words. Good ideas still",
+          "need feedback from customers. Later words."
+        ]
+      },
+      "error": null,
+      "name": "candidates-8-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2,
+            5
+          ],
+          "text": "Good ideas still need feedback from customers.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2,
+          5
+        ],
+        "sentences_only": false,
+        "sources": [
+          "同一个段落强调必须保留所有原始条件。",
+          "同一个段落强调必须保留所有原始条件。"
+        ]
+      },
+      "error": null,
+      "name": "candidates-9-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "characters": 36,
+          "quote_id": "q0",
+          "source_indices": [
+            2,
+            5
+          ],
+          "text": "同一个段落强调必须保留所有原始条件。 同一个段落强调必须保留所有原始条件。"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2,
+          5
+        ],
+        "sentences_only": true,
+        "sources": [
+          "同一个段落强调必须保留所有原始条件。",
+          "同一个段落强调必须保留所有原始条件。"
+        ]
+      },
+      "error": null,
+      "name": "candidates-9-True",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "A complete thought with six words; another complete thought with six words!"
+        ]
+      },
+      "error": null,
+      "name": "candidates-10-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A complete thought with six words;",
+          "words": 6
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "A complete thought with six words; another complete thought with six words!",
+          "words": 12
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "another complete thought with six words!",
+          "words": 6
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "A complete thought with six words; another complete thought with six words!"
+        ]
+      },
+      "error": null,
+      "name": "candidates-10-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A complete thought with six words;",
+          "words": 6
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "A complete thought with six words; another complete thought with six words!",
+          "words": 12
+        },
+        {
+          "quote_id": "q2",
+          "source_indices": [
+            2
+          ],
+          "text": "another complete thought with six words!",
+          "words": 6
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "“A complete sentence includes its closing quote.”"
+        ]
+      },
+      "error": null,
+      "name": "candidates-11-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "“A complete sentence includes its closing quote.",
+          "words": 7
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "“A complete sentence includes its closing quote.”",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "“A complete sentence includes its closing quote.”"
+        ]
+      },
+      "error": null,
+      "name": "candidates-11-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "“A complete sentence includes its closing quote.",
+          "words": 7
+        },
+        {
+          "quote_id": "q1",
+          "source_indices": [
+            2
+          ],
+          "text": "“A complete sentence includes its closing quote.”",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "A complete source has no final punctuation"
+        ]
+      },
+      "error": null,
+      "name": "candidates-12-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A complete source has no final punctuation",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "A complete source has no final punctuation"
+        ]
+      },
+      "error": null,
+      "name": "candidates-12-True",
+      "operation": "candidates",
+      "output": []
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "A sentence ends at numeric value 3.5."
+        ]
+      },
+      "error": null,
+      "name": "candidates-13-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A sentence ends at numeric value 3.5.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "A sentence ends at numeric value 3.5."
+        ]
+      },
+      "error": null,
+      "name": "candidates-13-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A sentence ends at numeric value 3.5.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2,
+          5,
+          8
+        ],
+        "sentences_only": false,
+        "sources": [
+          " ",
+          "The source position is not renumbered after empty text.",
+          ""
+        ]
+      },
+      "error": null,
+      "name": "candidates-14-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            5
+          ],
+          "text": "The source position is not renumbered after empty text.",
+          "words": 9
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2,
+          5,
+          8
+        ],
+        "sentences_only": true,
+        "sources": [
+          " ",
+          "The source position is not renumbered after empty text.",
+          ""
+        ]
+      },
+      "error": null,
+      "name": "candidates-14-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            5
+          ],
+          "text": "The source position is not renumbered after empty text.",
+          "words": 9
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word . A shorter complete thought can still follow."
+        ]
+      },
+      "error": null,
+      "name": "candidates-15-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A shorter complete thought can still follow.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word . A shorter complete thought can still follow."
+        ]
+      },
+      "error": null,
+      "name": "candidates-15-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "A shorter complete thought can still follow.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字。不同的短句同样必须保留所有来源信息。"
+        ]
+      },
+      "error": null,
+      "name": "candidates-16-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "characters": 18,
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "不同的短句同样必须保留所有来源信息。"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字。不同的短句同样必须保留所有来源信息。"
+        ]
+      },
+      "error": null,
+      "name": "candidates-16-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "characters": 18,
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "不同的短句同样必须保留所有来源信息。"
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": false,
+        "sources": [
+          "The\u001csourcestill　uses\tPython whitespace boundaries."
+        ]
+      },
+      "error": null,
+      "name": "candidates-17-False",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "The\u001csourcestill　uses Python whitespace boundaries.",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "arguments": {
+        "indices": [
+          2
+        ],
+        "sentences_only": true,
+        "sources": [
+          "The\u001csourcestill　uses\tPython whitespace boundaries."
+        ]
+      },
+      "error": null,
+      "name": "candidates-17-True",
+      "operation": "candidates",
+      "output": [
+        {
+          "quote_id": "q0",
+          "source_indices": [
+            2
+          ],
+          "text": "The\u001csourcestill　uses Python whitespace boundaries.",
+          "words": 7
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/podcast_news_lab/episodes/knowledge_highlights.py": "f328c3ece191c20b50c22d73e46b4aa762f0ba3691d7bbf9121797f210eb5fa7",
+    "src/podcast_news_lab/transcript_cleanup_rules.py": "53c08f0f351e4f3a77ddb9f75c75646514402e1914fd1fcf2f44be0ac863e7f1"
+  },
+  "version": "production-highlight-v1"
+}

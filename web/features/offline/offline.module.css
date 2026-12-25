@@ -1,0 +1,43 @@
+.dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text-primary); }
+.dialog::backdrop { background: color-mix(in srgb, var(--surface-canvas) 80%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.backdrop { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: max(16px, var(--mobile-safe-top, 0px)) 0 max(16px, var(--mobile-safe-bottom, 0px)); }
+.panel { width: min(100%, 512px); box-sizing: border-box; border: 1px solid var(--border-subtle); padding: 24px; background: var(--surface-paper); box-shadow: 0 20px 25px -5px #0002; font-size: 14px; line-height: 20px; }
+.panel h2 { margin: 0 0 4px; font-size: 18px; line-height: 28px; text-align: center; font-weight: 600; }
+.panel h2:focus { outline: none; }
+.panel p { margin: 12px 0; color: var(--text-secondary); }
+.panel .subtitle { margin: 0 0 16px; text-align: center; }
+.panel a { display: inline-flex; align-items: center; gap: 2px; color: inherit; text-decoration: underline; }
+.choices { display: grid; gap: 6px; }
+.choices label { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 5px 10px; box-sizing: border-box; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-muted); }
+.choices input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-primary); flex-shrink: 0; }
+.choices small { margin-left: auto; font-size: 12px; color: var(--text-secondary); text-align: right; }
+.choices svg { flex-shrink: 0; color: var(--text-secondary); }
+.choices svg.stored { color: #059669; }
+.choices label:has(input:checked:not(:disabled)) { border-color: var(--accent-primary); }
+.translationTitle { display: flex; align-items: center; gap: 8px; color: var(--text-primary) !important; }
+.primary, .cancel { width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; height: 38px; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+.primary { background: var(--text-primary); color: var(--surface-canvas); margin-top: 16px; }
+.primary:disabled { opacity: .5; cursor: default; }
+.cancel { background: var(--surface-muted); color: var(--text-primary); margin-top: 8px; }
+.progress { display: grid; gap: 6px; margin-top: 12px; }
+.progress progress { width: 100%; height: 6px; accent-color: var(--accent-primary); }
+.error { color: var(--danger, #e06c75) !important; }
+.manage { display: flex; gap: 4px; margin: 16px 0; }
+.manage button { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 6px; background: var(--surface-muted); color: var(--text-primary); font: inherit; }
+.badges { display: inline-flex; gap: 4px; color: var(--accent-primary); }
+.badges svg { background: color-mix(in srgb, var(--accent-primary) 10%, transparent); border-radius: 6px; padding: 2px 5px; box-sizing: content-box; }
+.offlineActions :global(.episode-actions) { align-items: center; }
+.offlineActions :global(.episode-actions > .episode-action-group:first-child) { flex: 0 0 auto; }
+.offlineMode { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 6px; min-width: 0; white-space: nowrap; color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+.offlineMode svg { flex-shrink: 0; }
+.offlineMenu.offlineMenu.offlineMenu { left: 0; right: auto; transform: none; transform-origin: top left; width: min(240px, calc(100vw - 120px)); }
+.offlineMenu.offlineMenu[data-state="open"] { animation-name: offline-menu-in; }
+.offlineMenu.offlineMenu[data-state="closed"] { animation-name: offline-menu-out; }
+@keyframes offline-menu-in { from { opacity: 0; transform: translateY(-8px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes offline-menu-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-8px) scale(.95); } }
+.offlineInfo { display: flex; align-items: flex-start; gap: 8px; margin: 16px 24px 0; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-muted); color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+.offlineInfo svg { flex-shrink: 0; margin-top: 2px; }
+.offlineInfo p { margin: 0; }
+@media (max-width: 767px) { .offlineInfo { margin-inline: 16px; } }
+@media (max-width: 400px) { .panel { padding: 20px; } .choices label { gap: 6px; padding-inline: 8px; } }
+@media (min-width: 640px) { .panel { border-radius: 8px; } }

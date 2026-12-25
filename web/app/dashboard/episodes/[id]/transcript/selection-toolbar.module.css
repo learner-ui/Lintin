@@ -1,0 +1,11 @@
+.toolbar { position: absolute; z-index: 32; width: max-content; max-width: calc(100vw - 20px); display: flex; align-items: center; overflow: hidden; transform: translateX(-50%); border-radius: 6px; background: var(--ink); color: var(--surface-canvas); box-shadow: 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); animation: enter 100ms ease-out; }
+.toolbar button { height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 0 12px; background: transparent; color: inherit; cursor: pointer; font: 500 14px/20px var(--font-ui); white-space: nowrap; transition: background-color 150ms cubic-bezier(.4,0,.2,1); }
+.toolbar button:first-child { border-left: 0; }
+.toolbar button:last-child { width: 37px; padding: 0; }
+.toolbar button svg { flex-shrink: 0; }
+.toolbar button:hover { background: rgb(255 255 255 / .1); }
+.toolbar button:disabled { opacity: .5; cursor: default; }
+.toolbar button:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+@keyframes enter { from { opacity: 0; transform: translateX(-50%); } to { opacity: 1; transform: translateX(-50%); } }
+@media(max-width:363px) { .toolbar button { flex: 1 1 auto; min-width: 0; padding-inline: 6px; } .toolbar button:last-child { flex: 0 0 37px; } }
+@media(prefers-reduced-motion:reduce) { .toolbar { animation: none; } .toolbar button { transition: none; } }

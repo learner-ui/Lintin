@@ -1,0 +1,11 @@
+.action { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: 500 14px/20px var(--font-ui); cursor: pointer; }
+.action:disabled { opacity: .5; cursor: default; }
+.action:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.processing { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #bfdbfe; border-radius: 4px; background: #eff6ff; color: #2563eb; }
+.processing p { margin: 0; font-size: 14px; line-height: 20px; }
+.spinner { flex: none; animation: clip-processing-spin 1s linear infinite; }
+@keyframes clip-processing-spin { to { transform: rotate(360deg); } }
+:global(html[data-theme="dark"]) .processing { background: #172554; border-color: #1e40af; color: #93c5fd; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+.error { font-size: 14px; line-height: 20px; color: var(--danger, #b42318); overflow-wrap: anywhere; }
+.error a { text-decoration: underline; }

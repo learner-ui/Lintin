@@ -1,0 +1,10 @@
+.rows { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.rows > div {
+  height: 120px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@media (min-width: 640px) { .rows > div { height: 112px; } }
+@media (prefers-reduced-motion: reduce) { .rows > div { animation: none; } }

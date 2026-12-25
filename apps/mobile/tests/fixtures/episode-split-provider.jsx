@@ -1,0 +1,1 @@
+const noop=()=>{};const player={current:null,settingsOpen:false,registerWorkspaceTranscriptHandler:()=>noop,openQueue:noop,openSettings:noop,playEpisode:noop};export const usePlayer=()=>player;export const Link=({href,...props})=><a href={href} {...props}/>;

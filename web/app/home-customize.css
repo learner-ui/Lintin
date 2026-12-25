@@ -1,0 +1,250 @@
+.podwise-home-customize-trigger {
+  width: fit-content;
+  height: 40px;
+  display: flex;
+  place-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 32px auto 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 8px 16px;
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.podwise-home-customize-trigger:hover,
+.podwise-home-customize-trigger:focus-visible {
+  background: var(--surface-muted);
+}
+
+.podwise-home-customize-layer {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: color-mix(in srgb, var(--surface-canvas) 80%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: podwise-customize-fade-in 500ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.podwise-home-customize-drawer {
+  position: relative;
+  width: 384px;
+  max-width: 80vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  border-left: 1px solid var(--border-subtle);
+  padding: calc(24px + var(--app-safe-top, 0px)) 24px calc(24px + var(--app-safe-bottom, 0px));
+  background: var(--surface-paper);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  animation: podwise-customize-in 500ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.podwise-home-customize-drawer > header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.podwise-home-customize-drawer > header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.podwise-home-customize-drawer > header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.podwise-home-customize-list {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.podwise-home-customize-row {
+  min-height: 44px;
+  display: flex;
+  align-items: stretch;
+  border-radius: 4px;
+  padding: 4px;
+  will-change: transform;
+}
+
+.podwise-home-customize-row.is-hidden {
+  color: var(--text-secondary);
+}
+
+.podwise-home-customize-row.is-dragging {
+  opacity: 1;
+  z-index: 1;
+  outline: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface-paper) 90%, transparent);
+}
+
+.podwise-home-drag-handle {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  text-align: left;
+}
+
+.podwise-home-drag-handle:active {
+  cursor: grabbing;
+}
+
+.podwise-home-drag-handle > svg {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.podwise-home-drag-handle > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.podwise-home-drag-handle > span > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.podwise-home-drag-handle small {
+  margin-left: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.podwise-home-customize-separator {
+  width: 1px;
+  flex: 0 0 1px;
+  background: var(--border-subtle);
+}
+
+.podwise-home-visibility-toggle {
+  width: 36px;
+  min-width: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  padding: 0 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.podwise-home-visibility-toggle:hover {
+  background: var(--surface-muted);
+}
+
+.podwise-home-customize-drawer > footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.podwise-home-customize-drawer > footer button {
+  height: 40px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 8px 16px;
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.podwise-home-customize-drawer > footer .podwise-home-customize-save {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--surface-canvas);
+}
+
+.podwise-home-customize-close {
+  position: absolute;
+  top: calc(16px + var(--app-safe-top, 0px));
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 2px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+@keyframes podwise-customize-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 639px) {
+  .podwise-home-customize-list { flex-grow: 1; }
+  .podwise-home-customize-drawer > header {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podwise-home-customize-layer,
+  .podwise-home-customize-drawer {
+    animation: none !important;
+  }
+}
+
+.podwise-home-customize-drawer > header,
+.podwise-home-customize-row { flex-shrink: 0; }
+.podwise-home-customize-layer.is-closing { animation: podwise-customize-fade-out 300ms cubic-bezier(.4, 0, .2, 1) both; }
+.podwise-home-customize-layer.is-closing .podwise-home-customize-drawer { animation: podwise-customize-out 300ms cubic-bezier(.4, 0, .2, 1) both; }
+.podwise-home-drag-handle:hover > svg { border-radius: 2px; background: var(--surface-muted); color: var(--text-primary); }
+@keyframes podwise-customize-out { to { transform: translateX(100%); } }
+@keyframes podwise-customize-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes podwise-customize-fade-out { to { opacity: 0; } }
+
+/* Home owns its scroll-end clearance; the expanded-player reserve stays shared. */
+body:has(.podwise-home-page):not(:has(.expanded-player)) .page-frame { padding-bottom: 24px; }
+body:has(.podwise-home-page):has(.global-player):not(:has(.expanded-player)) .page-frame { padding-bottom: 80px; }
+@media (max-width: 1023px) {
+  body:has(.podwise-home-page):not(:has(.expanded-player)) .page-frame { padding-bottom: calc(24px + var(--mobile-nav-height)); }
+  body:has(.podwise-home-page):has(.global-player):not(:has(.expanded-player)) .page-frame { padding-bottom: calc(24px + var(--mobile-nav-height) + var(--compact-player-height)); }
+}
+@media (max-width: 639px) {
+  body:has(.podwise-home-page):not(:has(.expanded-player)) .page-frame { padding-bottom: calc(16px + var(--mobile-nav-height)); }
+  body:has(.podwise-home-page):has(.global-player):not(:has(.expanded-player)) .page-frame { padding-bottom: calc(16px + var(--mobile-nav-height) + var(--compact-player-height)); }
+}

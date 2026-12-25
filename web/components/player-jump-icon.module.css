@@ -1,0 +1,26 @@
+.jumpIcon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.jumpIcon > svg {
+  position: absolute;
+  inset: 0;
+  /* Translate in the icon's coordinates, not the rotated arrow's coordinates. */
+  transform: translateY(2px) rotate(var(--jump-rotation));
+}
+.jumpBack { --jump-rotation: 45deg; }
+.jumpForward { --jump-rotation: -45deg; }
+.jumpIcon > small {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: currentColor;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  transform: translateY(2px);
+}

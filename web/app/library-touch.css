@@ -1,0 +1,56 @@
+/* Library-specific touch behavior; loaded after the legacy library alignment rules. */
+.library-tabs a {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.library-tabs {
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+.library-tabs > * {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+.library-podcast-main {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (max-width: 900px) {
+  .library-toolbar select {
+    min-height: 44px;
+  }
+
+  .library-tabs {
+    scrollbar-width: none;
+  }
+
+  .library-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .library-tabs,
+  .library-tabs a {
+    touch-action: manipulation;
+  }
+
+  .library-status-tabs button {
+    min-height: 32px;
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-tabs {
+    scroll-behavior: auto;
+  }
+}

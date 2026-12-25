@@ -1,0 +1,40 @@
+{
+  "transcription_id": "fixture-elevenlabs-001",
+  "model_id": "scribe_v2",
+  "language_code": "zh",
+  "text": "欢迎来到星河电台。今天我们讨论月球种子实验。",
+  "words": [
+    {
+      "text": "欢迎来到星河电台",
+      "start": 0.2,
+      "end": 1.8,
+      "type": "word",
+      "speaker_id": "speaker_0",
+      "confidence": 0.98
+    },
+    {
+      "text": "。",
+      "start": 1.8,
+      "end": 1.82,
+      "type": "punctuation",
+      "speaker_id": "speaker_0",
+      "confidence": 0.99
+    },
+    {
+      "text": "今天我们讨论月球种子实验",
+      "start": 2.1,
+      "end": 4.9,
+      "type": "word",
+      "speaker_id": "speaker_1",
+      "confidence": 0.96
+    },
+    {
+      "text": "。",
+      "start": 4.9,
+      "end": 4.92,
+      "type": "punctuation",
+      "speaker_id": "speaker_1",
+      "confidence": 0.99
+    }
+  ]
+}

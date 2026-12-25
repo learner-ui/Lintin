@@ -1,0 +1,7 @@
+{
+  "provider": "elevenlabs",
+  "model": "scribe_v2",
+  "exception_type": "IncompleteRead",
+  "request_outcome": "unknown",
+  "expected_safe_to_failover": false
+}

@@ -1,0 +1,56 @@
+{
+  "source": "src/podcast_news_lab/presentation/episode_text.py",
+  "sha256": "8756e0942cbd44a225f653f565ab128b72d059c10bc8f4d451e1f77585ddbe2f",
+  "cases": [
+    {
+      "name": "test_publisher_link_after_sentence_punctuation_preserves_label_and_stop:0",
+      "source": "<p>和图拉斯一起，就酱创造。（https://sourl.co/6wDGWR）</p>",
+      "expected": "<p>和图拉斯一起，<a href=\"https://sourl.co/6wDGWR\" target=\"_blank\" rel=\"noreferrer noopener\">就酱创造</a>。</p>"
+    },
+    {
+      "name": "test_publisher_link_after_sentence_punctuation_preserves_label_and_stop:1",
+      "source": "<a href=\"https://example.com\">原始标题。</a>",
+      "expected": "<p><a href=\"https://example.com\" target=\"_blank\" rel=\"noreferrer noopener\">原始标题。</a></p>"
+    },
+    {
+      "name": "test_show_notes_html_preserves_structure_and_removes_unsafe_markup:2",
+      "source": "\n    <p style=\"color:red\" onclick=\"alert(1)\">第一段 <strong>重点</strong>\n    欢迎投稿（https://example.com/path），然后继续阅读。</p>\n    <p>工作地点北京，详细岗位信息</p>\n    <p>与申请方式，请点击链接（https://example.com/jobs）。</p>\n    <script>window.bad = true</script>\n    <ul class=\"feed-list\"><li>项目一</li></ul>\n    <a href=\"javascript:alert(1)\">危险链接</a>\n    <a href=\"https://safe.example/item\" style=\"color:red\">安全链接</a>\n    <p>扫码添加声小音企业微信�并发送「早咖啡」。</p>\n    <p><br><img src=\"https://cdn.example/promo.png\" alt=\"节目海报\"\n    style=\"width:99px\" onerror=\"alert(1)\"><br></p>\n    <img src=\"javascript:alert(1)\" alt=\"危险图片\">\n    <p>- 第一条说明</p>\n    <p>- 第二条说明</p>\n    <p>- 第三条说明</p>\n    ",
+      "expected": "<p>第一段 <strong>重点</strong>\n    <a href=\"https://example.com/path\" target=\"_blank\" rel=\"noreferrer noopener\">欢迎投稿</a>，然后继续阅读。</p>\n    <p>工作地点北京，<a href=\"https://example.com/jobs\" target=\"_blank\" rel=\"noreferrer noopener\">详细岗位信息与申请方式，请点击链接</a>。</p>\n    \n    <ul><li>项目一</li></ul>\n    危险链接\n    <a href=\"https://safe.example/item\" target=\"_blank\" rel=\"noreferrer noopener\">安全链接</a>\n    <p>扫码添加声小音企业微信👇并发送「早咖啡」。</p>\n    <img src=\"https://cdn.example/promo.png\" alt=\"节目海报\" loading=\"eager\" decoding=\"async\" referrerpolicy=\"no-referrer\">\n    \n    <ul><li>第一条说明</li><li>第二条说明</li><li>第三条说明</li></ul>"
+    },
+    {
+      "name": "test_show_notes_plain_text_preserves_youtube_blank_line_paragraphs:3",
+      "source": "My mission is simple: make useful videos available everywhere.\n\nMy team and I are building a place where curious people belong.",
+      "expected": "<p>My mission is simple: make useful videos available everywhere.</p><p>My team and I are building a place where curious people belong.</p>"
+    },
+    {
+      "name": "test_show_notes_drops_feed_spacer_breaks_but_keeps_content_line_breaks:4",
+      "source": "<p>第一段</p><span><br></span><p>图注<br>第二行</p><span><br></span><br><span><br></span>",
+      "expected": "<p>第一段</p>\n<p>图注<br>第二行</p>"
+    },
+    {
+      "name": "test_show_notes_plain_html_breaks_remain_when_there_are_no_block_elements:5",
+      "source": "第一行<br>第二行<br><br>第三段",
+      "expected": "<p>第一行<br>第二行</p><p>第三段</p>"
+    },
+    {
+      "name": "test_show_notes_upgrades_only_verified_http_image_hosts:6",
+      "source": "<img src=\"http://imagev2.xmcdn.com/storages/source.png?size=large&amp;v=2\" alt=\"源图\"><img src=\"https://safe.example/kept.png\" alt=\"安全图\"><img src=\"http://unknown.example/removed.png\" alt=\"未知主机\"><img src=\"http://imagev2.xmcdn.com.evil.test/spoof.png\" alt=\"伪造主机\"><img src=\"http://user@imagev2.xmcdn.com/credentials.png\" alt=\"凭据\"><img src=\"http://imagev2.xmcdn.com:8080/wrong-port.png\" alt=\"异常端口\"><img src=\"/relative.png\" alt=\"相对地址\"><img src=\"data:image/png;base64,AAAA\" alt=\"内联数据\">",
+      "expected": "<img src=\"https://imagev2.xmcdn.com/storages/source.png?size=large&amp;v=2\" alt=\"源图\" loading=\"eager\" decoding=\"async\" referrerpolicy=\"no-referrer\"><img src=\"https://safe.example/kept.png\" alt=\"安全图\" loading=\"eager\" decoding=\"async\" referrerpolicy=\"no-referrer\">"
+    },
+    {
+      "name": "chapters",
+      "source": "<p>00:15 开场</p><p><strong>01:</strong>20 第二章</p><p>99:99 无效</p>",
+      "expected": "<p>00:15 开场</p><p><strong>01:</strong>20 第二章</p><p>99:99 无效</p>"
+    },
+    {
+      "name": "empty",
+      "source": "",
+      "expected": ""
+    },
+    {
+      "name": "unsafe",
+      "source": "<iframe src=\"https://evil.invalid\">hidden</iframe><svg><script>bad()</script></svg><p id=\"x\" style=\"color:red\" onclick=\"bad()\">正文<a href=\"javascript:bad()\">保留文字</a></p>",
+      "expected": "<p>正文保留文字</p>"
+    }
+  ]
+}

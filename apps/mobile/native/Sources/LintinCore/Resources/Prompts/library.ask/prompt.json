@@ -1,0 +1,41 @@
+{
+  "changelog": "v1: migrated unchanged from the FastAPI route.",
+  "constraints": [
+    "provided_sources_only",
+    "numbered_citations",
+    "state_insufficient_evidence"
+  ],
+  "input_schema": "library-ask-input-v1",
+  "output_schema": "library-ask-output-v1",
+  "prompt_id": "library.ask",
+  "required_fields": [
+    "conversation_prefix",
+    "question",
+    "source_blocks"
+  ],
+  "system_parts": [
+    {
+      "literal": "你是播客资料库问答助手。只能使用给定来源回答，不得引入外部知识，不得把来源没有说的内容补全。每个可核查结论后必须标注来源编号，格式为 [1]。如果证据不足，明确说证据不足。使用中文，先给直接答案，再用简短要点展开。"
+    }
+  ],
+  "system_template": "你是播客资料库问答助手。只能使用给定来源回答，不得引入外部知识，不得把来源没有说的内容补全。每个可核查结论后必须标注来源编号，格式为 [1]。如果证据不足，明确说证据不足。使用中文，先给直接答案，再用简短要点展开。",
+  "user_parts": [
+    {
+      "field": "conversation_prefix"
+    },
+    {
+      "literal": "当前问题："
+    },
+    {
+      "field": "question"
+    },
+    {
+      "literal": "\n\n本轮来源：\n"
+    },
+    {
+      "field": "source_blocks"
+    }
+  ],
+  "user_template": "{conversation_prefix}当前问题：{question}\n\n本轮来源：\n{source_blocks}",
+  "version": "grounded-ai-v1"
+}

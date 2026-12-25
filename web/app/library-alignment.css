@@ -1,0 +1,202 @@
+body:has(.podwise-library-page) .topbar {
+  height: 48px;
+  padding: 0 24px;
+  border-bottom: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+body:has(.podwise-library-page) .topbar-actions { gap: 4px; }
+body:has(.podwise-library-page) .topbar-icon {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+}
+body:has(.podwise-library-page) .page-frame {
+  width: 100%;
+  margin: 0;
+  padding: 16px 24px 110px;
+}
+
+.podwise-library-page { min-width: 0; }
+
+/* Library indexes use the dashboard's full-height scrollport. Keeping the
+ * document itself fixed is important: sticky status chrome and the fixed
+ * player/navigation must share one viewport coordinate system. Detail and
+ * workspace routes intentionally keep their existing scroll model. */
+.app-shell.library-index-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+.library-index-stage {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.library-scrollarea {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.library-scrollarea::-webkit-scrollbar { display: none; }
+body:has(.library-index-shell) { overflow: hidden; }
+body:has(.library-episode-help-layer) .library-scrollarea,
+body:has(.library-episode-control-layer) .library-scrollarea { overflow: hidden; }
+.library-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 36px;
+  margin-bottom: 8px;
+}
+
+.library-scroll-toolbar {
+  position: sticky;
+  z-index: 35;
+  top: 48px;
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  margin-top: -4px;
+  padding-block: 4px;
+  background: transparent;
+}
+.library-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  align-self: flex-start;
+  padding-top: 4px;
+}
+.library-tabs a {
+  min-height: 28px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  text-align: left;
+}
+.library-tabs a > svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.library-tabs a:hover,
+.library-tabs a.active { background: transparent; color: var(--ink); }
+.library-tabs a.active {
+  min-height: 32px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+.library-tabs a.active > svg { width: 24px; height: 24px; }
+.library-section-actions { display: flex; gap: 8px; margin-left: auto; }
+.library-section-actions a {
+  width: 121px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 20px;
+}
+.library-section-actions .library-create-action {
+  width: 99px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.library-reference-empty {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  color: var(--ink);
+  text-align: center;
+}
+.library-reference-empty p { margin: 0; font-size: 16px; line-height: 24px; }
+.lists-status-tabs { margin-top: 0; }
+.lists-library-search { margin-top: 16px; }
+.library-inline-state { margin-top: 16px; padding: 28px 16px; color: var(--muted); text-align: center; }
+.library-inline-state.is-error { color: #9c3e3e; }
+.library-load-more { justify-self: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 760px) {
+  body:has(.podwise-library-page) .topbar { height: 48px; min-height: 48px; padding: 0 16px; }
+  body:has(.podwise-library-page) .topbar .library-go-top { display: none; }
+  body:has(.podwise-library-page) .page-frame { width: 100%; padding: 8px 16px calc(96px + var(--mobile-nav-height)); }
+  .library-section-header { height: auto; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-top: 0; }
+  .library-tabs { width: 100%; justify-content: flex-start; gap: 12px; overflow: visible; padding-top: 0; }
+  .library-tabs a { width: auto; min-height: 28px; flex: 0 0 auto; padding: 0; }
+  .library-section-actions { width: 100%; margin: 0; gap: 8px; }
+  .library-section-actions a { width: auto; flex: 1 1 0; height: 32px; padding: 6px 12px; }
+  .library-section-actions .library-create-action { width: 100%; height: 32px; }
+  .library-reference-empty { min-height: 260px; }
+  .lists-status-tabs { margin-top: 0; }
+  .lists-library-search { margin-top: 16px; }
+}
+
+@media (max-width: 639px) {
+  .library-scroll-toolbar { top: 40px; }
+  .library-tabs a > svg { display: none; }
+}
+
+@media (min-width: 640px) and (max-width: 760px) {
+  /* The reference switches to the sm/24px content inset and 36px action
+   * controls at 640px, while the two-row header remains below the md layout. */
+  body:has(.podwise-library-page) .page-frame {
+    padding-top: 16px;
+    padding-inline: 24px;
+  }
+  body:has(.podwise-library-page) .topbar { padding-inline: 24px; }
+  .library-tabs { height: 36px; gap: 16px; }
+  .library-section-actions { width: 100%; margin: 0; gap: 8px; }
+  .library-section-actions a,
+  .library-section-actions .library-create-action {
+    height: 36px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .library-tabs { gap: 12px; }
+  .library-tabs a { font-size: 18px; }
+  .library-podcast-dates { font-size: 11px; }
+}

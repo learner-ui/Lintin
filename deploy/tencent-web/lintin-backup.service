@@ -1,0 +1,14 @@
+[Unit]
+Description=Consistent Lintin database and content backup
+After=lintin-api.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/lintin/web.env
+ExecStart=/usr/bin/flock --exclusive --nonblock /run/lintin-deployment.lock /usr/bin/python3 /srv/lintin/current/scripts/deployment/backup_beta.py
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/lintin /srv/lintin/shared/beta-data /run

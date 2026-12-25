@@ -1,0 +1,9 @@
+.accountIdentity:global(.billing-account-identity) { align-items: flex-start; gap: 12px; }
+.accountAvatar { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #008b80; color: white; font-size: 20px; font-weight: 600; }
+.accountCopy { flex: 1 1 auto; min-width: 0; }
+.accountTitle { min-width: 0; min-height: 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.accountTitle h1 { max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; line-height: 28px; font-weight: 600; }
+@media (max-width: 1023px) {
+  .hostedOverview :global(.billing-account-actions) { margin-top: 20px; }
+  .hostedOverview :global(.billing-account-actions) :is(a, button) { height: 44px; font-size: 16px; }
+}

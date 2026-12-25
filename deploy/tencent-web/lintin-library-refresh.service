@@ -1,0 +1,32 @@
+[Unit]
+Description=Lintin followed-feed refresh (metadata only; new episodes reach followers' Updates)
+After=network-online.target lintin-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=lintin
+Group=lintin
+WorkingDirectory=/srv/lintin/current
+EnvironmentFile=/etc/lintin/web.env
+Environment=PNLAB_STORAGE_ROOT=/srv/lintin/shared/beta-data
+Environment=PNLAB_DATABASE=/srv/lintin/shared/beta-data/beta.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+# Every followed source once (DISTINCT across users); reading a feed never creates a follow.
+ExecStart=/srv/lintin/current/.venv/bin/pnlab refresh-library --limit 50
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=20min
+UMask=0077
+NoNewPrivileges=true
+# Server-side fetches (feeds, audio, providers) never reach private or metadata addresses, so a
+# hostile feed cannot aim the server at cloud metadata or internal hosts (SSRF).
+IPAddressDeny=169.254.0.0/16 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 fe80::/10 fc00::/7
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/lintin/shared/beta-data
+RestrictSUIDSGID=true
+MemoryMax=600M
+TasksMax=64

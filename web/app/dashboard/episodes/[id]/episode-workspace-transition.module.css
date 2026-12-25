@@ -1,0 +1,17 @@
+.frame {
+  animation: reveal 200ms ease-in-out;
+}
+
+.loaded > :global(.episode-workspace) > :global(.workspace-content) {
+  animation: reveal 300ms ease-in-out;
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .loaded > :global(.episode-workspace) > :global(.workspace-content) { animation: none; }
+}

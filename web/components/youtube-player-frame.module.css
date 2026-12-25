@@ -1,0 +1,30 @@
+.loading {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #000;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.play {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.play,
+.retry {
+  border: 1px solid #ffffff80;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #181818;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}

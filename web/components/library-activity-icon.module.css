@@ -1,0 +1,5 @@
+.spinning { animation: library-activity-spin 1s linear infinite; }
+@keyframes library-activity-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spinning { animation: none; opacity: .55; }
+}

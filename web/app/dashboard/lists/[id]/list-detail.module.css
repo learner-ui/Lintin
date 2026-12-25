@@ -1,0 +1,36 @@
+.page:global(.collection-detail-page) { width: 100%; padding-top: 18px; }
+/* The divider belongs to the full content column, not the padded text area. */
+.page :global(.collection-detail-header) { margin-inline: -24px; padding-inline: 24px; padding-bottom: 3px; }
+.page :global(.collection-detail-search) { margin-top: 16px; }
+@media (min-width: 640px) and (max-width: 900px) {
+  :global(body):has(.page:global(.collection-detail-page)) :global(.page-frame) { padding-inline: 24px; }
+}
+@media (max-width: 639px) {
+  .page:global(.collection-detail-page) { padding-top: 10px; }
+  .page :global(.collection-detail-header) { margin-inline: calc(-1 * max(16px, var(--app-safe-right))); padding-inline: max(16px, var(--app-safe-right)); }
+}
+.page:global(.collection-detail-page) > :global(.collection-episode-list), .page:global(.collection-detail-page) > :global(.collection-podcast-list) { gap: 16px; }
+.page :global(.library-episode-row), .page :global(.library-podcast-row) { min-width: 0; }
+.page :global(.library-podcast-row) { transition: background-color 150ms cubic-bezier(.4, 0, .2, 1); }
+@media (min-width: 640px) {
+  .page :global(.library-podcast-row) { border-color: var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+}
+
+/* Shared episode rows own their mobile full-bleed margin. Do not apply it twice. */
+@media (max-width: 639px) {
+  .page:global(.collection-detail-page) > :global(.collection-episode-list) { margin-inline: 0; gap: 0; }
+  .page:global(.collection-detail-page) > :global(.collection-podcast-list) { gap: 0; }
+  .page :global(.library-podcast-row) { margin-inline: -16px; }
+}
+
+.clipToolbar { display: flex; gap: 8px; margin-top: 16px; }
+.clipSearch:global(.collection-detail-search) { display: flex; flex: 1; width: auto; min-width: 0; margin-top: 0; }
+.clipSearch > label { flex: 1; max-width: 576px; }
+.clipSearch > div { flex: 0 0 auto; width: auto; min-width: 128px; }
+.clipSearch :global(.library-select-trigger) { grid-template-columns: 16px max-content 16px; }
+.clipSearch > button { flex: 0 0 40px; width: 40px; }
+.reviewAll { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 6px; height: 40px; border: 0; border-radius: 6px; padding: 0 16px; background: var(--text-primary); color: var(--surface-paper); font-size: 14px; font-weight: 500; cursor: pointer; }
+.reviewAll:disabled { opacity: .5; cursor: default; }
+.reviewAll:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+@media (max-width: 639px) { .clipToolbar { flex-direction: column; }  .reviewAll { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .page :global(.library-podcast-row) { transition: none; } }

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0"><div id="scroll" style="margin:20px 10px;height:320px;overflow:auto"><div style="height:100px"></div>
+<div id="round" style="overflow:hidden;border-radius:12px"><div id="video" data-state="ready" style="height:240px;background:black"></div></div><div style="height:600px"></div></div>
+<div id="overlay" style="display:none;position:fixed;inset:0;background:#0005"></div>
+<script type="module">import { videoSurfaceGeometry } from '../../src/player/video-surface-geometry.ts'; window.geometry = () => videoSurfaceGeometry(document.querySelector('#video'));</script>
+</body></html>

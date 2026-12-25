@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { chromium, webkit } from 'playwright';
+
+const engine = process.env.UI_ENGINE || 'chromium';
+const output = new URL(`../artifacts/2026-10-06-transcript-tools/${engine}/`, import.meta.url);
+mkdirSync(output, { recursive: true });
+const env = Object.fromEntries(['PATH', 'HOME', 'TMPDIR', 'LANG'].filter(key => process.env[key]).map(key => [key, process.env[key]]));
+const browser = await (engine === 'webkit' ? webkit.launch({ env }) : chromium.launch({ channel: 'chrome', env }));
+const report = [];
+try {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 768, hasTouch: true });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('dialog', dialog => { errors.push(`Unexpected system dialog: ${dialog.type()}`); void dialog.dismiss(); });
+    await page.goto('http://127.0.0.1:5174/tests/fixtures/transcript-tools.html#/dashboard/episodes/1');
+    const more = page.getByRole('button', { name: '更多逐字稿操作', exact: true });
+    const open = async name => { await more.click(); await page.getByRole('menuitem', { name, exact: true }).click(); };
+    const bounds = async name => {
+      const d = page.getByRole('dialog', { name, exact: true });
+      await d.waitFor();
+      await page.waitForTimeout(250);
+      const geometry = await d.evaluate(node => {
+        const r = node.getBoundingClientRect();
+        const vv = visualViewport;
+        return { x: r.x, right: r.right, y: r.y, bottom: r.bottom, width: vv.width, height: vv.height, modal: node.matches(':modal') };
+      });
+      assert.ok(geometry.modal);
+      assert.ok(geometry.x >= -1 && geometry.right <= geometry.width + 1 && geometry.y >= -1 && geometry.bottom <= geometry.height + 1, JSON.stringify(geometry));
+      for (let index = 0; index < 8; index++) {
+        await page.keyboard.press('Tab');
+        assert.equal(await d.evaluate(node => node.contains(document.activeElement)), true);
+      }
+      return d;
+    };
+    await open('跳转到时间');
+    let dialog = await bounds('跳转到时间');
+    await dialog.getByRole('spinbutton', { name: '秒', exact: true }).fill('15');
+    await dialog.getByRole('button', { name: '取消', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.transcriptToolsTest.events.length), 0);
+    await open('跳转到时间');
+    dialog = await bounds('跳转到时间');
+    await dialog.getByRole('button', { name: '定位', exact: true }).click();
+    assert.deepEqual(await page.evaluate(() => window.transcriptToolsTest.events.at(-1)), { type: 'seek', seconds: 10.5 });
+    await open('跳转到时间');
+    dialog = await bounds('跳转到时间');
+    await dialog.getByRole('spinbutton', { name: '秒', exact: true }).fill('15');
+    await dialog.getByRole('button', { name: '定位', exact: true }).click();
+    assert.deepEqual(await page.evaluate(() => window.transcriptToolsTest.events.at(-1)), { type: 'seek', seconds: 15 });
+    await open('调整时间偏移');
+    dialog = await bounds('调整时间偏移');
+    await dialog.getByRole('spinbutton').fill('601');
+    assert.equal(await dialog.getByRole('button', { name: '应用', exact: true }).isDisabled(), true);
+    await dialog.getByRole('spinbutton').fill('10');
+    await dialog.getByRole('button', { name: '应用', exact: true }).click();
+    assert.equal(await page.locator('[data-transcript-id].active').getAttribute('data-transcript-id'), '0');
+    await page.evaluate(() => { location.hash = '/dashboard/episodes/2'; });
+    await page.waitForFunction(() => document.querySelector('[data-transcript-id="1"].active'));
+    await page.evaluate(() => { location.hash = '/dashboard/episodes/1'; });
+    await page.waitForFunction(() => document.querySelector('[data-transcript-id="0"].active'));
+    await page.reload();
+    assert.equal(await page.locator('[data-transcript-id].active').getAttribute('data-transcript-id'), '0');
+    await open('调整时间偏移');
+    dialog = await bounds('调整时间偏移');
+    assert.equal(await dialog.getByRole('spinbutton').inputValue(), '10');
+    await dialog.getByRole('button', { name: '恢复为 0 秒', exact: true }).click();
+    await dialog.getByRole('button', { name: '应用', exact: true }).click();
+    assert.equal(await page.locator('[data-transcript-id].active').getAttribute('data-transcript-id'), '1');
+    await open('调整时间偏移');
+    dialog = await bounds('调整时间偏移');
+    await dialog.getByRole('spinbutton').fill('-3.5');
+    await page.keyboard.press('Escape');
+    assert.equal(await more.evaluate(node => document.activeElement === node), true);
+    await open('分享高亮');
+    dialog = await bounds('高亮');
+    assert.equal(await dialog.getByRole('button', { name: '复制链接', exact: true }).isDisabled(), true);
+    await dialog.getByRole('button', { name: '编辑', exact: true }).click();
+    await dialog.getByRole('textbox', { name: '卡片文字' }).fill('这是编辑后的分享卡片。');
+    await dialog.getByRole('button', { name: '完成', exact: true }).click();
+    await dialog.getByRole('button', { name: '下载', exact: true }).click();
+    await page.waitForFunction(() => window.transcriptToolsTest.events.some(e => e.type === 'png'));
+    const png = await page.evaluate(() => window.transcriptToolsTest.events.find(e => e.type === 'png'));
+    assert.equal(png.card.quote, '这是编辑后的分享卡片。');
+    assert.equal(png.mime, 'image/png'); assert.ok(png.size > 1000);
+    assert.deepEqual(png.signature, [137, 80, 78, 71, 13, 10, 26, 10]);
+    await dialog.getByRole('button', { name: '刷新', exact: true }).click();
+    assert.match(await dialog.locator('blockquote').innerText(), /^不过它通常/);
+    await page.screenshot({ path: new URL(`${width}-share.png`, output).pathname });
+    await dialog.getByRole('button', { name: '关闭', exact: true }).click();
+    await dialog.waitFor({ state: 'detached' });
+    await page.getByRole('button', { name: '打开测试队列' }).click();
+    await page.getByRole('button', { name: '保存为列表', exact: true }).click();
+    const save = page.getByRole('alertdialog', { name: '保存为列表' });
+    await save.getByRole('textbox', { name: '列表名称' }).fill('新队列');
+    await save.getByRole('button', { name: '保存', exact: true }).click();
+    await save.waitFor({ state: 'detached' });
+    assert.deepEqual(await page.evaluate(() => window.transcriptToolsTest.events.at(-1)), { type: 'queue', name: '新队列' });
+    await page.waitForTimeout(3000);
+    assert.deepEqual(errors, []);
+    report.push({ width, jump: true, offsetPersisted: true, editedPNG: png.size, reset: true, queueWithoutPrompt: true });
+    console.log('PASS', engine, width);
+    await context.close();
+  }
+} finally { await browser.close(); writeFileSync(new URL('report.json', output), JSON.stringify(report, null, 2)); }

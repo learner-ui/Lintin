@@ -1,0 +1,30 @@
+export type EpisodeListItem = {
+  id: number;
+  podcast_id: number;
+  title: string;
+  podcast_title: string;
+  episode_image_url?: string | null;
+  podcast_image_url?: string | null;
+  published_at?: string | null;
+  duration_seconds?: number | null;
+  description?: string | null;
+  starred?: number;
+  completed?: number;
+  is_read?: number;
+  in_library?: number;
+  workspace_ready?: boolean | number;
+  queued?: number;
+  audio_status?: string;
+  transcript_status?: string;
+  play_position_seconds?: number;
+  last_played_at?: string | null;
+  processed_at?: string | null;
+  import_source_type?: "local_upload" | "youtube" | "xiaoyuzhou" | "rss" | "apple" | null;
+  import_visibility?: "private" | "public" | null;
+  imported_at?: string | null;
+  media?: {
+    kind: "audio" | "youtube";
+    source_url?: string | null;
+    youtube_video_id?: string | null;
+  };
+};

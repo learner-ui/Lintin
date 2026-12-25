@@ -1,0 +1,26 @@
+[Unit]
+Description=Import YouTube discovery metadata collected off-server (ADR 0002)
+After=lintin-api.service
+ConditionPathExists=/srv/lintin/shared/youtube-inbox/youtube-discovery.json
+
+[Service]
+Type=oneshot
+User=lintin
+Group=lintin
+WorkingDirectory=/srv/lintin/current
+EnvironmentFile=/etc/lintin/web.env
+Environment=PNLAB_STORAGE_ROOT=/srv/lintin/shared/beta-data
+Environment=PNLAB_DATABASE=/srv/lintin/shared/beta-data/beta.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/lintin/current/.venv/bin/pnlab discovery import-youtube /srv/lintin/shared/youtube-inbox/youtube-discovery.json --consume
+UMask=0077
+NoNewPrivileges=true
+# Server-side fetches (feeds, audio, providers) never reach private or metadata addresses, so a
+# hostile feed cannot aim the server at cloud metadata or internal hosts (SSRF).
+IPAddressDeny=169.254.0.0/16 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 fe80::/10 fc00::/7
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/lintin/shared/beta-data /srv/lintin/shared/youtube-inbox
+RestrictSUIDSGID=true
+MemoryMax=500M

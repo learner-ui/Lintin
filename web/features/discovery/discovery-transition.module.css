@@ -1,0 +1,74 @@
+.frame {
+  animation: enter 200ms ease-in-out backwards;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel,
+.skeleton {
+  border-radius: 6px;
+  background: var(--surface-muted);
+  animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 32px 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.collections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: -16px;
+}
+
+.skeleton { height: 144px; }
+.detail { margin-top: 0; padding-block: 24px; }
+.pendingDetail { padding: 64px 24px 0; }
+.content { animation: enter 300ms ease-in-out backwards; }
+.homePending { height: 160px; }
+.homeIndicator {
+  position: fixed;
+  top: calc(50% + 40px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+  line-height: 28px;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (min-width: 640px) { .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .homeIndicator { left: calc(50% + 32px); }
+  .collections { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .skeleton { height: 160px; }
+}
+@media (min-width: 1280px) { .collections { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1536px) { .collections { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .frame:global(.discovery-page) { margin-top: -8px; } }
+@media (max-width: 639px) { .pendingDetail { padding: 48px 16px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .frame, .content, .panel, .skeleton, .spinner { animation: none; }
+}

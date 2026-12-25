@@ -1,0 +1,178 @@
+{
+  "format_version": 1,
+  "prompts": [
+    {
+      "owner": "src/podcast_news_lab/prompts/clip.py",
+      "owner_sha256": "b53fa52f8ff9039af70610ecdf773d129d97300551044d4af8bb55f25930bc11",
+      "path": "clip.boundary/prompt.json",
+      "prompt_id": "clip.boundary",
+      "sha256": "5ce10eef6c6423f3ab612f7d0948b16cf20127f3da3af04d112618a491e49baf",
+      "version": "clip-boundary-v2-conversation-completeness"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/clip.py",
+      "owner_sha256": "b53fa52f8ff9039af70610ecdf773d129d97300551044d4af8bb55f25930bc11",
+      "path": "clip.summary/prompt.json",
+      "prompt_id": "clip.summary",
+      "sha256": "9fed00707c5dd8273d91f1fe5df0b319cfcd1eca876d89baee437043dc427576",
+      "version": "clip-summary-v1-bounded-evidence"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/qa.py",
+      "owner_sha256": "a85fe23bf42a6310108f1a2d6579c707c1ebcd2b6cb872b68baa0d784cf82496",
+      "path": "episode.answer/prompt.json",
+      "prompt_id": "episode.answer",
+      "sha256": "31eb64d0385b88603b9b689d88b9d286caa907c1468ab09df5c354cbd533fdb3",
+      "version": "episode-grounded-answer-v11-complete-qualified-facts"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_macro.py",
+      "owner_sha256": "1a0b187039f25d4d7fdc5e8f2be9cd1cc2fd4465352ab894bc11791192fa35fa",
+      "path": "episode.knowledge/prompt.json",
+      "prompt_id": "episode.knowledge",
+      "sha256": "b7236fc31158d905cad912488568dbf3d3e9ca9e1be049a6e3de4922d8f8df72",
+      "version": "episode-knowledge-v43-editorial-summary-compression"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_reading.py",
+      "owner_sha256": "11b544574bb0afe16a3e510d9bb5f9d517d3e096c6e5146be1c60f3245b15c13",
+      "path": "episode.knowledge.highlights/prompt.json",
+      "prompt_id": "episode.knowledge.highlights",
+      "sha256": "321b4377f021e99fad2ba80b5229f24914bb157ddfa9011b4a969dd9b586872e",
+      "version": "episode-knowledge-highlights-v4-one-thought-per-card"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_highlight_edit.py",
+      "owner_sha256": "4b94e8da38ff1e5dc01f2252f3d12bc1aef6fa96a162cf0eb0a06c95d37d8fa6",
+      "path": "episode.knowledge.highlights.edit/prompt.json",
+      "prompt_id": "episode.knowledge.highlights.edit",
+      "sha256": "56fe188556c6d5afc12c1a4fa058c9bebfae4e1800596ed11481d729404424b4",
+      "version": "episode-knowledge-highlights-edit-v25-faithful-voice-and-scope"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_macro.py",
+      "owner_sha256": "1a0b187039f25d4d7fdc5e8f2be9cd1cc2fd4465352ab894bc11791192fa35fa",
+      "path": "episode.knowledge.map/prompt.json",
+      "prompt_id": "episode.knowledge.map",
+      "sha256": "00ed14dd99256f1ef8416eff8257fb15b22c111f7410b2d9673d33a82a35213c",
+      "version": "episode-knowledge-v5-map-macro-topic-coverage"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_plan_review.py",
+      "owner_sha256": "6c0f4422a2a3b3fc332df1b08a69665f76169c875a68f4a52291a4ec8a95fe9d",
+      "path": "episode.knowledge.plan.review/prompt.json",
+      "prompt_id": "episode.knowledge.plan.review",
+      "sha256": "2a4101db0b49506830425184a0711a4544a99cca587cbcfd81b9c5aab6f37a4e",
+      "version": "episode-chapter-outline-review-v1-topic-coverage"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_macro.py",
+      "owner_sha256": "1a0b187039f25d4d7fdc5e8f2be9cd1cc2fd4465352ab894bc11791192fa35fa",
+      "path": "episode.knowledge.reduce/prompt.json",
+      "prompt_id": "episode.knowledge.reduce",
+      "sha256": "5b3e6493e0d86b8b47bede72ba6d4d3f276738b2a0749f2d5779b1c1d6166057",
+      "version": "episode-knowledge-v5-reduce-macro-topic-coverage"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_reading.py",
+      "owner_sha256": "11b544574bb0afe16a3e510d9bb5f9d517d3e096c6e5146be1c60f3245b15c13",
+      "path": "episode.knowledge.spine.edit/prompt.json",
+      "prompt_id": "episode.knowledge.spine.edit",
+      "sha256": "b647867785f9e2fd314d4913e73d98de45ad4a375c595a4c2a0fcfb3aad36829",
+      "version": "episode-knowledge-spine-edit-v16-dedicated-highlight-copyedit"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_reading.py",
+      "owner_sha256": "11b544574bb0afe16a3e510d9bb5f9d517d3e096c6e5146be1c60f3245b15c13",
+      "path": "episode.knowledge.spine.plan/prompt.json",
+      "prompt_id": "episode.knowledge.spine.plan",
+      "sha256": "0391f1e7abb6d720399d3362d8f97d58d61cc2355a959d483d5864ef6eb3cb71",
+      "version": "episode-knowledge-spine-plan-v9-news-reading-blocks"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_reading.py",
+      "owner_sha256": "11b544574bb0afe16a3e510d9bb5f9d517d3e096c6e5146be1c60f3245b15c13",
+      "path": "episode.knowledge.spine.render/prompt.json",
+      "prompt_id": "episode.knowledge.spine.render",
+      "sha256": "69d94847cac1b64eb5f3e70af31dd6906010ab477fdce0864176a5fbbcf8f302",
+      "version": "episode-knowledge-spine-render-v13-one-thought-highlights"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_reading.py",
+      "owner_sha256": "11b544574bb0afe16a3e510d9bb5f9d517d3e096c6e5146be1c60f3245b15c13",
+      "path": "episode.knowledge.spine.review/prompt.json",
+      "prompt_id": "episode.knowledge.spine.review",
+      "sha256": "76ed860f1d0f696b0eadb9f33b3c78f99a2825c92ed241c447cced2b7551dc0a",
+      "version": "episode-knowledge-spine-review-v3-source-first-final"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/knowledge_reading.py",
+      "owner_sha256": "11b544574bb0afe16a3e510d9bb5f9d517d3e096c6e5146be1c60f3245b15c13",
+      "path": "episode.knowledge.spine.summary/prompt.json",
+      "prompt_id": "episode.knowledge.spine.summary",
+      "sha256": "3f6f6d8bd35527d65f7bd32c940b5164483681f10b06eade9c82d130d40f0594",
+      "version": "episode-knowledge-spine-summary-v4-single-paragraph-300-350"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/translation.py",
+      "owner_sha256": "949778568858b1eef162d3d9a5b075053fa4773b88e51bbdb124e848d6bb5615",
+      "path": "episode.translate/prompt.json",
+      "prompt_id": "episode.translate",
+      "sha256": "22c2c3d1c9e665f79de23bb9557e177d3bed2ee60ff3cea870e5f3ff1b72533b",
+      "version": "episode-translation-v4-complete-inventory"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/translation.py",
+      "owner_sha256": "949778568858b1eef162d3d9a5b075053fa4773b88e51bbdb124e848d6bb5615",
+      "path": "episode.translate.mindmap.repair/prompt.json",
+      "prompt_id": "episode.translate.mindmap.repair",
+      "sha256": "732b0a3b9d47523b87c53e316cbcd2ad18cd2e61de242a30f5da9bcb1058a485",
+      "version": "episode-translation-mindmap-repair-v1"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/qa.py",
+      "owner_sha256": "a85fe23bf42a6310108f1a2d6579c707c1ebcd2b6cb872b68baa0d784cf82496",
+      "path": "library.ask/prompt.json",
+      "prompt_id": "library.ask",
+      "sha256": "a52ff9f67e1972aae2e4654c4e3df43ab9cc2da7a668ba11985f3be9fc53dfbb",
+      "version": "grounded-ai-v1"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/qa.py",
+      "owner_sha256": "a85fe23bf42a6310108f1a2d6579c707c1ebcd2b6cb872b68baa0d784cf82496",
+      "path": "library.guide_answer/prompt.json",
+      "prompt_id": "library.guide_answer",
+      "sha256": "987125eb0cf2878931da273cff4bda3e00f8478546bfd70700fdb2ec2f73a1f1",
+      "version": "library-guide-answer-v1"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/qa.py",
+      "owner_sha256": "a85fe23bf42a6310108f1a2d6579c707c1ebcd2b6cb872b68baa0d784cf82496",
+      "path": "library.guide_plan/prompt.json",
+      "prompt_id": "library.guide_plan",
+      "sha256": "9c713d7466db9a2ac2168f68e39c4f18c7aea9281beaebba3bfa9f498e3fb767",
+      "version": "library-guide-plan-v1"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/transcript.py",
+      "owner_sha256": "096a2c93a798552a39d704436cdde97eb0c83ed76b0ea7739dcb1c6dd9a99689",
+      "path": "transcript.cleanup/prompt.json",
+      "prompt_id": "transcript.cleanup",
+      "sha256": "21ecae2d88f7a6828adb6182caeeee9fac72b2bb0389cea5ee194c93cbcbb211",
+      "version": "transcript-cleanup-v8-contextual-number-notation"
+    },
+    {
+      "owner": "src/podcast_news_lab/prompts/transcript.py",
+      "owner_sha256": "096a2c93a798552a39d704436cdde97eb0c83ed76b0ea7739dcb1c6dd9a99689",
+      "path": "transcript.review/prompt.json",
+      "prompt_id": "transcript.review",
+      "sha256": "256b4231ef0caa1339c37b5ed4785a4369f9c5bf641f09f59846afedaf79e558",
+      "version": "transcript-risk-review-v1"
+    }
+  ],
+  "registry": "src/podcast_news_lab/prompts/registry.py",
+  "registry_sha256": "3689d765d1801001867e7d65d3c315d18eeb42706ed9cf48c338a227e1752ed4",
+  "renderer_contract": "src/podcast_news_lab/prompts/contracts.py",
+  "renderer_contract_sha256": "7eb41099f503c05427facf444832d76ca1ddc3fbd93a557b9b935c26eb1ebe72",
+  "selection": "registry_defaults_only"
+}

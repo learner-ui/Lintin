@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "podcast-news-lab"
+version = "0.1.0"
+description = "Recoverable podcast acquisition and transcription lab"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "alibabacloud-tingwu20230930>=2.0.26,<3",
+  "fastapi>=0.116,<1",
+  "feedparser>=6.0.11,<7",
+  "httpx[http2]>=0.27,<1",
+  "openai>=1.40,<2",
+  "oss2>=2.19,<3",
+  "pydantic>=2.8,<3",
+  "python-multipart>=0.0.20,<1",
+  "python-dateutil>=2.9,<3",
+  "tenacity>=8.5,<10",
+  "typer>=0.12,<1",
+  "uvicorn>=0.35,<1",
+  "yt-dlp>=2025.7,<2027",
+  "pypinyin>=0.55,<1",
+]
+
+[project.optional-dependencies]
+local-asr = [
+  "mlx-whisper>=0.4,<1",
+]
+dev = [
+  "pytest>=8.3,<9",
+  "respx>=0.21,<1",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+pnlab = "podcast_news_lab.cli:app"
+pnlab-prompt-benchmark = "podcast_news_lab.prompt_benchmark:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/podcast_news_lab"]
+
+[tool.pytest.ini_options]
+addopts = "-q -m 'not integration'"
+testpaths = ["tests"]
+markers = [
+  "integration: live network/model tests, skipped by default",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data", ".uv-cache", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"

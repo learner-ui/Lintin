@@ -1,0 +1,219 @@
+/* Shared touch behavior: controls stay responsive while transcript text remains selectable. */
+button,
+a,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+[role="tab"],
+.mobile-nav a,
+.upload-entry,
+.upload-back {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input[type="range"] {
+  touch-action: pan-x;
+}
+
+body:has(.modal-backdrop),
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.modal-card,
+dialog[open],
+.workspace-pane-scroll {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.episode-action-group,
+.workspace-tabs,
+.related-episodes > div:last-child,
+.ask-sources > div:last-child {
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  /* Horizontal rails must also let a gesture starting on a card scroll the page. */
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+.episode-action-group > *,
+.workspace-tabs > *,
+.related-episodes > div:last-child > *,
+.ask-sources > div:last-child > * {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+@media (hover: none) {
+  .episode-card:hover,
+  .podcast-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  button:active:not(:disabled),
+  a:active,
+  [role="button"]:active,
+  [role="tab"]:active {
+    opacity: .72;
+  }
+
+  .audio-drop-zone:hover {
+    border-color: color-mix(in srgb, var(--accent-primary) 52%, var(--border-subtle));
+    background: color-mix(in srgb, var(--accent-primary) 4%, var(--surface-paper));
+  }
+
+  .audio-drop-zone.is-dragging {
+    border-color: var(--accent-primary);
+    background: color-mix(in srgb, var(--accent-primary) 9%, var(--surface-paper));
+  }
+}
+
+@media (max-width: 900px) {
+  /* Loaded after responsive-system.css: preserve Podwise's tablet episode gutter. */
+  .episode-topbar {
+    padding-inline: 24px;
+  }
+
+  .topbar:not(.episode-topbar) .topbar-icon,
+  .language-switch,
+  .language-switch button,
+  .mobile-nav a,
+  .filter-tabs button,
+  .view-switch button,
+  .add-submit-button,
+  .add-mode-tabs button,
+  .supported-trigger,
+  .upload-entry,
+  .upload-back,
+  .text-button,
+  .clip-library-player a,
+  .source-actions a,
+  .source-actions button {
+    min-height: 44px;
+  }
+
+  .language-switch button {
+    min-width: 44px;
+  }
+
+  .topbar:not(.episode-topbar) .topbar-icon,
+  .supported-trigger,
+  .upload-entry,
+  .small-search,
+  .clips-search,
+  .upload-metadata-card input,
+  .import-limit-field select {
+    min-height: 44px;
+  }
+
+  .episode-action-group,
+  .workspace-tabs,
+  .related-episodes > div:last-child,
+  .ask-sources > div:last-child {
+    scrollbar-width: none;
+  }
+
+  .episode-action-group::-webkit-scrollbar,
+  .workspace-tabs::-webkit-scrollbar,
+  .related-episodes > div:last-child::-webkit-scrollbar,
+  .ask-sources > div:last-child::-webkit-scrollbar {
+    display: none;
+  }
+
+  .workspace-tabs {
+    scroll-padding-inline: 24px;
+  }
+
+  .episode-workspace .workspace-tabs {
+    scroll-snap-type: x mandatory;
+  }
+
+  .related-episodes > div:last-child,
+  .ask-sources > div:last-child {
+    scroll-padding-inline: 12px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Phone reading surfaces share the reference's hidden native scrollbar.
+   * Keep overflow/touch scrolling intact, including nested panes and portals. */
+  html, body, body * { scrollbar-width: none; }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  body *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+  .episode-topbar {
+    padding-inline: 16px;
+  }
+
+  .workspace-tabs {
+    scroll-padding-inline: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 52px;
+  }
+
+  .topbar:not(.episode-topbar) .topbar-icon {
+    height: 44px;
+  }
+
+  .topbar-actions {
+    overflow: visible;
+  }
+
+  .add-content-input-row input {
+    min-height: 44px;
+  }
+
+  .add-submit-button {
+    min-height: 44px;
+  }
+
+  .clip-library-player > div {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .clip-library-player a {
+    position: relative;
+    align-items: center;
+  }
+
+  .clip-episode-link {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .back-row a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .qa-question-row > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .episode-action-group,
+  .workspace-tabs,
+  .related-episodes > div:last-child,
+  .ask-sources > div:last-child {
+    scroll-behavior: auto;
+  }
+}

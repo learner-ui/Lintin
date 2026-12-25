@@ -1,0 +1,41 @@
+:global(body):has(.page) :global(.page-frame) { width: 100%; max-width: none; margin: 0; padding-inline: 24px; padding-top: 16px; }
+.page { padding-top: 0; }
+.hero { display: flex; flex-direction: column; gap: 16px; padding: 8px; margin: 0 -8px; border-radius: 8px; background: rgb(237 233 254 / .8); }
+:global([data-theme="dark"]) .hero { background: rgb(46 16 101 / .5); }
+.cover { position: relative; width: 80px; height: 88px; padding-top: 8px; flex-shrink: 0; }
+.cover img, .cover > span { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 8px; object-fit: cover; background: var(--surface-muted); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.badge { position: absolute; right: -4px; bottom: -4px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--purple); color: var(--surface-paper); }
+.identity { min-width: 0; flex: 1; }
+.identity h1 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; }
+.podcast { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; }
+.podcast img { width: 16px; height: 16px; object-fit: cover; border-radius: 2px; }
+.metadata { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.metadata > span { display: flex; align-items: center; gap: 4px; }
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.actions > button, .actions > a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--surface-paper) 55%, transparent); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 150ms cubic-bezier(.4,0,.2,1); }
+.actions > button:hover, .actions > a:hover { background: var(--surface-paper); }
+.actions .play { background: var(--ink); color: var(--surface-canvas); border: 0; }
+.actions .play:hover { background: color-mix(in srgb, var(--ink) 90%, transparent); }
+.actions .danger { background: oklch(.637 .237 25.331); color: white; border: 0; }
+.actions .danger:hover { background: oklch(.637 .237 25.331 / .9); }
+.actions > button:active, .actions > a:active { transform: none; }
+.actions > button:focus-visible, .actions > a:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+.actions .desktop { display: none; }
+.desktopLabel { display: none; }
+.section { margin-top: 28px; }
+.section + .section { margin-top: 24px; }
+.section h2 { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; margin: 0 0 12px; }
+.summary, .content { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.summary h3 { font-size: 16px; line-height: 24px; font-weight: 500; margin: 0; }
+.summary ol { display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+.summary li, .content { font-family: var(--font-ui); font-weight: 400; letter-spacing: normal; }
+.summary li { display: flex; gap: 8px; font-size: 14px; line-height: 24px; color: var(--text-secondary); }
+.summary li > span:first-child { flex-shrink: 0; color: var(--purple); }
+.summary li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.content { display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 28px; color: #34303d; white-space: pre-wrap; overflow-wrap: anywhere; }
+:global([data-theme="dark"]) .content { color: var(--text-secondary); }
+.content p { margin: 0; }
+.empty { font-size: 14px; line-height: 20px; color: var(--muted); }
+@media(min-width:640px) { .hero { flex-direction: row; padding: 12px; margin: 0 -12px; } .cover { width: 96px; height: 96px; padding: 0; } .cover img, .cover > span { width: 96px; height: 96px; } .metadata { flex-direction: row; gap: 16px; margin-top: 8px; } .summary, .content { padding: 20px; } }
+@media(max-width:767px) { :global(body):has(.page) :global(.page-frame) { padding-inline: 16px; padding-top: 8px; } }
+@media(min-width:1024px) { .actions .desktop { display: inline-flex; } .actions .mobile { display: none; } .desktopLabel { display: inline; } }

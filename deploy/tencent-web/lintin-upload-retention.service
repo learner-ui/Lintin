@@ -1,0 +1,23 @@
+[Unit]
+Description=Delete uploaded audio past its retention period (ADR 0002)
+After=lintin-api.service
+
+[Service]
+Type=oneshot
+User=lintin
+Group=lintin
+WorkingDirectory=/srv/lintin/current
+EnvironmentFile=/etc/lintin/web.env
+# The CLI reads storage from these names; they must match the API's data root.
+Environment=PNLAB_STORAGE_ROOT=/srv/lintin/shared/beta-data
+Environment=PNLAB_DATABASE=/srv/lintin/shared/beta-data/beta.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/lintin/current/.venv/bin/pnlab uploads expire
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/lintin/shared/beta-data
+RestrictSUIDSGID=true
+MemoryMax=300M

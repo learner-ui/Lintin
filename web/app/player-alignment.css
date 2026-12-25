@@ -1,0 +1,751 @@
+.global-player,
+.expanded-player {
+  position: fixed;
+  z-index: var(--z-player);
+  left: calc(50% + 92px);
+  bottom: 8px;
+  width: min(768px, calc(100vw - 224px));
+  box-sizing: border-box;
+  overflow: visible;
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 85%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-paper) 86%, transparent);
+  box-shadow: 0 10px 36px rgb(23 20 29 / 12%);
+  color: var(--text-primary);
+  isolation: isolate;
+  backdrop-filter: blur(24px) saturate(1.5);
+  animation: player-surface-in 200ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* The fallback cover is rendered by the player feature in both compact and
+ * expanded surfaces. Keep its visual fallback here instead of the root
+ * stylesheet; the surface-specific selectors below provide its final box. */
+.mini-cover {
+  display: grid;
+  place-items: center;
+  background: var(--purple);
+  color: white;
+}
+
+.global-player {
+  height: 56px;
+  min-height: 56px;
+  display: grid;
+  /* The legacy shell used a seven-column player grid. Keep this component's
+   * two-row contract explicit so an older declaration cannot collapse the
+   * progress track or title slot. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 14px 32px;
+  grid-template-areas:
+    "progress"
+    "controls";
+  align-content: start;
+  row-gap: 4px;
+  padding: 0;
+}
+
+.player-queue-addition-feedback-anchor {
+  position: absolute;
+  top: -40px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.player-queue-addition-feedback {
+  position: fixed;
+  z-index: calc(var(--z-player) + 2);
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #302a3d;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  opacity: 1;
+  pointer-events: none;
+  translate: 0 0;
+  transition: opacity 700ms cubic-bezier(.4, 0, .2, 1), translate 700ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.player-queue-addition-feedback[data-state="leaving"] {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+.player-queue-addition-feedback > img,
+.player-queue-addition-feedback > .mini-cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.workspace-player-card {
+  width: 100%;
+  height: auto;
+  min-height: 296px;
+  box-sizing: border-box;
+  margin: 48px 0 0;
+  padding: 12px 0 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 85%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-paper) 86%, transparent);
+  box-shadow: 0 10px 36px rgb(23 20 29 / 12%);
+  color: var(--text-primary);
+  isolation: isolate;
+  backdrop-filter: blur(24px) saturate(1.5);
+  animation: workspace-player-surface-in 200ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* The current player stays mounted under PlayerProvider while its visual
+ * surface moves into the player split.  Fixed pane geometry changes only the
+ * containing box; it never reparents or recreates the media node. */
+.workspace-player-card.stable-workspace-player {
+  position: fixed;
+  z-index: 76;
+  top: 48px;
+  right: 0;
+  left: var(--app-sidebar-width);
+  width: auto;
+  margin: 0;
+  transform: none;
+  animation: none;
+}
+
+@media (max-width: 1023px) {
+  .workspace-player-card.stable-workspace-player {
+    left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .workspace-player-card.stable-workspace-player {
+    right: var(--app-shell-gap);
+    left: calc(var(--app-sidebar-width) + 624px + var(--app-shell-gap));
+  }
+
+  body:has(.episode-layout.is-split.mode-player.is-reversed) .workspace-player-card.stable-workspace-player {
+    right: calc(624px + (2 * var(--app-shell-gap)));
+    left: var(--app-sidebar-width);
+  }
+}
+
+.youtube-mark {
+  flex: 0 0 auto;
+  fill: #f00;
+}
+
+.youtube-mark .youtube-mark-play {
+  fill: #fff;
+}
+
+.youtube-player-frame,
+.youtube-player-host,
+.youtube-player-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.youtube-player-frame {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.youtube-player-frame iframe {
+  border: 0;
+}
+
+.youtube-player-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  background: #121016;
+  color: #fffdf8;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.youtube-player-error a {
+  color: #d8c7ff;
+}
+
+.compact-youtube-player {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  height: 279px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.compact-youtube-player.is-hidden {
+  display: none;
+}
+
+.compact-player-video-toggle {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 32px;
+}
+
+.compact-player-video-toggle.active {
+  background: var(--purple-soft);
+}
+
+.compact-player-progress {
+  grid-area: progress;
+  align-self: start;
+  position: relative;
+  width: 100%;
+  height: 14px;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: none;
+}
+
+.player-progress-track {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  left: 8px;
+  height: 4px;
+  overflow: visible;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border-subtle) 75%, transparent);
+  box-shadow: inset 0 1px 2px rgb(23 20 29 / 8%);
+}
+
+.player-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  pointer-events: none;
+}
+
+.player-progress-preview {
+  position: absolute;
+  top: -2px;
+  width: 8px;
+  height: calc(100% + 4px);
+  border-radius: 999px;
+  background: var(--accent-primary);
+  box-shadow: 0 1px 2px rgb(23 20 29 / 12%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 100ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.player-progress-preview > span {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  color: var(--surface-paper);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.player-progress-preview > i {
+  position: absolute;
+  top: -12px;
+  left: 3px;
+  width: 2px;
+  height: 16px;
+  background: var(--accent-primary);
+}
+
+.player-progress-preview.is-visible {
+  opacity: 1;
+}
+
+.compact-player-controls {
+  grid-area: controls;
+  width: calc(100% - 16px);
+  min-width: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-inline: 8px;
+}
+
+.compact-player-cover {
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  transition: outline-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.compact-player-cover > img,
+.compact-player-cover > .mini-cover,
+.expanded-player-cover > img,
+.expanded-player-cover > .mini-cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.compact-player-cover-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface-paper) 52%, transparent);
+  color: var(--text-primary);
+}
+
+.compact-player-cover-icon svg.lucide-play,
+.expanded-player-play svg.lucide-play {
+  transform: translateX(1px);
+}
+
+.player-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 150ms cubic-bezier(.4, 0, .2, 1), border-color 150ms cubic-bezier(.4, 0, .2, 1), background-color 150ms cubic-bezier(.4, 0, .2, 1), outline-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.compact-player-locate,
+.compact-player-clip,
+.compact-player-queue {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 32px;
+}
+
+.compact-player-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: none;
+}
+
+.compact-player-title > span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-player-queue {
+  margin-right: -4px;
+  border-radius: 4px 4px 8px;
+}
+
+.expanded-player-surface {
+  min-height: 308px;
+  display: flex;
+  flex-direction: column;
+  justify-items: initial;
+  gap: 0;
+  padding: 0;
+}
+
+.youtube-player-collapse-bar {
+  order: -1;
+  flex: 0 0 24px;
+  width: 100%;
+  height: 24px;
+}
+
+.expanded-youtube-player {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.expanded-player-surface.is-youtube {
+  padding-bottom: 4px;
+}
+
+.expanded-player.is-youtube .expanded-youtube-player {
+  height: 279px;
+  aspect-ratio: auto;
+}
+
+.expanded-player.is-youtube .expanded-youtube-player,
+.expanded-player.is-youtube .expanded-youtube-player .youtube-player-frame {
+  border-radius: 0;
+}
+
+.workspace-player-card.expanded-player-surface.is-youtube {
+  min-height: 0;
+}
+
+.workspace-player-card.is-youtube .expanded-youtube-player,
+.workspace-player-card.is-youtube .expanded-youtube-player .youtube-player-frame {
+  border-radius: 11px 11px 0 0;
+}
+
+.workspace-player-card.expanded-player-surface {
+  min-height: 296px;
+  padding: 12px 0 0;
+}
+
+.workspace-player-card.expanded-player-surface.is-youtube {
+  padding: 0 0 4px;
+}
+
+.expanded-player-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.collapse-player {
+  position: static;
+  flex: 0 0 24px;
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.collapse-player svg {
+  transition: transform 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.expanded-player-cover {
+  flex: 0 0 96px;
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  box-shadow: 0 1px 2px rgb(23 20 29 / 8%);
+}
+
+.expanded-player-title {
+  width: calc(100% - 16px);
+  min-width: 0;
+  max-width: calc(100% - 16px);
+  display: -webkit-box;
+  align-self: center;
+  overflow: hidden;
+  margin: 8px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.expanded-player-progress {
+  position: relative;
+  flex: 0 0 18px;
+  width: 100%;
+  height: 18px;
+}
+
+.expanded-player-progress .player-progress-track {
+  height: 8px;
+}
+
+.expanded-player-progress input {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  right: -8px;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+
+
+.expanded-player-times {
+  flex: 0 0 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.expanded-player-actions {
+  flex: 0 0 100px;
+  width: min(384px, calc(100% - 16px));
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 16px;
+  align-self: center;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.expanded-player-primary-controls {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.expanded-player-primary-controls > .player-button {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 32px;
+}
+
+.expanded-player-play {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  transition: outline-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.expanded-player-play > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--surface-muted) 86%, transparent);
+}
+
+.expanded-player-secondary-controls {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expanded-player-secondary-controls > .player-button {
+  min-width: 0;
+  flex: 1 1 0;
+  height: 32px;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.collapse-player:focus-visible,
+.compact-player-title:focus-visible,
+.player-button:focus-visible,
+.compact-player-cover:focus-visible,
+.expanded-player-play:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.global-player button:active:not(:disabled),
+.global-player a:active,
+.expanded-player-surface button:active:not(:disabled),
+.expanded-player-surface a:active {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 640px) {
+  .compact-player-controls {
+    gap: 4px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Podwise lifts the compact player's upper surface on hover. The progress
+   * rail itself stays anchored; the progress row receives a matching internal
+   * offset while the fixed surface grows upward. */
+  .global-player {
+    transition: height var(--ui-motion-fast) var(--ui-motion-standard-easing),
+      grid-template-rows var(--ui-motion-fast) var(--ui-motion-standard-easing);
+  }
+
+  .global-player .compact-player-progress {
+    transition: transform var(--ui-motion-fast) var(--ui-motion-standard-easing);
+  }
+
+  .global-player:hover {
+    height: 58px;
+    grid-template-rows: 16px 32px;
+  }
+
+  .global-player:hover .compact-player-progress {
+    transform: translateY(2px);
+  }
+
+  .compact-player-cover:hover,
+  .expanded-player-play:hover {
+    outline-color: color-mix(in srgb, var(--accent-primary) 35%, transparent);
+  }
+
+  .player-button:hover {
+    border-color: var(--border-subtle);
+  }
+
+  .collapse-player:hover svg {
+    transform: scaleX(1.5);
+  }
+
+}
+
+@media (max-width: 1023px) {
+  .global-player,
+  .expanded-player {
+    right: 4px;
+    left: 4px;
+    bottom: var(--mobile-nav-height, 56px);
+    width: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .compact-youtube-player,
+  .expanded-player.is-youtube .expanded-youtube-player {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-player,
+  .expanded-player,
+  .workspace-player-card {
+    animation: none;
+  }
+
+  .player-button,
+  .global-player,
+  .compact-player-progress,
+  .collapse-player svg,
+  .compact-player-cover,
+  .expanded-player-play,
+  .player-progress-preview {
+    transition: none;
+  }
+
+  .player-queue-addition-feedback {
+    transition: none;
+  }
+
+  .player-queue-addition-feedback[data-state="leaving"] {
+    translate: 0 0;
+  }
+
+  .global-player .compact-player-progress {
+    transition: none;
+  }
+}
+
+@keyframes player-surface-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes workspace-player-surface-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 1023px) {
+  @keyframes player-surface-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}

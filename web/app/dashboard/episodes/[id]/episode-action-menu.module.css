@@ -1,0 +1,10 @@
+/* Menu rows are a different surface from the outlined episode action buttons. */
+.menu.menu { overflow-y: auto; overscroll-behavior: contain; }
+.menu.menu.menu > button,
+.menu.menu.menu > a { background: transparent; box-shadow: none; border: 0; color: var(--text-primary); }
+.menu.menu.menu > button:focus-visible,
+.menu.menu.menu > a:focus-visible { background: var(--surface-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .menu.menu.menu > button:hover,
+  .menu.menu.menu > a:hover { background: var(--surface-muted); }
+}

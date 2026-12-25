@@ -1,0 +1,435 @@
+.podwise-home-page .add-content-workbench {
+  gap: 12px;
+}
+
+.podwise-home-page .add-content-form {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  transition: border-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.podwise-home-page .add-content-input-row {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-bottom: 0;
+}
+
+.podwise-home-page .add-content-input-row > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: color-mix(in srgb, var(--text-secondary) 77%, var(--surface-canvas));
+}
+
+.podwise-home-page .add-content-input-row input {
+  min-height: 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.podwise-home-page .add-content-input-row input::placeholder {
+  color: color-mix(in srgb, var(--text-secondary) 77%, var(--surface-canvas));
+  opacity: 1;
+}
+
+.podwise-home-page .add-content-divider {
+  height: 1px;
+  display: block;
+  flex: 0 0 1px;
+  background: var(--border-subtle);
+}
+
+.podwise-home-page .add-submit-button {
+  min-width: 99px;
+  height: 36px;
+  min-height: 36px;
+  padding: 8px 16px;
+  gap: 0;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--surface-canvas);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.podwise-home-page .add-submit-button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--text-primary) 90%, transparent);
+}
+
+.podwise-home-page .add-submit-button:disabled {
+  opacity: .5;
+}
+
+.podwise-home-page .add-submit-button svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+}
+
+.podwise-home-page .add-content-toolbar {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+}
+
+.podwise-home-page .add-content-toolbar-primary {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.podwise-home-page .add-content-methods {
+  min-width: min-content;
+  flex: 1 1 0%;
+}
+
+.podwise-home-page .add-content-toolbar-divider {
+  width: 1px;
+  height: 24px;
+  display: flex;
+  flex: 0 0 1px;
+  background: var(--border-subtle);
+}
+
+.podwise-home-page .add-mode-tabs button,
+.podwise-home-page .supported-trigger,
+.podwise-home-page .upload-entry {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: color 150ms cubic-bezier(.4, 0, .2, 1), background-color 150ms cubic-bezier(.4, 0, .2, 1), border-color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.podwise-home-page .add-mode-tabs {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 8px;
+  padding: 2px;
+  background: var(--surface-muted);
+  vertical-align: top;
+}
+
+.podwise-home-page .add-mode-tabs button {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 6px 12px;
+  gap: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.podwise-home-page .add-mode-tabs button:first-child {
+  min-width: 91px;
+}
+
+.podwise-home-page .add-mode-tabs button:last-child {
+  min-width: 88px;
+}
+
+.podwise-home-page .add-mode-tabs button svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+}
+
+.podwise-home-page .add-mode-tabs button.active {
+  pointer-events: none;
+  background: var(--surface-paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.podwise-home-page .add-mode-tabs button.active svg {
+  color: var(--accent-primary);
+}
+
+.podwise-home-page .supported-trigger {
+  width: 24px;
+  min-width: 24px;
+  height: 32px;
+  min-height: 32px;
+  margin-left: 8px;
+  position: relative;
+  top: 2px;
+  border-radius: 0;
+  padding: 0;
+  color: color-mix(in srgb, var(--text-secondary) 77%, var(--surface-canvas));
+  vertical-align: middle;
+}
+
+.podwise-home-page .supported-trigger:hover {
+  color: var(--text-secondary);
+}
+
+.podwise-home-page .upload-entry {
+  min-width: 102px;
+  height: 36px;
+  min-height: 36px;
+  margin-left: 0;
+  border: 1px dashed var(--accent-primary);
+  border-radius: 8px;
+  padding: 8px 16px;
+  gap: 0;
+  background: #f0ecff;
+}
+
+.podwise-home-page .upload-entry:hover {
+  background: color-mix(in srgb, #f0ecff 80%, transparent);
+}
+
+.podwise-home-page .upload-entry svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+}
+
+.podwise-home-page .import-limit-field {
+  font-size: 10px;
+}
+
+.podwise-home-page .import-limit-field select {
+  height: 30px;
+}
+
+@media (max-width: 600px) {
+  .podwise-home-page .add-content-form {
+    border-radius: 12px;
+  }
+
+  .podwise-home-page .add-content-toolbar {
+    min-height: 96px;
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .podwise-home-page .add-content-toolbar-primary {
+    width: 100%;
+  }
+
+  .podwise-home-page .add-content-toolbar-divider {
+    display: none;
+  }
+
+  .podwise-home-page .add-submit-button {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .podwise-home-page .import-limit-field {
+    display: none;
+  }
+
+
+}
+
+@media (max-width: 360px) {
+
+  .podwise-home-page .supported-trigger {
+    top: 0;
+  }
+}
+
+/* Home reference workbench: a bordered search field sits above two wide source actions. */
+.podwise-home-page .home-search-form {
+  display: grid;
+  gap: 0;
+  padding: 16px;
+}
+
+.podwise-home-page .home-search-form .add-content-input-row {
+  position: relative;
+  height: 48px;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 5px 5px 5px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.podwise-home-page .home-search-form .add-content-input-row:has(.home-search-entry:focus-visible) {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+}
+
+.podwise-home-page .home-search-entry {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  outline: none;
+}
+
+.podwise-home-page .home-search-form .add-content-input-row > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+}
+
+.podwise-home-page .home-search-form .add-content-input-row input {
+  min-height: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.podwise-home-page .home-search-form .add-submit-button {
+  min-width: 95px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: var(--text-primary);
+  color: var(--surface-canvas);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.podwise-home-page .home-search-form .add-submit-button svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+}
+
+.podwise-home-page .home-search-form .add-submit-button:disabled {
+  opacity: 1;
+  background: var(--text-primary);
+  color: var(--surface-canvas);
+}
+
+.podwise-home-page .home-search-form .add-content-divider {
+  height: 1px;
+  width: calc(100% + 32px);
+  margin-top: 16px;
+  margin-left: -16px;
+  background: var(--border-subtle);
+}
+
+.podwise-home-page .home-search-toolbar {
+  height: 56px;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px 0 0;
+}
+
+.podwise-home-page .home-search-action {
+  min-width: 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 16px;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background-color 150ms cubic-bezier(.4, 0, .2, 1), color 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.podwise-home-page .home-search-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.podwise-home-page .home-search-action:hover,
+.podwise-home-page .home-search-action:focus-visible {
+  background: color-mix(in srgb, var(--surface-muted) 82%, var(--surface-paper));
+}
+
+.podwise-home-page .home-search-action:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .podwise-home-page {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 639px) {
+  .podwise-home-page .home-search-form {
+    padding: 12px;
+  }
+
+  .podwise-home-page .home-search-form .add-content-input-row {
+    height: 48px;
+    min-height: 48px;
+    grid-template-columns: 16px minmax(0, 1fr) 32px;
+    gap: 8px;
+    padding: 5px 5px 5px 12px;
+  }
+
+  .podwise-home-page .home-search-form .add-submit-button {
+    grid-column: 3;
+    grid-row: 1;
+    width: 32px;
+    min-width: 32px;
+    height: 36px;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .podwise-home-page .home-search-form .add-submit-button svg {
+    margin-left: 0;
+  }
+
+  .podwise-home-page .home-search-form .add-content-divider {
+    margin-top: 12px;
+    width: calc(100% + 24px);
+    margin-left: -12px;
+  }
+
+  .podwise-home-page .home-search-toolbar {
+    height: 48px;
+    min-height: 48px;
+    gap: 8px;
+    padding-top: 8px;
+    margin: 0 -4px -4px;
+  }
+
+  .podwise-home-page .home-search-action {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .podwise-home-page .home-search-action svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podwise-home-page .home-search-action,
+  .podwise-home-page .home-search-form .add-submit-button {
+    transition-duration: 0ms;
+  }
+}

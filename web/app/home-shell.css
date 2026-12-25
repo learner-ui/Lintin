@@ -1,0 +1,200 @@
+/* Home shell, section heading, and honest empty-state ownership. */
+.podwise-home-page {
+  width: 100%;
+  min-width: 0;
+}
+
+body:has(.podwise-home-page) .topbar {
+  height: 52px;
+  justify-content: flex-end;
+  border-bottom-color: transparent;
+  padding-inline: 24px;
+  background: var(--surface-canvas);
+  backdrop-filter: none;
+}
+
+body:has(.podwise-home-page) .topbar-actions {
+  gap: 8px;
+  margin-left: auto;
+}
+
+body:has(.podwise-home-page) .page-frame {
+  width: calc(100% - 48px);
+  max-width: none;
+  padding-top: 16px;
+}
+
+.podwise-home-message {
+  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.podwise-home-retry {
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .podwise-home-retry:hover {
+    background: var(--surface-muted);
+  }
+}
+
+.podwise-home-retry:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.podwise-home-section {
+  min-width: 0;
+  margin-top: 40px;
+}
+
+.podwise-home-section > header {
+  margin-bottom: 16px;
+}
+
+.podwise-home-section > header a {
+  width: 100%;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.podwise-home-static-heading {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.podwise-home-section > header h1,
+.podwise-home-section > header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 28px;
+}
+
+.podwise-home-section > header a > svg:last-child {
+  color: var(--text-secondary);
+  transition: transform var(--ui-motion-fast) var(--ui-motion-standard-easing);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .podwise-home-section > header a:hover > svg:last-child {
+    transform: translateX(4px);
+  }
+}
+
+.podwise-home-section > header a:active > svg:last-child,
+.podwise-home-section > header a:focus-visible > svg:last-child {
+  transform: translateX(4px);
+}
+
+.podwise-home-empty-row {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 9px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  body:has(.podwise-home-page) .topbar {
+    padding-inline: 16px;
+  }
+
+  body:has(.podwise-home-page) .page-frame {
+    width: calc(100% - 48px);
+    padding-top: 16px;
+  }
+
+}
+
+@media (max-width: 600px) {
+  body:has(.podwise-home-page) .topbar {
+    height: 48px;
+    min-height: 48px;
+    padding-inline: 8px;
+  }
+
+  body:has(.podwise-home-page) .topbar-hotkeys,
+  body:has(.podwise-home-page) .topbar-queue {
+    display: none;
+  }
+
+  body:has(.podwise-home-page) .topbar-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+
+  body:has(.podwise-home-page) .page-frame {
+    width: calc(100% - 32px);
+    padding-top: 8px;
+  }
+
+  .podwise-home-section {
+    margin-top: 40px;
+  }
+
+  .podwise-home-section > header {
+    margin-bottom: 16px;
+  }
+
+  .podwise-home-section > header a {
+    min-height: 28px;
+  }
+
+  .podwise-home-section > header h1,
+  .podwise-home-section > header h2 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+}
+
+@media (max-width: 360px) {
+  body:has(.podwise-home-page) .topbar-actions {
+    gap: 4px !important;
+  }
+
+  .podwise-home-section {
+    margin-top: 40px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podwise-home-section > header a > svg:last-child {
+    transition-duration: 0ms;
+  }
+
+}
+
+.podwise-home-section > header a > svg:first-child,
+.podwise-home-static-heading > svg { width: 20px; height: 20px; }
+.podwise-home-section > header a > svg:last-child { width: 16px; height: 16px; }
+@media (min-width: 1024px) {
+  .podwise-home-section > header h1,
+  .podwise-home-section > header h2 { font-size: 20px; }
+  .podwise-home-section > header a > svg:last-child { width: 20px; height: 20px; }
+}

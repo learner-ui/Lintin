@@ -1,0 +1,61 @@
+.add-workbench { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.import-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: end; }
+.import-form > label:not(.url-field) { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+.url-field { min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-strong); }
+.url-field input { width: 100%; border: 0; outline: 0; background: transparent; }
+.supported-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 15px; color: var(--muted); font-size: 11px; }
+.supported-row button { border: 0; background: transparent; color: var(--purple-dark); cursor: pointer; }
+.source-list { display: grid; gap: 10px; }
+.source-list article { padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.source-list article strong { display: block; margin-bottom: 5px; }
+.source-list article p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+.settings-page { width: min(980px, 100%); margin: 0 auto; }
+.settings-card { margin-bottom: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.settings-card h2 { margin: 5px 0 18px; }
+.settings-row { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--line); }
+.settings-row p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.choice-group { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.choice-group button { border: 0; border-radius: 7px; padding: 8px 11px; background: transparent; color: var(--muted); cursor: pointer; }
+.choice-group button.active { background: var(--purple-soft); color: var(--purple-dark); font-weight: 750; }
+.connection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.connection-grid article { padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+.connection-grid article strong { display: block; margin-bottom: 9px; }
+.connection-grid article p { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.privacy-card p { margin: 0; color: var(--muted); line-height: 1.75; }
+.ai-settings-card { display: grid; gap: 18px; }
+.ai-settings-heading { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
+.ai-settings-heading h2 { margin-bottom: 7px; }
+.ai-settings-heading p { max-width: 720px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.add-provider-button { border: 1px solid var(--purple); border-radius: 11px; padding: 10px 13px; background: var(--purple-soft); color: var(--purple-dark); cursor: pointer; white-space: nowrap; font-weight: 800; }
+.provider-switcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.provider-switcher > button { display: grid; gap: 5px; min-height: 90px; border: 1px solid var(--line); border-radius: 13px; padding: 13px; background: var(--surface-strong); color: var(--ink); text-align: left; cursor: pointer; }
+.provider-switcher > button:hover { border-color: #b9a7e3; transform: translateY(-1px); }
+.provider-switcher > button.active { border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-soft); }
+.provider-switcher span { color: var(--muted); font-size: 10px; }
+.provider-switcher strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.provider-switcher small { color: var(--green); }
+.provider-edit-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 4px; }
+.provider-edit-heading h3 { margin: 4px 0 0; font-size: 19px; }
+.enable-switch { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; white-space: nowrap; font-size: 11px; font-weight: 800; }
+.enable-switch input { accent-color: var(--purple); }
+.ai-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ai-form-grid label { display: grid; align-content: start; gap: 6px; color: var(--muted); font-size: 11px; }
+.ai-form-grid .wide-field { grid-column: 1 / -1; }
+.ai-form-grid input, .ai-form-grid select { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--surface-strong); color: var(--ink); outline: 0; }
+.ai-form-grid input:focus, .ai-form-grid select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-soft); }
+.ai-form-grid small { line-height: 1.5; }
+.model-picker { display: grid; gap: 7px; }
+.model-picker select { cursor: pointer; }
+.ai-form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-form-actions button { border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; background: var(--surface-strong); cursor: pointer; font-weight: 700; }
+.ai-form-actions .primary-button { border: 0; background: var(--purple); color: white; }
+.ai-form-actions .danger-button { color: #a33636; }
+.ai-form-actions button:disabled { opacity: .48; cursor: not-allowed; }
+.ai-safety-note { padding: 14px; border-radius: 12px; background: var(--paper); }
+.ai-safety-note p { margin: 6px 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.ai-safety-note small { color: var(--green); }
+.ask-provider-picker, .episode-ai-provider { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: var(--surface-strong); color: var(--muted); font-size: 10px; }
+.ask-provider-picker select, .episode-ai-provider select { max-width: 260px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 800; outline: 0; }
+.episode-ai-provider strong { color: var(--ink); font-weight: 800; }
+.ask-provider-picker { margin-bottom: 12px; }

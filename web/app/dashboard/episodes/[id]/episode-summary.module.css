@@ -1,0 +1,14 @@
+.summaryText {
+  white-space: pre-line;
+}
+
+.groupHeading {
+  margin: 24px 0 8px;
+  color: var(--text-primary);
+  font: 600 18px/28px var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.groupHeading:first-child {
+  margin-top: 0;
+}

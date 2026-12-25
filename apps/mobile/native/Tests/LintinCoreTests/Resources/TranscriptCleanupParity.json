@@ -1,0 +1,3733 @@
+[
+  {
+    "op": "parse",
+    "args": [
+      "零"
+    ],
+    "expected": "0"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "〇"
+    ],
+    "expected": "0"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "幺"
+    ],
+    "expected": "1"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "一"
+    ],
+    "expected": "1"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "十"
+    ],
+    "expected": "10"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "十一"
+    ],
+    "expected": "11"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "二十"
+    ],
+    "expected": "20"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "一百零五"
+    ],
+    "expected": "105"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "一千二百三十四"
+    ],
+    "expected": "1234"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "一万零一"
+    ],
+    "expected": "10001"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "三万二"
+    ],
+    "expected": null
+  },
+  {
+    "op": "parse",
+    "args": [
+      "二十点九九万"
+    ],
+    "expected": "209900.00"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "六块五"
+    ],
+    "expected": null
+  },
+  {
+    "op": "parse",
+    "args": [
+      "三块五毛"
+    ],
+    "expected": null
+  },
+  {
+    "op": "parse",
+    "args": [
+      "百分之二十点五"
+    ],
+    "expected": "20.5"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "3.2万"
+    ],
+    "expected": "32000.0"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "三四百"
+    ],
+    "expected": null
+  },
+  {
+    "op": "parse",
+    "args": [
+      "一两千"
+    ],
+    "expected": null
+  },
+  {
+    "op": "parse",
+    "args": [
+      "万一"
+    ],
+    "expected": "10001"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "千万"
+    ],
+    "expected": "10000000"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "9007199254740993"
+    ],
+    "expected": "9007199254740993"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "9007199254740992"
+    ],
+    "expected": "9007199254740992"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "12345678901234567890123456789012345678901234567890"
+    ],
+    "expected": "12345678901234567890123456789012345678901234567890"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "0001.200"
+    ],
+    "expected": "1.200"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "二〇二六"
+    ],
+    "expected": "2026"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "二点五亿"
+    ],
+    "expected": "250000000.0"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "1万零1"
+    ],
+    "expected": null
+  },
+  {
+    "op": "parse",
+    "args": [
+      "三点〇五"
+    ],
+    "expected": "3.05"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "十一万"
+    ],
+    "expected": "110000"
+  },
+  {
+    "op": "parse",
+    "args": [
+      "十二亿三千万"
+    ],
+    "expected": "1230000000"
+  },
+  {
+    "op": "format",
+    "args": [
+      "零"
+    ],
+    "expected": {
+      "text": "零",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "〇"
+    ],
+    "expected": {
+      "text": "〇",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "幺"
+    ],
+    "expected": {
+      "text": "幺",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "一"
+    ],
+    "expected": {
+      "text": "一",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "十"
+    ],
+    "expected": {
+      "text": "十",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "十一"
+    ],
+    "expected": {
+      "text": "11",
+      "changes": [
+        {
+          "source": "十一",
+          "target": "11",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "二十"
+    ],
+    "expected": {
+      "text": "20",
+      "changes": [
+        {
+          "source": "二十",
+          "target": "20",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "一百零五"
+    ],
+    "expected": {
+      "text": "105",
+      "changes": [
+        {
+          "source": "一百零五",
+          "target": "105",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "一千二百三十四"
+    ],
+    "expected": {
+      "text": "1234",
+      "changes": [
+        {
+          "source": "一千二百三十四",
+          "target": "1234",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "一万零一"
+    ],
+    "expected": {
+      "text": "10001",
+      "changes": [
+        {
+          "source": "一万零一",
+          "target": "10001",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三万二"
+    ],
+    "expected": {
+      "text": "3 万 2",
+      "changes": [
+        {
+          "source": "三万二",
+          "target": "3 万 2",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "二十点九九万"
+    ],
+    "expected": {
+      "text": "20.99 万",
+      "changes": [
+        {
+          "source": "二十点九九万",
+          "target": "20.99 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "六块五"
+    ],
+    "expected": {
+      "text": "6 块 5",
+      "changes": [
+        {
+          "source": "六块五",
+          "target": "6 块 5",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三块五毛"
+    ],
+    "expected": {
+      "text": "3 块 5 毛",
+      "changes": [
+        {
+          "source": "三块五毛",
+          "target": "3 块 5 毛",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "百分之二十点五"
+    ],
+    "expected": {
+      "text": "20.5%",
+      "changes": [
+        {
+          "source": "百分之二十点五",
+          "target": "20.5%",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "3.2万"
+    ],
+    "expected": {
+      "text": "3.2 万",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三四百"
+    ],
+    "expected": {
+      "text": "三四百",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "一两千"
+    ],
+    "expected": {
+      "text": "一两千",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "万一"
+    ],
+    "expected": {
+      "text": "万一",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "千万"
+    ],
+    "expected": {
+      "text": "千万",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "9007199254740993"
+    ],
+    "expected": {
+      "text": "9007199254740993",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "9007199254740992"
+    ],
+    "expected": {
+      "text": "9007199254740992",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "12345678901234567890123456789012345678901234567890"
+    ],
+    "expected": {
+      "text": "12345678901234567890123456789012345678901234567890",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "0001.200"
+    ],
+    "expected": {
+      "text": "0001.200",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "二〇二六"
+    ],
+    "expected": {
+      "text": "2026",
+      "changes": [
+        {
+          "source": "二〇二六",
+          "target": "2026",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "二点五亿"
+    ],
+    "expected": {
+      "text": "2.5 亿",
+      "changes": [
+        {
+          "source": "二点五亿",
+          "target": "2.5 亿",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "1万零1"
+    ],
+    "expected": {
+      "text": "1 万零 1",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三点〇五"
+    ],
+    "expected": {
+      "text": "3.05",
+      "changes": [
+        {
+          "source": "三点〇五",
+          "target": "3.05",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "十一万"
+    ],
+    "expected": {
+      "text": "11 万",
+      "changes": [
+        {
+          "source": "十一万",
+          "target": "11 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "十二亿三千万"
+    ],
+    "expected": {
+      "text": "123000 万",
+      "changes": [
+        {
+          "source": "十二亿三千万",
+          "target": "123000 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "售价二十点九九万元。"
+    ],
+    "expected": {
+      "text": "售价 20.99 万元。",
+      "changes": [
+        {
+          "source": "二十点九九万",
+          "target": "20.99 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "星期三，三月三日。"
+    ],
+    "expected": {
+      "text": "星期三，3 月 3 日。",
+      "changes": [
+        {
+          "source": "星期三，三月三日。",
+          "target": "星期三，3 月 3 日。",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三家公司，两个人，第二个，一度。"
+    ],
+    "expected": {
+      "text": "三家公司，两个人，第二个，一度。",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三万二和六块五。"
+    ],
+    "expected": {
+      "text": "3 万 2 和 6 块 5。",
+      "changes": [
+        {
+          "source": "三万二",
+          "target": "3 万 2",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        },
+        {
+          "source": "六块五",
+          "target": "6 块 5",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "千万不要这么做。"
+    ],
+    "expected": {
+      "text": "千万不要这么做。",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "有千万人参与。"
+    ],
+    "expected": {
+      "text": "有 1000 万人参与。",
+      "changes": [
+        {
+          "source": "千万",
+          "target": "1000 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "百分之二十点五的增长。"
+    ],
+    "expected": {
+      "text": "20.5%的增长。",
+      "changes": [
+        {
+          "source": "百分之二十点五",
+          "target": "20.5%",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "一百公里，三秒，两秒。"
+    ],
+    "expected": {
+      "text": "100 公里，3 秒，两秒。",
+      "changes": [
+        {
+          "source": "一百",
+          "target": "100",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        },
+        {
+          "source": "三",
+          "target": "3",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三元钱，三块钱，三块五。"
+    ],
+    "expected": {
+      "text": "3 元钱，3 块钱，3 块 5。",
+      "changes": [
+        {
+          "source": "三",
+          "target": "3",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        },
+        {
+          "source": "三",
+          "target": "3",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        },
+        {
+          "source": "三块五",
+          "target": "3 块 5",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "价格三万，统计五千。"
+    ],
+    "expected": {
+      "text": "价格 3 万，统计 5000。",
+      "changes": [
+        {
+          "source": "三万",
+          "target": "3 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        },
+        {
+          "source": "五千",
+          "target": "5000",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "九千九百九十九万元。"
+    ],
+    "expected": {
+      "text": "9999 万元。",
+      "changes": [
+        {
+          "source": "九千九百九十九万",
+          "target": "9999 万",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "Open AI 与 OpenAI。"
+    ],
+    "expected": {
+      "text": "Open AI 与 OpenAI。",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "标点 ， 空格 。"
+    ],
+    "expected": {
+      "text": "标点，空格。",
+      "changes": []
+    }
+  },
+  {
+    "op": "format",
+    "args": [
+      "三月三日，星期三。"
+    ],
+    "expected": {
+      "text": "3 月 3 日，星期三。",
+      "changes": [
+        {
+          "source": "三",
+          "target": "3",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        },
+        {
+          "source": "三",
+          "target": "3",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule"
+        }
+      ]
+    }
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "二十点九九万",
+      "20.99 万"
+    ],
+    "expected": true
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "二十点九九万",
+      "20.99 万"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "二十点九九万",
+      "20.99 万"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "六块五",
+      "6 块 5"
+    ],
+    "expected": true
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "六块五",
+      "6 块 5"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "六块五",
+      "6 块 5"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "六块五",
+      "6.5元"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "六块五",
+      "6.5元"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "六块五",
+      "6.5元"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "三万二",
+      "32000"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "三万二",
+      "32000"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "三万二",
+      "32000"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "百分之二十",
+      "20%"
+    ],
+    "expected": true
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "百分之二十",
+      "20%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "百分之二十",
+      "20%"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "百分之二十",
+      "20"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "百分之二十",
+      "20"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "百分之二十",
+      "20"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "9007199254740993",
+      "9007199254740992"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "9007199254740993",
+      "9007199254740992"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "9007199254740993",
+      "9007199254740992"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "Open AI",
+      "OpenAI"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "Open AI",
+      "OpenAI"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "Open AI",
+      "OpenAI"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "三万",
+      "3万"
+    ],
+    "expected": true
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "三万",
+      "3万"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "三万",
+      "3万"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "值1.2",
+      "值12"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "值1.2",
+      "值12"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "值1.2",
+      "值12"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "增长-3%",
+      "增长3%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "增长-3%",
+      "增长3%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "增长-3%",
+      "增长3%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "增长+3‰",
+      "增长+3%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "增长+3‰",
+      "增长+3%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "增长+3‰",
+      "增长+3%"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "你好，世界。",
+      "你好世界"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "你好，世界。",
+      "你好世界"
+    ],
+    "expected": true
+  },
+  {
+    "op": "merge",
+    "args": [
+      "你好，世界。",
+      "你好世界"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "Open AI，hello",
+      "Open AI hello"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "Open AI，hello",
+      "Open AI hello"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "Open AI，hello",
+      "Open AI hello"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "Open AI",
+      "openai"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "Open AI",
+      "openai"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "Open AI",
+      "openai"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "我用 Open AI",
+      "我用Open AI"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "我用 Open AI",
+      "我用Open AI"
+    ],
+    "expected": true
+  },
+  {
+    "op": "merge",
+    "args": [
+      "我用 Open AI",
+      "我用Open AI"
+    ],
+    "expected": true
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "一年半",
+      "1年半"
+    ],
+    "expected": true
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "一年半",
+      "1年半"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "一年半",
+      "1年半"
+    ],
+    "expected": false
+  },
+  {
+    "op": "numeric",
+    "args": [
+      "Ａ Ｉ",
+      "ａ ｉ"
+    ],
+    "expected": false
+  },
+  {
+    "op": "punctuation",
+    "args": [
+      "Ａ Ｉ",
+      "ａ ｉ"
+    ],
+    "expected": false
+  },
+  {
+    "op": "merge",
+    "args": [
+      "Ａ Ｉ",
+      "ａ ｉ"
+    ],
+    "expected": true
+  },
+  {
+    "op": "replay",
+    "args": [
+      "Open AI 和 Open AI",
+      [
+        {
+          "source": "Open AI",
+          "target": "OpenAI",
+          "type": "token_merge"
+        }
+      ]
+    ],
+    "expected": "OpenAI 和 OpenAI"
+  },
+  {
+    "op": "replay",
+    "args": [
+      "三月三日",
+      [
+        {
+          "source": "三",
+          "target": "3",
+          "type": "numeric_format"
+        }
+      ]
+    ],
+    "expected": "3月三日"
+  },
+  {
+    "op": "replay",
+    "args": [
+      "保留原词",
+      [
+        {
+          "source": "缺失",
+          "target": "新词",
+          "type": "entity"
+        }
+      ]
+    ],
+    "expected": null
+  },
+  {
+    "op": "replay",
+    "args": [
+      "你好，世界",
+      [
+        {
+          "source": "你好世界",
+          "target": "你好，世界。",
+          "type": "punctuation"
+        }
+      ]
+    ],
+    "expected": "你好，世界。"
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "模型",
+      "模形"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "人工智能",
+      "人工职能"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "行走",
+      "航走"
+    ],
+    "expected": false
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "重庆",
+      "重亲"
+    ],
+    "expected": false
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "银行",
+      "银航"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "学习",
+      "学西"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "会议",
+      "回忆"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "星星",
+      "心心"
+    ],
+    "expected": false
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "明星",
+      "民星"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "中国",
+      "终国"
+    ],
+    "expected": true
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "模",
+      "摸"
+    ],
+    "expected": false
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "模型ABC",
+      "模形ABC"
+    ],
+    "expected": false
+  },
+  {
+    "op": "phonetic",
+    "args": [
+      "人工智能模型啊",
+      "人工职能模型啊"
+    ],
+    "expected": false
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "abcd",
+      "bcde"
+    ],
+    "expected": false
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "tide",
+      "diet"
+    ],
+    "expected": true
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "abababab",
+      "babababa"
+    ],
+    "expected": false
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿原始逐字稿",
+      "原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿原始转录稿"
+    ],
+    "expected": false
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "短句",
+      "短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句短句"
+    ],
+    "expected": true
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "",
+      "空"
+    ],
+    "expected": true
+  },
+  {
+    "op": "suspicious",
+    "args": [
+      "a 😀 b",
+      "a b 😀"
+    ],
+    "expected": false
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "你好，世界。",
+            "decision": "changed",
+            "changes": []
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "你好世界"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "你好，世界。",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "你好世界",
+              "target": "你好，世界。",
+              "type": "punctuation",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule"
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "Claude and OpenAI remain spoken.",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "Open AI",
+                "target": "OpenAI",
+                "type": "token_merge",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ],
+        "entity_candidates": [
+          {
+            "segment_id": "0",
+            "source_text": "Clod",
+            "candidate_text": "Claude",
+            "confidence": 0.8
+          },
+          null,
+          {
+            "segment_id": 0,
+            "source_text": "private-invalid"
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "Clod and Open AI remain spoken."
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "Clod and OpenAI remain spoken.",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "Open AI",
+              "target": "OpenAI",
+              "type": "token_merge",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule",
+              "evidence_urls": [],
+              "evidence_titles": []
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "missing change evidence"
+        }
+      ],
+      "rejected_changes": [],
+      "entity_candidates": [
+        {
+          "segment_id": "0",
+          "source_text": "Clod",
+          "candidate_text": "Claude",
+          "context_hint": "",
+          "confidence": 0.8
+        }
+      ],
+      "reordered_segments": false,
+      "rejected_entity_candidates": [
+        {
+          "candidate_index": 1,
+          "reason": "invalid entity annotation"
+        },
+        {
+          "candidate_index": 2,
+          "reason": "invalid entity annotation"
+        }
+      ]
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲",
+                "target": "乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙",
+                "type": "entity",
+                "confidence": 0.1,
+                "evidence": "episode_context"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "entity target is not supported by local evidence"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "source": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲",
+          "target": "乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙",
+          "type": "entity",
+          "confidence": 0.1,
+          "evidence": "episode_context",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "entity target is not supported by local evidence"
+        }
+      ],
+      "entity_candidates": [],
+      "reordered_segments": false,
+      "rejected_entity_candidates": [
+        {
+          "segment_id": "0",
+          "reason": "unsupported entity candidate outside bounds"
+        }
+      ]
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原话",
+            "decision": "changed",
+            "changes": []
+          }
+        ],
+        "entity_candidates": null
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原话"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原话",
+            "decision": "changed",
+            "changes": []
+          }
+        ],
+        "entity_candidates": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原话"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "删掉这句话",
+            "decision": "changed",
+            "changes": []
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "不要删掉这句话"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "不要删掉这句话",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "missing change evidence"
+        }
+      ],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "售价20.99万元",
+            "decision": "changed",
+            "changes": []
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "售价二十点九九万元"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "售价 20.99 万元",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "二十点九九万",
+              "target": "20.99 万",
+              "type": "numeric_format",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule"
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "missing change evidence"
+        }
+      ],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "我们讨论OpenAI和OpenAI",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "Open AI",
+                "target": "OpenAI",
+                "type": "token_merge",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "我们讨论Open AI 和 Open AI"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "我们讨论OpenAI和OpenAI",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "Open AI",
+              "target": "OpenAI",
+              "type": "token_merge",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule",
+              "evidence_urls": [],
+              "evidence_titles": []
+            },
+            {
+              "source": "我们讨论OpenAI 和 OpenAI",
+              "target": "我们讨论OpenAI和OpenAI",
+              "type": "punctuation",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule"
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "我们讨论模形",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "模型",
+                "target": "模形",
+                "type": "homophone",
+                "confidence": 0.96,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "我们讨论模型"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "我们讨论模形",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "模型",
+              "target": "模形",
+              "type": "homophone",
+              "confidence": 0.96,
+              "evidence": "deterministic_rule",
+              "evidence_urls": [],
+              "evidence_titles": []
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "我们讨论模形",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "模型",
+                "target": "模形",
+                "type": "homophone",
+                "confidence": 0.94,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "我们讨论模型"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "我们讨论模型",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "entity target is not supported by local evidence"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "source": "模型",
+          "target": "模形",
+          "type": "homophone",
+          "confidence": 0.94,
+          "evidence": "deterministic_rule",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "entity target is not supported by local evidence"
+        }
+      ],
+      "entity_candidates": [
+        {
+          "segment_id": "0",
+          "source_text": "模型",
+          "candidate_text": "模形",
+          "context_hint": "",
+          "confidence": 0.94
+        }
+      ],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "我们讨论模形",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "模型",
+                "target": "模形",
+                "type": "homophone",
+                "confidence": 0.96,
+                "evidence": "uncertain"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "我们讨论模型"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "我们讨论模型",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "uncertain correction"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "source": "模型",
+          "target": "模形",
+          "type": "homophone",
+          "confidence": 0.96,
+          "evidence": "uncertain",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "uncertain correction"
+        }
+      ],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "谈到银行和经济",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "银航",
+                "target": "银行",
+                "type": "entity",
+                "confidence": 0.95,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "谈到银航和经济"
+        }
+      ],
+      [
+        "本集主题：银行"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "谈到银行和经济",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "银航",
+              "target": "银行",
+              "type": "entity",
+              "confidence": 0.95,
+              "evidence": "deterministic_rule",
+              "evidence_urls": [],
+              "evidence_titles": []
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "谈到银行和经济",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "银航",
+                "target": "银行",
+                "type": "entity",
+                "confidence": 0.95,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "谈到银航和经济"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "谈到银航和经济",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "entity target is not supported by local evidence"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "source": "银航",
+          "target": "银行",
+          "type": "entity",
+          "confidence": 0.95,
+          "evidence": "deterministic_rule",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "entity target is not supported by local evidence"
+        }
+      ],
+      "entity_candidates": [
+        {
+          "segment_id": "0",
+          "source_text": "银航",
+          "candidate_text": "银行",
+          "context_hint": "",
+          "confidence": 0.95
+        }
+      ],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "我们用AI产品",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "AI等",
+                "target": "AI",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "我们用AI等产品"
+        }
+      ],
+      [
+        "AI"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "我们用AI等产品",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "entity correction removes adjacent spoken words"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "source": "AI等",
+          "target": "AI",
+          "type": "entity",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "entity correction removes adjacent spoken words"
+        }
+      ],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "价格12万",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "1.2",
+                "target": "12",
+                "type": "numeric_format",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "价格1.2万"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "价格 1.2 万",
+          "decision": "changed",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "numeric value changed"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "source": "1.2",
+          "target": "12",
+          "type": "numeric_format",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "numeric value changed"
+        }
+      ],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "价格1.二万",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "2",
+                "target": "二",
+                "type": "numeric_format",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "价格1.2万"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "价格 1.2 万",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "2",
+              "target": "二",
+              "type": "numeric_format",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule",
+              "evidence_urls": [],
+              "evidence_titles": []
+            },
+            {
+              "source": "1.二万",
+              "target": "1.2 万",
+              "type": "numeric_format",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule"
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "保留，原文。",
+            "decision": "changed",
+            "changes": [
+              {},
+              {
+                "source": "原文",
+                "target": "内容",
+                "type": "punctuation",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              null
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "保留原文"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "保留，原文。",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "保留原文",
+              "target": "保留，原文。",
+              "type": "punctuation",
+              "confidence": 1.0,
+              "evidence": "deterministic_rule"
+            }
+          ]
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "invalid change annotation: source, target, type, confidence, evidence"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "change_index": 0,
+          "reason": "invalid change annotation: source, target, type, confidence, evidence"
+        },
+        {
+          "segment_id": "0",
+          "change_index": 2,
+          "reason": "invalid change annotation: "
+        },
+        {
+          "segment_id": "0",
+          "source": "原文",
+          "target": "内容",
+          "type": "punctuation",
+          "confidence": 1.0,
+          "evidence": "deterministic_rule",
+          "evidence_urls": [],
+          "evidence_titles": [],
+          "reason": "punctuation change alters text"
+        }
+      ],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "# 标题",
+            "decision": "changed",
+            "changes": []
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原文"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "",
+            "decision": "changed",
+            "changes": []
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原文"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原文",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              },
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 1,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原文"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原文",
+            "decision": "changed",
+            "changes": [
+              {
+                "source": "原文",
+                "target": "新词",
+                "type": "entity",
+                "confidence": 2,
+                "evidence": "deterministic_rule"
+              }
+            ]
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原文"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "原文",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [
+        {
+          "segment_id": "0",
+          "reason": "invalid change annotation: confidence"
+        }
+      ],
+      "rejected_changes": [
+        {
+          "segment_id": "0",
+          "change_index": 0,
+          "source": "原文",
+          "target": "新词",
+          "type": "entity",
+          "reason": "invalid change annotation: confidence"
+        }
+      ],
+      "entity_candidates": [],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原文",
+            "decision": "changed",
+            "changes": []
+          }
+        ],
+        "entity_candidates": [
+          {
+            "segment_id": "0",
+            "source_text": "原文",
+            "candidate_text": "原稿",
+            "confidence": 0.9
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原文"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "原文",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [
+        {
+          "segment_id": "0",
+          "source_text": "原文",
+          "candidate_text": "原稿",
+          "context_hint": "",
+          "confidence": 0.9
+        }
+      ],
+      "reordered_segments": false
+    }
+  },
+  {
+    "op": "context",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "今天谈人工职能的发展",
+            "decision": "unchanged",
+            "changes": []
+          }
+        ]
+      },
+      [
+        "人工智能"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "今天谈人工智能的发展",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "人工职能",
+              "target": "人工智能",
+              "type": "entity",
+              "confidence": 0.75,
+              "evidence": "episode_context"
+            }
+          ]
+        }
+      ],
+      "context_entity_resolutions": [
+        {
+          "segment_id": "0",
+          "source_text": "人工职能",
+          "target_text": "人工智能",
+          "status": "accepted_context",
+          "reason": "same-length CJK alias matched exact episode metadata",
+          "confidence": 0.75
+        }
+      ]
+    }
+  },
+  {
+    "op": "context",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "今天谈人工职能和人工智能",
+            "decision": "unchanged",
+            "changes": []
+          }
+        ]
+      },
+      [
+        "人工智能"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "今天谈人工职能和人工智能",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "context_entity_resolutions": []
+    }
+  },
+  {
+    "op": "context",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "银航",
+            "decision": "unchanged",
+            "changes": []
+          }
+        ]
+      },
+      [
+        "银行"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "银航",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "context_entity_resolutions": []
+    }
+  },
+  {
+    "op": "context",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "人工职能，人工职能",
+            "decision": "unchanged",
+            "changes": []
+          }
+        ]
+      },
+      [
+        "人工智能"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "人工智能，人工智能",
+          "decision": "changed",
+          "changes": [
+            {
+              "source": "人工职能",
+              "target": "人工智能",
+              "type": "entity",
+              "confidence": 0.75,
+              "evidence": "episode_context"
+            }
+          ]
+        }
+      ],
+      "context_entity_resolutions": [
+        {
+          "segment_id": "0",
+          "source_text": "人工职能",
+          "target_text": "人工智能",
+          "status": "accepted_context",
+          "reason": "same-length CJK alias matched exact episode metadata",
+          "confidence": 0.75
+        }
+      ]
+    }
+  },
+  {
+    "op": "context",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "完全无关",
+            "decision": "unchanged",
+            "changes": []
+          }
+        ]
+      },
+      [
+        "人工智能"
+      ]
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "完全无关",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "context_entity_resolutions": []
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "1",
+            "corrected_text": "下一句",
+            "decision": "unchanged"
+          },
+          {
+            "segment_id": "0",
+            "corrected_text": "原句",
+            "decision": "unchanged"
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原句"
+        },
+        {
+          "segment_id": "1",
+          "candidate_text": "下一句"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "segments": [
+        {
+          "segment_id": "0",
+          "corrected_text": "原句",
+          "decision": "unchanged",
+          "changes": []
+        },
+        {
+          "segment_id": "1",
+          "corrected_text": "下一句",
+          "decision": "unchanged",
+          "changes": []
+        }
+      ],
+      "rejected_segments": [],
+      "rejected_changes": [],
+      "entity_candidates": [],
+      "reordered_segments": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原句",
+            "decision": "unchanged"
+          },
+          {
+            "segment_id": "0",
+            "corrected_text": "原句",
+            "decision": "unchanged"
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原句"
+        },
+        {
+          "segment_id": "1",
+          "candidate_text": "下一句"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "validate",
+    "args": [
+      {
+        "segments": [
+          {
+            "segment_id": "0",
+            "corrected_text": "原句",
+            "decision": "unchanged"
+          },
+          {
+            "segment_id": "2",
+            "corrected_text": "下一句",
+            "decision": "unchanged"
+          }
+        ]
+      },
+      [
+        {
+          "segment_id": "0",
+          "candidate_text": "原句"
+        },
+        {
+          "segment_id": "1",
+          "candidate_text": "下一句"
+        }
+      ],
+      []
+    ],
+    "expected": {
+      "invalid": true
+    }
+  },
+  {
+    "op": "batches",
+    "args": [
+      [
+        {
+          "id": "0",
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "speaker": null,
+          "text": "你好，\t世界😀"
+        },
+        {
+          "id": "1",
+          "start_seconds": 0.5,
+          "end_seconds": 2.0,
+          "speaker": null,
+          "text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断"
+        },
+        {
+          "id": "2",
+          "start_seconds": 1.0,
+          "end_seconds": 3.0,
+          "speaker": null,
+          "text": "Hello / world"
+        },
+        {
+          "id": "3",
+          "start_seconds": 1.5,
+          "end_seconds": 4.0,
+          "speaker": null,
+          "text": "最后一段"
+        }
+      ],
+      256
+    ],
+    "expected": [
+      [
+        {
+          "segment_id": "0",
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "speaker": null,
+          "raw_text": "你好，\t世界😀",
+          "candidate_text": "你好，世界😀"
+        }
+      ],
+      [
+        {
+          "segment_id": "1",
+          "start_seconds": 0.5,
+          "end_seconds": 2.0,
+          "speaker": null,
+          "raw_text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断",
+          "candidate_text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断"
+        }
+      ],
+      [
+        {
+          "segment_id": "2",
+          "start_seconds": 1.0,
+          "end_seconds": 3.0,
+          "speaker": null,
+          "raw_text": "Hello / world",
+          "candidate_text": "Hello / world"
+        }
+      ],
+      [
+        {
+          "segment_id": "3",
+          "start_seconds": 1.5,
+          "end_seconds": 4.0,
+          "speaker": null,
+          "raw_text": "最后一段",
+          "candidate_text": "最后一段"
+        }
+      ]
+    ]
+  },
+  {
+    "op": "batches",
+    "args": [
+      [
+        {
+          "id": "0",
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "speaker": null,
+          "text": "你好，\t世界😀"
+        },
+        {
+          "id": "1",
+          "start_seconds": 0.5,
+          "end_seconds": 2.0,
+          "speaker": null,
+          "text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断"
+        },
+        {
+          "id": "2",
+          "start_seconds": 1.0,
+          "end_seconds": 3.0,
+          "speaker": null,
+          "text": "Hello / world"
+        },
+        {
+          "id": "3",
+          "start_seconds": 1.5,
+          "end_seconds": 4.0,
+          "speaker": null,
+          "text": "最后一段"
+        }
+      ],
+      1000
+    ],
+    "expected": [
+      [
+        {
+          "segment_id": "0",
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "speaker": null,
+          "raw_text": "你好，\t世界😀",
+          "candidate_text": "你好，世界😀"
+        }
+      ],
+      [
+        {
+          "segment_id": "1",
+          "start_seconds": 0.5,
+          "end_seconds": 2.0,
+          "speaker": null,
+          "raw_text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断",
+          "candidate_text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断"
+        }
+      ],
+      [
+        {
+          "segment_id": "2",
+          "start_seconds": 1.0,
+          "end_seconds": 3.0,
+          "speaker": null,
+          "raw_text": "Hello / world",
+          "candidate_text": "Hello / world"
+        },
+        {
+          "segment_id": "3",
+          "start_seconds": 1.5,
+          "end_seconds": 4.0,
+          "speaker": null,
+          "raw_text": "最后一段",
+          "candidate_text": "最后一段"
+        }
+      ]
+    ]
+  },
+  {
+    "op": "batches",
+    "args": [
+      [
+        {
+          "id": "0",
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "speaker": null,
+          "text": "你好，\t世界😀"
+        },
+        {
+          "id": "1",
+          "start_seconds": 0.5,
+          "end_seconds": 2.0,
+          "speaker": null,
+          "text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断"
+        },
+        {
+          "id": "2",
+          "start_seconds": 1.0,
+          "end_seconds": 3.0,
+          "speaker": null,
+          "text": "Hello / world"
+        },
+        {
+          "id": "3",
+          "start_seconds": 1.5,
+          "end_seconds": 4.0,
+          "speaker": null,
+          "text": "最后一段"
+        }
+      ],
+      48000
+    ],
+    "expected": [
+      [
+        {
+          "segment_id": "0",
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "speaker": null,
+          "raw_text": "你好，\t世界😀",
+          "candidate_text": "你好，世界😀"
+        },
+        {
+          "segment_id": "1",
+          "start_seconds": 0.5,
+          "end_seconds": 2.0,
+          "speaker": null,
+          "raw_text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断",
+          "candidate_text": "原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断原文不能截断"
+        },
+        {
+          "segment_id": "2",
+          "start_seconds": 1.0,
+          "end_seconds": 3.0,
+          "speaker": null,
+          "raw_text": "Hello / world",
+          "candidate_text": "Hello / world"
+        },
+        {
+          "segment_id": "3",
+          "start_seconds": 1.5,
+          "end_seconds": 4.0,
+          "speaker": null,
+          "raw_text": "最后一段",
+          "candidate_text": "最后一段"
+        }
+      ]
+    ]
+  }
+]

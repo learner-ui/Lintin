@@ -1,0 +1,10 @@
+/* The original guest preview uses the existing Home episode card and scroll rail. */
+section.section > header { display: flex; flex-direction: column; margin-bottom: 0; }
+.description { margin: 4px 0 0; color: #8a8492; font-size: 14px; line-height: 20px; }
+.loading { margin-top: 12px; }
+:global(html[data-theme="dark"]) .description { color: var(--text-secondary); }
+.section .rail { margin: 12px -16px 0; padding: 0 12px 6px; scroll-padding-left: 12px; }
+.rail > a { flex-shrink: 0; scroll-snap-align: start; }
+@media (min-width: 640px) {
+  .section .rail { margin-inline: -24px; padding-inline: 20px; scroll-padding-left: 20px; }
+}

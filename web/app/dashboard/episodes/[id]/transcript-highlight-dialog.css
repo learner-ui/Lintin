@@ -1,0 +1,64 @@
+.transcript-highlight-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 672px;
+  max-width: 100%;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  animation: highlight-enter 200ms ease;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  background: var(--surface-paper);
+  color: var(--ink);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+}
+
+.transcript-highlight-header { position: relative; min-height: 56px; text-align: left; }
+.transcript-highlight-header h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 18px; margin-bottom: 6px; }
+.transcript-highlight-header p { margin: 0; padding-right: 176px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.transcript-highlight-edit-actions { position: absolute; right: 0; top: 24px; display: flex; justify-content: center; gap: 8px; }
+.transcript-highlight-edit-actions button { min-height: 32px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 6px; padding: 0 12px; background: transparent; color: inherit; font-size: 12px; font-weight: 500; }
+.transcript-highlight-card { min-height: 356px; overflow: visible; margin-top: 16px; display: flex; flex-direction: column; padding: 24px; background: linear-gradient(145deg, #fffdf8, #fbfaf7 58%, #f5f0ea); }
+.transcript-highlight-episode { min-height: 84px; display: grid; grid-template-columns: 80px 1fr; gap: 16px; align-items: start; }
+.transcript-highlight-cover { width: 80px; height: 80px; display: grid; place-items: center; border-radius: 7px; background: linear-gradient(145deg, #ff7a32, #e43123 54%, #ffc03d); background-size: cover; background-position: center; color: white; font-size: 28px; font-weight: 800; }
+.transcript-highlight-episode > div { min-width: 0; padding-top: 2px; }
+.transcript-highlight-episode span { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.transcript-highlight-episode strong { margin-top: 8px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 16px; line-height: 24px; }
+.transcript-highlight-card blockquote { position: relative; min-height: 90px; margin: 20px 0 0; display: flex; align-items: center; border: 0; padding: 16px; background: rgba(255, 255, 255, .64); font-size: 18px; font-weight: 600; line-height: 28px; }
+.transcript-highlight-card blockquote::after { content: "”"; position: absolute; right: 12px; bottom: -8px; color: rgba(23, 20, 29, .12); font: 700 54px/1 Georgia, serif; }
+.transcript-highlight-time { margin-top: -22px; margin-left: 16px; z-index: 1; display: flex; align-items: center; gap: 6px; color: var(--muted); font-family: var(--font-mono, monospace); font-size: 12px; }
+.transcript-highlight-brand { flex: 1; margin-top: 34px; display: flex; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); }
+.transcript-highlight-brand > span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--purple); color: white; font-weight: 800; }
+.transcript-highlight-brand > div:not(.transcript-highlight-code) { margin-left: 10px; display: flex; flex-direction: column; }
+.transcript-highlight-brand strong { color: var(--ink); font-size: 18px; }
+.transcript-highlight-brand small { font-size: 11px; }
+.transcript-highlight-code { width: 72px; height: 72px; margin-left: auto; border: 5px solid var(--purple); border-radius: 8px; background: repeating-conic-gradient(#17141d 0 25%, #fffdf8 0 50%) 0 0 / 8px 8px; box-shadow: inset 0 0 0 4px #fffdf8; }
+.transcript-highlight-footer { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.transcript-highlight-footer > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.transcript-highlight-footer button { height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font-size: 14px; font-weight: 500; }
+.transcript-highlight-footer .transcript-highlight-readwise { border-color: var(--ink); background: var(--ink); color: var(--surface-strong); }
+.transcript-highlight-close { position: absolute; top: 16px; right: 16px; width: 16px; height: 16px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: var(--muted); opacity: .7; }
+.transcript-highlight-close:hover { opacity: 1; }
+
+.transcript-highlight-dialog:not([open]) { display: none; }
+.transcript-highlight-dialog[data-state="closed"] { animation: highlight-exit 200ms ease forwards; pointer-events: auto; }
+@keyframes highlight-enter { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes highlight-exit { to { opacity: 0; transform: scale(.95); } }
+@media(max-width:639px) {
+ .transcript-highlight-dialog { width: 100%; border-radius: 0; }
+ .transcript-highlight-header { min-height: 80px; text-align: center; }
+ .transcript-highlight-header p { padding-right: 0; }
+ .transcript-highlight-edit-actions { position: static; margin-top: 4px; }
+ .transcript-highlight-card { min-height: 336px; padding: 16px; }
+ .transcript-highlight-episode { grid-template-columns: 64px minmax(0,1fr); gap: 16px; min-height: 72px; }
+ .transcript-highlight-cover { width: 64px; height: 64px; }
+ .transcript-highlight-card blockquote { margin-top: 16px; font-size: 16px; line-height: 32px; font-weight: 500; }
+}
+@media(prefers-reduced-motion:reduce) { .transcript-highlight-dialog { animation: none; } }
+
+.transcript-highlight-editor { display: block; box-sizing: border-box; width: 100%; min-height: 96px; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: 16px/24px var(--font-ui); resize: vertical; }
+.transcript-highlight-card { --ink: #27232e; --muted: #756d80; --line: #e5dfd8; color: #27232e; overflow-wrap: anywhere; }
+.transcript-highlight-footer button:disabled { opacity: .5; cursor: default; }

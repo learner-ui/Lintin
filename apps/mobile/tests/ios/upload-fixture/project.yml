@@ -1,0 +1,22 @@
+name: LintinUploadFixture
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  UploadFixture:
+    type: application
+    platform: iOS
+    sources:
+      - ${LINTIN_UPLOAD_FIXTURE_SOURCES}
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Lintin Upload Fixture
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lintin.pilot.uploadfixture
+        SWIFT_VERSION: '5.0'
+        CODE_SIGNING_ALLOWED: NO

@@ -1,0 +1,20 @@
+.art {
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.playing {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(0, 0, 0) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art { animation: none; will-change: auto; }
+}

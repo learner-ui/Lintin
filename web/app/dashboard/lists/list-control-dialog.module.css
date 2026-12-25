@@ -1,0 +1,20 @@
+.dialog.dialog { position: fixed; inset: 0; width: 512px; height: 314px; max-width: 100%; max-height: 100dvh; margin: auto; padding: 0; overflow: visible; border: 0; border-radius: 8px; background: transparent; color: var(--ink); }
+.sheet.sheet { position: fixed; inset: auto 0 0; z-index: 131; width: 100%; height: 314px; max-height: 100dvh; padding-top: 16px; border: 0; border-radius: 0; outline: none; overflow: visible; box-shadow: none; background: transparent; color: var(--ink); }
+.panel { overflow: auto; max-height: 100dvh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-paper); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%); }
+.identity { height: 76px; display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: linear-gradient(to right bottom, rgb(21 94 117 / 10%), rgb(91 33 182 / 10%)); }
+.identity > svg { flex: 0 0 20px; }
+.identity span { min-width: 0; display: grid; gap: 2px; }
+.identity strong { overflow: hidden; font-size: 16px; font-weight: 500; line-height: 24px; text-overflow: ellipsis; white-space: nowrap; }
+.identity small { color: var(--muted); font-size: 14px; line-height: 20px; }
+.actions { padding: 32px 16px 16px; }
+.actions button { height: 40px; width: 100%; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 16px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; line-height: 20px; transition: background-color 150ms cubic-bezier(.4,0,.2,1), color 150ms cubic-bezier(.4,0,.2,1); }
+.group button:first-child { border-radius: 6px 6px 0 0; }
+.group button:last-child { border-radius: 0 0 6px 6px; border-top: 0; }
+.actions .danger { margin-top: 12px; color: oklch(.637 .237 25.331); }
+.actions .close { margin-top: 16px; justify-content: center; background: var(--surface-muted); }
+.actions button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+@media (hover:hover) and (pointer:fine) { .actions button:hover { background: var(--surface-muted); color: var(--ink); } }
+@media (max-width:639px) {
+  .panel { border-radius: 10px 10px 0 0; max-height: calc(100dvh - 16px); }
+  .identity { height: 60px; }
+}

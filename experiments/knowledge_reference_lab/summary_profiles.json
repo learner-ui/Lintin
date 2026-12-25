@@ -1,0 +1,28 @@
+{
+  "schema_version": "summary-profile-assignment-v1",
+  "basis": "Observed title, outline and transcript shape from the captured 22-episode corpus; editorial hypothesis, not Podwise internal metadata.",
+  "profiles": [
+    {"reference_episode_id":"8828223","group":"short_news","summary_mode":"daily_digest","reason":"Two broad chapters and a digest-style title with a featured shoe trend."},
+    {"reference_episode_id":"8813448","group":"short_news","summary_mode":"daily_digest","reason":"Parallel hardware, AI, mobility, culture and retail stories; no single sustained question."},
+    {"reference_episode_id":"8808763","group":"short_news","summary_mode":"feature_lead","reason":"A short news prelude followed by a sustained KFC/McDonald's comparison question."},
+    {"reference_episode_id":"8799580","group":"short_news","summary_mode":"daily_digest","reason":"Title names two representative business changes and the outline stays a broad digest."},
+    {"reference_episode_id":"8788195","group":"short_news","summary_mode":"feature_lead","reason":"A short news prelude followed by a sustained airline-meal business explanation."},
+    {"reference_episode_id":"8816372","group":"medium_interview","summary_mode":"narrative_history","reason":"Historical flight-to-city arc with a continuous social and infrastructure thesis."},
+    {"reference_episode_id":"8765906","group":"medium_interview","summary_mode":"single_thesis","reason":"One humanitarian crisis and one witness-centered explanatory question."},
+    {"reference_episode_id":"8716668","group":"medium_interview","summary_mode":"single_thesis","reason":"Conceptual discussion centered on the slow-gathering innovation thesis."},
+    {"reference_episode_id":"8668997","group":"medium_interview","summary_mode":"single_thesis","reason":"Argument-driven investigation of platform responsibility and youth addiction."},
+    {"reference_episode_id":"8617533","group":"narrative_interview","summary_mode":"narrative_history","reason":"Career retrospective tracking AI from research to industry and agents."},
+    {"reference_episode_id":"8810286","group":"technical_analysis","summary_mode":"single_thesis","reason":"One organizational-change question with strategic causes and implications."},
+    {"reference_episode_id":"8749864","group":"technical_analysis","summary_mode":"single_thesis","reason":"Practitioner-centered explanation of FDE work and deployment constraints."},
+    {"reference_episode_id":"8720899","group":"technical_analysis","summary_mode":"single_thesis","reason":"One commercialization question about humanoid robots and viable demand."},
+    {"reference_episode_id":"8707706","group":"technical_interview","summary_mode":"single_thesis","reason":"Engineering interview organized around a reusable-rocket design and validation thesis."},
+    {"reference_episode_id":"8663129","group":"technical_analysis","summary_mode":"single_thesis","reason":"One cognitive-impact question with evidence, mechanisms and practical boundaries."},
+    {"reference_episode_id":"8811346","group":"business_history","summary_mode":"narrative_history","reason":"Regional manufacturing history told through successive companies and inherited capabilities."},
+    {"reference_episode_id":"8750645","group":"business_history","summary_mode":"narrative_history","reason":"Thirty-year founder biography with distinct business and identity turning points."},
+    {"reference_episode_id":"8722099","group":"business_history","summary_mode":"narrative_history","reason":"Company/ecosystem history tracing Huawei's non-manufacturing automotive model."},
+    {"reference_episode_id":"8664126","group":"business_history","summary_mode":"narrative_history","reason":"Comparative platform histories organized around community and monetization transitions."},
+    {"reference_episode_id":"8611250","group":"business_history","summary_mode":"narrative_history","reason":"Long regional craft-industry history spanning technical and commercial eras."},
+    {"reference_episode_id":"8730548","group":"english_interview","summary_mode":"english_interview","reason":"English founder interview with a central thesis and supporting examples."},
+    {"reference_episode_id":"8736958","group":"english_interview","summary_mode":"english_interview","reason":"English technical interview centered on product philosophy and future workflows."}
+  ]
+}

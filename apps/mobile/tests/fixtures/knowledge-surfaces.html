@@ -1,0 +1,6 @@
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1" /></head><body><div id="root"></div><script>
+// Fake device bridge for file sharing only: records the request and reports a completed or dismissed sheet.
+window.CapacitorCustomPlatform = { name: 'ios' }; window.knowledgeShares = [];
+window.Capacitor = { PluginHeaders: [{ name: 'LintinLibrary', methods: [{ name: 'shareTextFile', rtype: 'promise' }] }],
+  nativePromise: async (plugin, method, options) => { window.knowledgeShares.push({ plugin, method, options }); return { completed: window.knowledgeShareCompleted ?? true }; } };
+</script><script type="module" src="./knowledge-surfaces.jsx"></script></body></html>

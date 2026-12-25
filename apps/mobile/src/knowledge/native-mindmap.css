@@ -1,0 +1,7 @@
+/* Native fullscreen owns the entire screen, including landscape and iPad.
+ * Keep keyboard and ordinary assistant visibility under their existing owners. */
+body.mindmap-fullscreen-open .episode-ask-fab,
+body.mindmap-fullscreen-open .episode-chat-layer {
+  visibility: hidden;
+  pointer-events: none;
+}

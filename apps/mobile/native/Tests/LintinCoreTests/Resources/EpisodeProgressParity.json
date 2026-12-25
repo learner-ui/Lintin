@@ -1,0 +1,842 @@
+[
+  {
+    "status": "PENDING",
+    "aiOnly": false,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 9,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 95,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": false,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 18,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": false,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": false,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 9,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 95,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": false,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 18,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": false,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 300,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": false,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 225,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 12,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 225,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 97,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 225,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 225,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": false,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 24,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 225,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": false,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 225,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": false,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 1800,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 1,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 1800,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 30,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 1800,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 1800,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": false,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 3,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 1800,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": false,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 1800,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": false,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 15,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": false,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": false,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 1,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": false,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": true,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 15,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": true,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 30,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": true,
+    "duration": null,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": true,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 15,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": true,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 30,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": true,
+    "duration": -1,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 180,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": true,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 90,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 30,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 90,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 90,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 90,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": true,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 61,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 90,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": true,
+    "duration": 900,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 90,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": true,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 600,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 4,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 600,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 90,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 600,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 600,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": true,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 9,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 600,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": true,
+    "duration": 7200,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 600,
+      "elapsed_seconds": 250.0
+    }
+  },
+  {
+    "status": "PENDING",
+    "aiOnly": true,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812820.0,
+    "now": 1790812950.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790812830.0,
+    "expected": {
+      "progress": 0,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 30.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790813400.0,
+    "expected": {
+      "progress": 15,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 600.0
+    }
+  },
+  {
+    "status": "RUNNING",
+    "aiOnly": true,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812800.0,
+    "now": 1790832800.0,
+    "expected": {
+      "progress": 98,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 20000.0
+    }
+  },
+  {
+    "status": "FAILED",
+    "aiOnly": true,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790812861.4,
+    "now": 1790822799.0,
+    "expected": {
+      "progress": 1,
+      "progress_is_estimate": true,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 61.4
+    }
+  },
+  {
+    "status": "SUCCEEDED",
+    "aiOnly": true,
+    "duration": 100000,
+    "startedAt": 1790812800.0,
+    "updatedAt": 1790813050.0,
+    "now": 1790813100.0,
+    "expected": {
+      "progress": 100,
+      "progress_is_estimate": false,
+      "estimated_duration_seconds": 3600,
+      "elapsed_seconds": 250.0
+    }
+  }
+]

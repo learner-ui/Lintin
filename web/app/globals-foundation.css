@@ -1,0 +1,79 @@
+
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("/fonts/MapleMono-NF-CN-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("/fonts/MapleMono-NF-CN-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --surface-canvas: #fbfaf7;
+  --surface-paper: #fffdf8;
+  --surface-muted: #f5f1ea;
+  --text-primary: #17141d;
+  --text-secondary: #686472;
+  --border-subtle: #e9e2d8;
+  --accent-primary: #7257e8;
+  --font-ui: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+  --app-sidebar-width: 176px;
+  --app-sidebar-content-width: 151px;
+  --app-sidebar-half-width: calc(var(--app-sidebar-width) / 2);
+  --app-shell-gap: 8px;
+  --radius-control: 6px;
+  --radius-surface: 12px;
+  --space-unit: 4px;
+  --paper: var(--surface-canvas);
+  --surface: var(--surface-paper);
+  --surface-strong: var(--surface-paper);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-subtle);
+  --purple: var(--accent-primary);
+  --purple-soft: #eee7ff;
+  --purple-dark: #5336a4;
+  --gold: #d7a62e;
+  --green: #24795d;
+  --shadow: 0 12px 32px rgba(72, 58, 43, 0.08);
+  --radius: 18px;
+}
+
+html[data-theme="dark"] {
+  --surface-canvas: #121019;
+  --surface-paper: #1b1724;
+  --surface-muted: #241f2e;
+  --text-primary: #fbfaf7;
+  --text-secondary: #b8b1c4;
+  --border-subtle: #302a3d;
+  --accent-primary: #a995ff;
+  --paper: var(--surface-canvas);
+  --surface: var(--surface-paper);
+  --surface-strong: var(--surface-muted);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-subtle);
+  --purple: var(--accent-primary);
+  --purple-soft: #372c50;
+  --purple-dark: #c5b1ff;
+  --gold: #e8bd52;
+  --green: #76cbaa;
+  --shadow: 0 14px 36px rgba(0, 0, 0, .28);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--paper); font-family: var(--font-ui); }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+img { display: block; max-width: 100%; }

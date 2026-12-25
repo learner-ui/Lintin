@@ -1,0 +1,9 @@
+:global(.episodes-status-toolbar) .refresh {
+  outline: 2px solid rgb(255 255 255 / 70%);
+}
+:global(html[data-theme="dark"]) :global(.episodes-status-toolbar) .refresh {
+  outline-color: rgb(0 0 0 / 40%);
+}
+:global(.episodes-status-toolbar) .refresh:focus-visible {
+  outline-color: var(--purple);
+}

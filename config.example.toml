@@ -1,0 +1,41 @@
+[podcast]
+url = "https://podcasts.apple.com/cn/podcast/example/id1573189055"
+limit = 100
+
+[download]
+concurrency = 3
+attempts = 5
+timeout_seconds = 120
+resume = true
+follow_redirects = true
+minimum_free_gib = 5.0
+
+[asr]
+backend = "auto"
+language = "zh"
+workers = 1
+keep_temporary_wav = false
+cloud_model = "gpt-4o-mini-transcribe"
+local_model = "mlx-community/whisper-large-v3-turbo"
+timestamp_mode = "auto"
+
+[analysis]
+text_model_env = "OPENAI_TEXT_MODEL"
+use_batch = true
+episode_concurrency = 3
+max_requests = 2000
+max_estimated_cost_usd = 25
+
+[news]
+lookback_hours = 36
+max_candidates = 100
+target_briefs = 4
+target_deep_dives = 1
+sources_file = "./sources.yaml"
+require_source_urls = true
+require_primary_source_for_major_claims = true
+max_model_rounds = 8
+
+[storage]
+root = "./data"
+database = "./data/podcast-news-lab.sqlite3"

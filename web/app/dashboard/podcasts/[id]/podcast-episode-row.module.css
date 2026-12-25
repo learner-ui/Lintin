@@ -1,0 +1,9 @@
+.cover > img {
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+@media (max-width: 639px) {
+  .cover > img { border-radius: 6px; }
+}

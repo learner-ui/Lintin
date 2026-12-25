@@ -1,0 +1,20 @@
+.shownotes-prose .shownotes-timestamp {
+  display: inline;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.shownotes-prose .shownotes-timestamp:hover { color: var(--purple-dark); }
+.shownotes-prose .shownotes-timestamp:focus-visible { outline: 2px solid var(--purple-soft); outline-offset: 2px; }
+.shownotes-prose.shownotes-prose-plain {
+  white-space: pre-wrap;
+  color: oklch(0.373 0.034 259.733);
+}
+[data-theme="dark"] .shownotes-prose.shownotes-prose-plain { color: var(--text-secondary); }

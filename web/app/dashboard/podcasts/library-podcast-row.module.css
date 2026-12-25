@@ -1,0 +1,4 @@
+.row:global(.library-podcast-row) { border-color: transparent; background: transparent; box-shadow: none; transition: background-color 120ms ease, border-color 120ms ease; }
+@media (hover: hover) { .row:global(.library-podcast-row):hover { border-color: var(--line); background: color-mix(in srgb, var(--surface-muted) 70%, transparent); } }
+.row:global(.library-podcast-row):focus-within { border-color: var(--line); background: color-mix(in srgb, var(--surface-muted) 70%, transparent); }
+@media (prefers-reduced-motion: reduce) { .row:global(.library-podcast-row) { transition: none; } }

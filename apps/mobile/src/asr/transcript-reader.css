@@ -1,0 +1,11 @@
+@import "../../../../web/app/episode-transcript.css";
+
+.native-transcript { margin: 24px auto 0; max-width: 672px; }
+.native-transcript-scroll { height: min(72dvh, 760px); overflow: auto; overscroll-behavior: contain; overflow-anchor: none; }
+.native-transcript-scroll:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.native-transcript-canvas { width: 100%; position: relative; }
+.native-transcript-row { position: absolute; top: 0; left: 0; width: 100%; padding-bottom: 4px; }
+.native-transcript-row.begins-turn { padding-top: 12px; }
+.native-transcript-row .transcript-turn-copy { white-space: pre-wrap; overflow-wrap: anywhere; }
+.native-transcript-loading { min-height: 120px; margin: 0; padding-block: 16px; color: var(--muted); }
+.native-transcript-error { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; color: var(--muted); }

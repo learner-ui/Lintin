@@ -1,0 +1,7 @@
+.previewBanner { display: flex; align-items: center; gap: 12px; min-height: 46px; width: 100%; margin-bottom: 20px; padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-muted); color: var(--text-primary); font-size: 14px; line-height: 20px; }
+.previewEye { flex: 0 0 16px; color: var(--purple); }
+.previewBanner strong { flex: 0 0 auto; font-weight: 600; }
+.previewDescription { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.previewSignIn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-left: auto; height: 32px; padding: 4px 12px; border-radius: 6px; color: white; background: var(--purple); font-weight: 500; }
+.previewSignIn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+@media (max-width: 639px) { .previewDescription { display: none; } }

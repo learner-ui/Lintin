@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily uploaded-audio retention check
+
+[Timer]
+OnCalendar=*-*-* 04:10:00
+RandomizedDelaySec=10m
+Persistent=true
+Unit=lintin-upload-retention.service
+
+[Install]
+WantedBy=timers.target

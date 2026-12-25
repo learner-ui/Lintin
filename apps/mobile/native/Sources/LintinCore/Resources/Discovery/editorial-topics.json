@@ -1,0 +1,275 @@
+{
+  "version": "editorial-topic-briefs-v3",
+  "retire_collection_ids": [
+    "chinese-voices",
+    "business-growth",
+    "global-news",
+    "stories-history"
+  ],
+  "topics": [
+    {
+      "id": "ai-agents-openclaw",
+      "name": "AI Agent 与 OpenClaw",
+      "description": "从个人智能体到 Agentic 工作流：近期跨节目讨论精选",
+      "keywords": [
+        "openclaw",
+        "ai agent",
+        "ai agents",
+        "agentic",
+        "智能体",
+        "ai 助手",
+        "ai assistant"
+      ],
+      "sort_order": 1,
+      "window_days": 730,
+      "min_episodes": 4,
+      "min_podcasts": 2,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "nvidia-ai-infrastructure",
+      "name": "Nvidia 与 AI 基础设施",
+      "description": "芯片、算力、数据中心与 AI 产业链的关键对谈",
+      "keywords": [
+        "nvidia",
+        "英伟达",
+        "jensen huang",
+        "黄仁勋",
+        "gpu",
+        "ai infrastructure",
+        "ai chip",
+        "ai 芯片",
+        "算力"
+      ],
+      "sort_order": 2,
+      "window_days": 1095,
+      "min_episodes": 4,
+      "min_podcasts": 2,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "ai-in-daily-life",
+      "name": "AI 进入日常生活",
+      "description": "从工作选择到影视文化与亲密关系：AI 正在怎样进入日常",
+      "keywords": [
+        "ai",
+        "人工智能",
+        "ai-slop",
+        "ai老公"
+      ],
+      "sort_order": 3,
+      "window_days": 730,
+      "min_episodes": 3,
+      "min_podcasts": 3,
+      "max_per_podcast": 1,
+      "limit": 8,
+      "required_keywords": [
+        "生活",
+        "日常",
+        "亲密",
+        "电影",
+        "影视",
+        "文化",
+        "陪伴",
+        "daily life",
+        "relationship",
+        "culture",
+        "companion"
+      ]
+    },
+    {
+      "id": "ai-work-education",
+      "name": "AI 重写工作与教育",
+      "description": "工作方式、职业技能与教育体系正在如何被 AI 改变",
+      "keywords": [
+        "future of work",
+        "jobs",
+        "career",
+        "education",
+        "workplace",
+        "ai 工作",
+        "ai 教育",
+        "职业",
+        "就业",
+        "工作方式",
+        "教育"
+      ],
+      "sort_order": 3,
+      "window_days": 730,
+      "min_episodes": 5,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 12,
+      "required_keywords": [
+        "AI",
+        "人工智能",
+        "智能体",
+        "ChatGPT",
+        "Claude"
+      ]
+    },
+    {
+      "id": "true-crime-cases",
+      "name": "真实案件与司法现场",
+      "description": "失踪、谋杀与庭审：来自不同调查类节目的案件线索",
+      "keywords": [
+        "murder",
+        "murdered",
+        "killer",
+        "crime",
+        "trial",
+        "homicide",
+        "谋杀",
+        "案件",
+        "庭审",
+        "凶手",
+        "missing person",
+        "失踪案"
+      ],
+      "sort_order": 4,
+      "window_days": 730,
+      "min_episodes": 8,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "china-tech-momentum",
+      "name": "中国科技新动向",
+      "description": "华为、DeepSeek、机器人与中国科技公司的最新变化",
+      "keywords": [
+        "华为",
+        "鸿蒙",
+        "deepseek",
+        "宇树",
+        "大疆",
+        "机器人",
+        "中国科技",
+        "china tech",
+        "chinese tech"
+      ],
+      "sort_order": 4,
+      "window_days": 180,
+      "min_episodes": 4,
+      "min_podcasts": 2,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "trump-middle-east-order",
+      "name": "特朗普、中东与全球秩序",
+      "description": "美国政治、中东局势与国际秩序变化的多方讨论",
+      "keywords": [
+        "trump",
+        "特朗普",
+        "iran",
+        "伊朗",
+        "israel",
+        "以色列",
+        "gaza",
+        "加沙",
+        "middle east",
+        "中东",
+        "ukraine",
+        "乌克兰",
+        "russia",
+        "俄罗斯"
+      ],
+      "sort_order": 5,
+      "window_days": 90,
+      "min_episodes": 6,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "sleep-health-performance",
+      "name": "睡眠、健康与高表现",
+      "description": "睡眠、压力、营养与身心表现的科学讨论",
+      "keywords": [
+        "sleep",
+        "sleep apnea",
+        "health",
+        "longevity",
+        "nutrition",
+        "stress",
+        "睡眠",
+        "健康",
+        "长寿",
+        "营养",
+        "压力",
+        "大脑"
+      ],
+      "sort_order": 6,
+      "window_days": 1095,
+      "min_episodes": 5,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "brands-in-transition",
+      "name": "品牌换挡：消费巨头的新战局",
+      "description": "消费品牌、零售与产品公司如何寻找下一条增长曲线",
+      "keywords": [
+        "consumer",
+        "retail",
+        "starbucks",
+        "tesla",
+        "消费",
+        "零售",
+        "星巴克",
+        "特斯拉",
+        "拉夫劳伦"
+      ],
+      "sort_order": 7,
+      "window_days": 730,
+      "min_episodes": 5,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 12
+    },
+    {
+      "id": "space-exploration",
+      "name": "太空探索与商业航天",
+      "description": "从火箭回收到太空观测：技术突破与商业航天进展",
+      "keywords": [
+        "NASA",
+        "登月",
+        "火箭",
+        "航天",
+        "rocket",
+        "space exploration"
+      ],
+      "sort_order": 8,
+      "window_days": 180,
+      "min_episodes": 4,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 8
+    },
+    {
+      "id": "ai-coding-engineering",
+      "name": "AI 编程与软件工程",
+      "description": "从编码助手到软件交付：工具实践与工程方法",
+      "keywords": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "AI coding",
+        "vibe coding",
+        "AI 编程",
+        "AI编程",
+        "Harness Engineering"
+      ],
+      "sort_order": 9,
+      "window_days": 180,
+      "min_episodes": 4,
+      "min_podcasts": 3,
+      "max_per_podcast": 2,
+      "limit": 10
+    }
+  ]
+}

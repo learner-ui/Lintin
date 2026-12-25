@@ -1,0 +1,180 @@
+/* Runtime boundary only. Shared Web sizes/motion and bottom safe-area rules remain authoritative. */
+:root {
+  /* The enclosing UIKit view keeps the physical safe area while Native resize
+   * makes the shortened WebView report env(safe-area-inset-bottom) = 0. */
+  --app-safe-top: var(--native-safe-top, env(safe-area-inset-top, 0px));
+  --app-safe-right: var(--native-safe-right, env(safe-area-inset-right, 0px));
+  --app-safe-bottom: var(--native-safe-bottom, env(safe-area-inset-bottom, 0px));
+  --app-safe-left: var(--native-safe-left, env(safe-area-inset-left, 0px));
+}
+/* Fit the welcome state below the native status bar. Actual content can still
+ * scroll on short viewports or with large text; never clip it with overflow. */
+.app-shell .ask-workbench:has(.ask-welcome) { min-height: 0; }
+.app-shell .ask-welcome { --ask-viewport-height: calc(100dvh - var(--app-safe-top)); }
+/* iOS paints the status bar over the WebView, where Web has browser chrome. As in Podwise, the page's own background
+ * runs up behind the clock at the top; the strip appears only once the page has scrolled (Web's go-top state), so
+ * scrolled content never runs under the clock. Layer: the shared Scroll Scrim's, below floating controls and dialogs. */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  z-index: 33;
+  inset: 0 0 auto;
+  height: var(--app-safe-top);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--surface-paper) 65%, transparent);
+  backdrop-filter: blur(24px) saturate(1.5);
+  opacity: 0;
+  transition: opacity var(--ui-motion-fast) var(--ui-motion-standard-easing);
+}
+.app-shell:has(.dashboard-go-top.is-visible):not(:has(.dashboard-scroll-scrim[data-visible]))::before { opacity: 1; }
+/* The strip wears the route's Scroll Scrim surface (ui-framework.css, globals-theme.css). */
+.app-shell:has(.episode-topbar)::before { background: var(--ui-detail-scroll-scrim-surface); }
+html[data-theme="dark"] .app-shell:not(:has(.episode-topbar)):not(:has(.podcast-detail-topbar))::before {
+  background: color-mix(in srgb, var(--surface-muted) 70%, transparent);
+}
+/* When the shared Scroll Scrim is up it is the one surface behind the clock too (no second, layered strip): it
+ * takes over the status area at once and hands it back to the strip as it collapses. */
+.app-shell > .main-stage > .dashboard-scroll-scrim,
+.app-shell .library-scrollarea > .dashboard-scroll-scrim {
+  top: 0;
+  box-sizing: content-box;
+  transition:
+    height var(--ui-motion-fast) var(--ui-motion-standard-easing),
+    padding-top var(--ui-motion-fast) var(--ui-motion-standard-easing);
+}
+.app-shell > .main-stage > .dashboard-scroll-scrim[data-visible],
+.app-shell .library-scrollarea > .dashboard-scroll-scrim[data-visible] {
+  padding-top: var(--app-safe-top);
+  transition: height var(--ui-motion-fast) var(--ui-motion-standard-easing);
+}
+.app-shell:has(.dashboard-scroll-scrim[data-visible])::before { transition: none; }
+.app-shell > .main-stage { padding-top: var(--app-safe-top); }
+.app-shell .topbar.dashboard-topbar { top: var(--app-safe-top); }
+/* The top bar sits below the status bar, so every row that docks under the bar
+ * (Web offsets: podcast actions 48/40, search tabs 48/40, episode tabs 96/88) moves down by the same inset. */
+.app-shell .podcast-detail-actions,
+.app-shell .global-search-tabs { top: calc(48px + var(--app-safe-top)); }
+.app-shell .episode-layout:not(.is-split) .episode-sticky-nav { top: calc(96px + var(--app-safe-top)); }
+/* The reader tools dock 8px below the sticky tabs. They share the same
+ * viewport origin as those tabs; pane readers retain their own 16px offset. */
+.app-shell .episode-layout:not(.is-split) .transcript-tool-rail { top: calc(144px + var(--app-safe-top)); }
+/* Library and Add Content have their own scrollports inside the padded stage.
+ * Their sticky origin is already safe; adding the inset again moves the controls twice. */
+.app-shell > .main-stage:has(.add-page) .topbar.dashboard-topbar { top: 0; }
+/* The library scrollport must include the status area: otherwise WebKit clips
+ * its fixed scrim at the stage's safe-area padding, leaving a separate strip. */
+.app-shell > .main-stage:has(.library-scrollarea) { padding-top: 0; }
+.app-shell .library-scrollarea::before { content: ""; display: block; height: var(--app-safe-top); }
+.app-shell .library-scrollarea .topbar.dashboard-topbar { top: var(--app-safe-top); }
+.app-shell .library-scroll-toolbar { top: calc(48px + var(--app-safe-top)); }
+/* The single-column Episode scrolls with Window, unlike Add's internal scrollport. */
+.app-shell .episode-layout:not(.is-split) .episode-primary-actions { top: calc(48px + var(--app-safe-top)); }
+/* Top toasts start below the status bar, where Podwise's sit (Web 32px, phone 20px). */
+:root .action-notice,
+:root .episode-action-notice,
+:root .transcript-action-toast { top: calc(32px + var(--app-safe-top)); }
+:root .transcript-follow-toast { top: calc(20px + var(--app-safe-top)); }
+@media (max-width: 639px) {
+  .app-shell .library-scroll-toolbar { top: calc(40px + var(--app-safe-top)); }
+  .app-shell .episode-layout:not(.is-split) .episode-primary-actions { top: calc(40px + var(--app-safe-top)); }
+  :root .action-notice,
+  :root .episode-action-notice,
+  :root .transcript-action-toast { top: calc(20px + var(--app-safe-top)); }
+  .app-shell .podcast-detail-actions,
+  .app-shell .global-search-tabs { top: calc(40px + var(--app-safe-top)); }
+  .app-shell .episode-layout:not(.is-split) .episode-sticky-nav { top: calc(88px + var(--app-safe-top)); }
+  .app-shell .episode-layout:not(.is-split) .transcript-tool-rail { top: calc(136px + var(--app-safe-top)); }
+}
+/* Editorial collections are full-bleed hero routes just like episode/podcast
+ * details. Extend the same background, not a sampled second status-bar color. */
+.app-shell .editorial-collection-detail { margin-top: calc(-48px - var(--app-safe-top)); }
+.app-shell .editorial-collection-hero {
+  padding-top: calc(96px + var(--app-safe-top));
+  min-height: calc(281px + var(--app-safe-top));
+}
+@media (max-width: 639px) {
+  .app-shell .editorial-collection-detail { margin-top: calc(-40px - var(--app-safe-top)); }
+  .app-shell .editorial-collection-hero { padding-top: calc(80px + var(--app-safe-top)); min-height: 0; }
+}
+/* The search workbench is centred on the screen (Web margin-top -112px, phone -120px). Web and Podwise put it at the
+ * same screen height; the stage's status-bar inset must not push it down. */
+.app-shell > .main-stage .add-content-workbench.is-page.home-search-workbench { margin-top: calc(-112px - var(--app-safe-top)); }
+@media (max-width: 639px) {
+  .app-shell > .main-stage .add-content-workbench.is-page.home-search-workbench { margin-top: calc(-120px - var(--app-safe-top)); }
+}
+/* Anchor chrome from the unchanged screen top. WKWebView updates its fixed
+ * bottom anchor and dvh on different frames, so bottom + (layoutHeight - dvh)
+ * briefly jumps even if its final rect passes. These anchors never use dvh. */
+@media (max-width: 1023px) {
+  :root .app-shell .mobile-nav,
+  :root .global-player,
+  :root .episode-ask-fab {
+    bottom: auto;
+    translate: 0 -100%;
+  }
+  :root .app-shell .mobile-nav { top: var(--native-layout-height, 100dvh); }
+  :root .global-player { top: calc(var(--native-layout-height, 100dvh) - var(--mobile-nav-height)); }
+  :root .episode-ask-fab { top: calc(var(--native-layout-height, 100dvh) - var(--mobile-nav-height) - var(--compact-player-height) - 8px); }
+}
+/* Ask welcome stays in the keyboard-free layout viewport throughout both edges. */
+:root .app-shell .ask-welcome {
+  --ask-viewport-height: calc(var(--native-layout-height, 100dvh) - var(--app-safe-top));
+}
+/* Safari keeps the layout viewport under the keyboard, so pages centred on it (Search / Import / Upload) stay put.
+ * Web heights: stage 100dvh; frame and page 100dvh - 48px (phone - 40px); search workbench - 16px (tablet - 72px,
+ * phone - 48px). The part under the keyboard is simply covered, as in Safari. */
+:root body:has(.add-page) .main-stage { height: var(--native-layout-height, 100dvh); }
+:root body:has(.add-page) .page-frame:has(.add-page) { height: calc(var(--native-layout-height, 100dvh) - 48px); }
+:root .add-page { min-height: calc(var(--native-layout-height, 100dvh) - 48px); }
+:root .add-content-workbench.is-page.home-search-workbench { height: calc(var(--native-layout-height, 100dvh) - 16px); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root .add-content-workbench.is-page.home-search-workbench { height: calc(var(--native-layout-height, 100dvh) - 72px); }
+}
+@media (max-width: 639px) {
+  :root body:has(.add-page) .page-frame:has(.add-page) { height: calc(var(--native-layout-height, 100dvh) - 40px); }
+  :root .add-page { min-height: calc(var(--native-layout-height, 100dvh) - 40px); }
+  :root .add-content-workbench.is-page.home-search-workbench { height: calc(var(--native-layout-height, 100dvh) - 48px); }
+}
+/* The shared 104px scrim covers 48px above a 56px nav; Native adds a bottom inset. */
+@media (max-width: 1023px) {
+  .app-shell .mobile-nav::before { height: calc(104px + var(--app-safe-bottom)); }
+}
+/* Headers with their own backdrop run up behind the status bar (Podwise); their content keeps its measured place:
+ * Web phone values are margin-top 0 / -40px, padding-top 48px, min-height 217px / 265px. */
+@media (max-width: 639px) {
+  .app-shell .episode-hero {
+    margin-top: calc(-1 * var(--app-safe-top));
+    padding-top: calc(48px + var(--app-safe-top));
+    min-height: calc(217px + var(--app-safe-top));
+  }
+  .app-shell .podcast-detail-hero {
+    margin-top: calc(-40px - var(--app-safe-top));
+    padding-top: calc(48px + var(--app-safe-top));
+    min-height: calc(265px + var(--app-safe-top));
+  }
+}
+
+/* Keyboard will-show arrives before Capacitor's delayed WebView resize. One native
+ * target drives chat from the first frame; later visualViewport events cannot
+ * apply the keyboard inset twice or restart its transition. */
+@media (max-width: 1023px) {
+  :root .episode-chat-panel {
+    --chat-available-height: calc(var(--native-visible-height, 100dvh) - var(--app-safe-top, 0px));
+    transition: max-height 250ms ease, min-height 250ms ease;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+  /* The panel owns the height animation. Flex shrink gives the reading area
+   * the same frame; a second max-height animation only relayouts it twice. */
+  :root .episode-chat-body { max-height: none; contain: layout paint; }
+  /* Keep the blurred overlays in their own compositing layers while the long
+   * answer is clipped. Their pixels need not be repainted with every row. */
+  :root .episode-chat-header, :root .episode-chat-footer { transform: translateZ(0); }
+  :root .episode-chat-footer {
+    padding-bottom: calc(8px + max(0px, var(--app-safe-bottom, 0px) - var(--native-keyboard-inset, 0px)));
+    transition: padding-bottom 250ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .episode-chat-panel, :root .episode-chat-body, :root .episode-chat-footer { transition: none; }
+}

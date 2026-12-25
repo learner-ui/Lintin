@@ -1,0 +1,54 @@
+/* Scale readable episode output; source Shownotes and graph zoom keep their own type. */
+html[data-content-size="s"] .episode-page-frame {
+  --episode-reading-font-size: 14px;
+  --episode-reading-line-height: 20px;
+}
+html[data-content-size="l"] .episode-page-frame {
+  --episode-reading-font-size: 18px;
+  --episode-reading-line-height: 28px;
+}
+html[data-content-size="xl"] .episode-page-frame {
+  --episode-reading-font-size: 20px;
+  --episode-reading-line-height: 28px;
+}
+
+@media (min-width: 1024px) {
+  html[data-content-size="s"] .episode-page-frame {
+    --episode-reading-font-size: 16px;
+    --episode-reading-line-height: 24px;
+  }
+  html[data-content-size="l"] .episode-page-frame {
+    --episode-reading-font-size: 20px;
+    --episode-reading-line-height: 28px;
+  }
+  html[data-content-size="xl"] .episode-page-frame {
+    --episode-reading-font-size: 24px;
+    --episode-reading-line-height: 32px;
+  }
+}
+
+html:is([data-content-size="s"], [data-content-size="l"], [data-content-size="xl"]) .episode-page-frame :is(
+  .summary-view,
+  .summary-takeaway-list li,
+  .summary-outline-header,
+  .summary-outline-copy > h3,
+  .summary-outline-region p,
+  .qa-question-row h3,
+  .qa-answer p,
+  .podcast-mindmap .mindmap-outline-node-label,
+  .episode-keyword-title,
+  .episode-keyword-description,
+  .episode-highlight-card blockquote
+) {
+  font-size: var(--episode-reading-font-size);
+  line-height: var(--episode-reading-line-height);
+}
+
+html:is([data-content-size="s"], [data-content-size="l"], [data-content-size="xl"]) .episode-page-frame :is(
+  .summary-lead,
+  .transcript-turn-copy,
+  .transcript-turn-translation
+) {
+  font-size: var(--episode-reading-font-size);
+  line-height: 1.625;
+}

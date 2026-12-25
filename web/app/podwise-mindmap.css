@@ -1,0 +1,849 @@
+/* Mindmap owns the full pane surface. The responsive padding preserves the
+   existing content coordinates while preventing the split layout's paper
+   background from showing as a ring around the canvas. */
+.workspace-content-mindmap {
+  --mindmap-pane-background: var(--surface-canvas);
+  width: 100%;
+  padding: 16px 14px 0;
+  background: var(--mindmap-pane-background);
+  box-sizing: border-box;
+}
+
+html[data-theme="dark"] .workspace-content-mindmap {
+  --mindmap-pane-background: rgb(17 16 24);
+}
+
+/* Related Episodes follows the Mindmap content as a sibling. Let the active
+ * workspace own the shared canvas surface so the 64px tail gap and transparent
+ * heading do not expose the split layout's raised paper background. */
+.episode-workspace:has(> .workspace-content-mindmap) {
+  background: var(--surface-canvas);
+}
+
+html[data-theme="dark"] .episode-workspace:has(> .workspace-content-mindmap) {
+  background: rgb(17 16 24);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .workspace-content-mindmap {
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .workspace-content-mindmap {
+    padding-inline: 24px;
+  }
+}
+
+/* Mindmap controls follow Podwise's floating, icon-only toolbar. Keep this
+   block after the legacy globals so the final computed style is deterministic. */
+.podcast-mindmap {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  --mindmap-safe-area-y: calc(var(--app-safe-top, 0px) + var(--app-safe-bottom, 0px));
+  --mindmap-canvas-background: var(--mindmap-pane-background, var(--surface-canvas));
+  --mindmap-text-primary: rgb(52 48 61);
+  --mindmap-text-muted: rgb(104 100 114);
+  --mindmap-time-background: rgb(246 243 236 / 80%);
+  background: transparent;
+}
+
+html[data-theme="dark"] .podcast-mindmap {
+  --mindmap-text-primary: rgb(184 177 196);
+  --mindmap-text-muted: rgb(184 177 196);
+  --mindmap-time-background: rgb(32 28 41 / 80%);
+}
+
+.podcast-mindmap .mindmap-toolbar {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Podwise pins the trailing graph controls with `position: sticky` inside a
+ * full-height `inset-y-0 right-0 pointer-events-none` rail, so they slide down
+ * with the page and never disappear under the sticky episode chrome. In the
+ * reference's 1440x836 sample the rail is (1232,358) 184x440; its height follows
+ * the viewport-derived stage rather than a fixed 440px token. Both children
+ * resolve to `top: 144px`. Locally the fixed topbar + primary actions + sticky
+ * nav end at 137px, so the same offset keeps a small gap. */
+.podcast-mindmap:not(.mindmap-fullscreen) .mindmap-toolbar-trailing {
+  align-self: stretch;
+  align-items: flex-start;
+  /* The rail spans the whole canvas so its children can stick, so it must stay
+   * transparent to the pointer exactly like Podwise's `pointer-events-none`
+   * rail; only the controls themselves take events back. Without this the
+   * full-height rail swallows every node click in the right column. */
+  pointer-events: none;
+}
+
+.podcast-mindmap:not(.mindmap-fullscreen) .mindmap-graph-controls,
+.podcast-mindmap:not(.mindmap-fullscreen) .mindmap-fullscreen-toggle {
+  position: sticky;
+  top: calc(9rem + env(safe-area-inset-top, 0px));
+  pointer-events: auto;
+}
+
+@media (max-width: 639px) {
+  .podcast-mindmap:not(.mindmap-fullscreen) .mindmap-graph-controls,
+  .podcast-mindmap:not(.mindmap-fullscreen) .mindmap-fullscreen-toggle {
+    top: calc(8.5rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+.podcast-mindmap .mindmap-toolbar-leading,
+.podcast-mindmap .mindmap-toolbar-trailing,
+.podcast-mindmap .mindmap-graph-controls {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.podcast-mindmap .mindmap-toolbar-leading {
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.podcast-mindmap .mindmap-toolbar-trailing {
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.podcast-mindmap .mindmap-view-switch {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 88px;
+  height: 40px;
+  min-width: 88px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-muted) 82%, transparent);
+}
+
+.podcast-mindmap .mindmap-view-switch button {
+  width: 40px;
+  min-width: 40px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease, transform 100ms ease;
+}
+
+.podcast-mindmap .mindmap-view-switch button:hover,
+.podcast-mindmap .mindmap-view-switch button:focus-visible {
+  color: var(--text-primary);
+}
+
+.podcast-mindmap .mindmap-view-switch button.active {
+  border: 0;
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  box-shadow: 0 1px 5px rgba(44, 34, 51, .1);
+}
+
+.podcast-mindmap .mindmap-view-switch svg,
+.podcast-mindmap .mindmap-download svg,
+.podcast-mindmap .mindmap-fullscreen-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  stroke-width: 1.9;
+}
+
+.podcast-mindmap .mindmap-graph-controls svg.mindmap-markmap-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  stroke-width: 0;
+}
+
+.podcast-mindmap .mindmap-download {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 8px;
+  padding: 0;
+  background: var(--surface-paper);
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(44, 34, 51, .04);
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease, transform 100ms ease;
+}
+
+.podcast-mindmap .mindmap-download:hover,
+.podcast-mindmap .mindmap-download:focus-visible {
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--line));
+  color: var(--text-primary);
+  background: var(--surface-paper);
+}
+
+.podcast-mindmap .mindmap-graph-controls {
+  --ui-glass-hover-alpha: 18%;
+  width: auto;
+  height: 34px;
+  flex: 0 0 auto;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.podcast-mindmap .mindmap-graph-controls button {
+  width: 36px;
+  min-width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease, transform 100ms ease;
+}
+
+.podcast-mindmap .mindmap-graph-controls button:hover,
+.podcast-mindmap .mindmap-graph-controls button:focus-visible,
+.podcast-mindmap .mindmap-graph-controls button[aria-pressed="true"] {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.podcast-mindmap .mindmap-fullscreen-toggle {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--text-primary);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 120ms ease, background-color 120ms ease, transform 100ms ease;
+}
+
+.podcast-mindmap .mindmap-fullscreen-toggle:hover,
+.podcast-mindmap .mindmap-fullscreen-toggle:focus-visible {
+  color: var(--text-primary);
+}
+
+.podcast-mindmap .mindmap-toolbar button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 68%, transparent);
+  outline-offset: 2px;
+}
+
+.podcast-mindmap .mindmap-toolbar button:active {
+  transform: scale(.94);
+}
+
+.podcast-mindmap .mindmap-toolbar .ui-glass-control:active:not(:disabled) {
+  transform: none;
+}
+
+.podcast-mindmap .podcast-mindmap-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 11.75rem - var(--mindmap-safe-area-y));
+  height: calc(100dvh - 11.75rem - var(--mindmap-safe-area-y));
+  min-height: 0;
+  overflow: hidden;
+  border-top: 0;
+  background: var(--surface-canvas);
+}
+
+.podcast-mindmap .podcast-mindmap-graph {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--surface-canvas);
+  cursor: default;
+  touch-action: none;
+}
+
+@media (min-width: 1024px) {
+  .podcast-mindmap .podcast-mindmap-stage {
+    height: calc(100vh - 24.75rem - var(--mindmap-safe-area-y));
+    height: calc(100dvh - 24.75rem - var(--mindmap-safe-area-y));
+  }
+}
+
+.podcast-mindmap .mindmap-loading {
+  background: var(--mindmap-canvas-background);
+}
+
+.podcast-mindmap .podcast-mindmap-outline {
+  --mindmap-outline-background: var(--mindmap-canvas-background);
+}
+
+/* The reference uses a single near-black knowledge canvas in dark mode. The
+ * legacy theme rule targets `.mindmap` and `.podcast-mindmap-outline` with a
+ * stronger selector, so keep this correction explicit and scoped to the
+ * normal (non-fullscreen) workspace. */
+html[data-theme="dark"] .podcast-mindmap:not(.mindmap-fullscreen) {
+  --mindmap-canvas-background: rgb(17 16 24);
+  background: transparent;
+}
+
+html[data-theme="dark"] .podcast-mindmap:not(.mindmap-fullscreen) .podcast-mindmap-stage,
+html[data-theme="dark"] .podcast-mindmap:not(.mindmap-fullscreen) .podcast-mindmap-graph,
+html[data-theme="dark"] .podcast-mindmap:not(.mindmap-fullscreen) .mindmap-loading {
+  background: var(--mindmap-canvas-background);
+}
+
+html[data-theme="dark"] .podcast-mindmap:not(.mindmap-fullscreen) .podcast-mindmap-outline {
+  --mindmap-outline-background: var(--mindmap-canvas-background);
+  background: transparent;
+}
+
+/* The episode chat FAB is normally below the knowledge workspace. During
+ * Mindmap fullscreen Podwise keeps it above the canvas, so raise only this
+ * one fixed control while the feature owns the fullscreen state.
+ * The panel it opens lives in a separate fixed layer, so raising the trigger
+ * alone left the conversation painted behind the z-index:95 fullscreen canvas
+ * (measured: layer 68 < fullscreen 95, panel open but hit-tested to
+ * .mindmap-node-line). Keep the layer two steps above the trigger, mirroring
+ * the normal-state 66/68 relationship. */
+body.mindmap-fullscreen-open .episode-ask-fab {
+  z-index: 100;
+}
+
+body.mindmap-fullscreen-open .episode-chat-layer {
+  z-index: 102;
+}
+
+.podcast-mindmap .podcast-mindmap-graph.is-panning { cursor: grabbing; }
+
+.podcast-mindmap .podcast-mindmap-graph > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.podcast-mindmap .mindmap-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.podcast-mindmap.mindmap-fullscreen {
+  position: fixed;
+  z-index: 95;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--mindmap-canvas-background);
+  box-shadow: none;
+}
+
+.podcast-mindmap.mindmap-fullscreen .mindmap-toolbar {
+  position: absolute;
+  top: calc(8px + var(--app-safe-top, env(safe-area-inset-top, 0px)));
+  right: calc(8px + var(--app-safe-right, env(safe-area-inset-right, 0px)));
+  left: auto;
+  width: auto;
+  padding: 0;
+}
+
+.podcast-mindmap.mindmap-fullscreen .mindmap-toolbar-leading {
+  display: none;
+}
+
+.podcast-mindmap.mindmap-fullscreen .podcast-mindmap-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.podcast-mindmap.mindmap-fullscreen .podcast-mindmap-graph {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 639px) {
+  .podcast-mindmap .mindmap-toolbar {
+    top: 0;
+  }
+
+  .podcast-mindmap .mindmap-view-switch {
+    width: 88px;
+    min-width: 88px;
+  }
+
+  .podcast-mindmap .mindmap-fullscreen-toggle {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .podcast-mindmap .mindmap-graph-controls {
+    height: 34px;
+  }
+
+  .podcast-mindmap .mindmap-graph-controls button {
+    width: 36px;
+    min-width: 36px;
+    flex-basis: 36px;
+  }
+
+  .podcast-mindmap.mindmap-fullscreen {
+    inset: 0;
+  }
+
+  /* The phone fullscreen owns the screen until it exits. Keep the accepted
+   * chat/keyboard layout intact; only remove its trigger from this state. */
+  body.mindmap-fullscreen-open .episode-ask-fab,
+  body.mindmap-fullscreen-open .episode-chat-layer {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .podcast-mindmap .mindmap-graph-controls .mindmap-zoom-in {
+    display: none;
+  }
+}
+
+/* Authored outline geometry mirrors the public Podwise DOM contract. The
+ * knowledge content owner already contributes the outer phone/tablet gutter,
+ * so this feature only closes the remaining 2/4px per side before lg. */
+.podcast-mindmap .podcast-mindmap-outline {
+  --mindmap-outline-background: var(--surface-canvas);
+  width: min(672px, calc(100% - 4px));
+  min-height: 0;
+  margin: 0 auto;
+  padding: 48px 0 0;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.podcast-mindmap .podcast-mindmap-outline > ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.podcast-mindmap .podcast-mindmap-outline > ol > li {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* The legacy outline stylesheet draws a second connector system with
+ * `ul::before` and `li::before/::after`. Podwise uses only the authored
+ * long-rail element, so those global pseudo-elements must not participate in
+ * this feature; otherwise every branch gets an extra parallel rail, elbow,
+ * and marker on top of the measured DOM rail. */
+.podcast-mindmap .mindmap-outline-branches::before,
+.podcast-mindmap .mindmap-outline-branches::after,
+.podcast-mindmap .mindmap-outline-branches > li::before,
+.podcast-mindmap .mindmap-outline-branches > li::after {
+  content: none !important;
+  display: none !important;
+}
+
+.podcast-mindmap .mindmap-outline-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.podcast-mindmap .mindmap-outline-marker-column {
+  display: flex;
+  flex: 0 0 20px;
+  flex-direction: column;
+  width: 20px;
+  min-height: 28px;
+}
+
+.podcast-mindmap .mindmap-outline-marker-spacer {
+  display: block;
+  flex: 0 0 8px;
+  width: 20px;
+  height: 8px;
+  background: var(--mindmap-outline-background);
+}
+
+.podcast-mindmap .mindmap-outline-marker,
+.podcast-mindmap .mindmap-outline-toggle {
+  display: block;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px;
+  border: 2px solid var(--branch-color, var(--node-color));
+  border-radius: 50%;
+  padding: 0;
+  background: var(--mindmap-outline-background);
+  box-sizing: border-box;
+}
+
+.podcast-mindmap .mindmap-outline-toggle {
+  position: static;
+  left: auto;
+  top: auto;
+  z-index: auto;
+  cursor: pointer;
+  appearance: none;
+}
+
+.podcast-mindmap .mindmap-outline-row.is-interactive {
+  cursor: pointer;
+}
+
+.podcast-mindmap .mindmap-outline-row.is-interactive:hover .mindmap-outline-marker {
+  outline: 3px solid color-mix(in srgb, var(--node-color, var(--branch-color)) 60%, transparent);
+  outline-offset: 0;
+}
+
+.podcast-mindmap .podcast-mindmap-outline > ol > li.collapsed > .mindmap-outline-row .mindmap-outline-marker {
+  background: var(--branch-color);
+}
+
+.podcast-mindmap .mindmap-outline-toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--node-color, var(--branch-color)) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.podcast-mindmap .mindmap-outline-topic {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 28px;
+  gap: 5.0625px;
+}
+
+.podcast-mindmap .mindmap-outline-node-label {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 28px;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--mindmap-text-primary);
+  cursor: default;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.podcast-mindmap button.mindmap-outline-node-label {
+  cursor: pointer;
+}
+
+.podcast-mindmap .mindmap-outline-node-label:disabled {
+  opacity: 1;
+}
+
+.podcast-mindmap .mindmap-outline-node-label:hover {
+  color: var(--text-primary);
+}
+
+/* All authored copy uses the measured Mindmap foreground. Pointer and
+ * keyboard states may lift it to the stronger application foreground. */
+.podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label {
+  color: var(--mindmap-text-primary);
+}
+
+.podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label:hover,
+.podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label:focus-visible {
+  color: var(--text-primary);
+}
+
+.podcast-mindmap .mindmap-outline-title {
+  display: inline;
+  min-width: 0;
+}
+
+.podcast-mindmap .mindmap-outline-label-line {
+  display: inline;
+}
+
+.podcast-mindmap .mindmap-outline-label-line.translation-block {
+  display: block;
+  margin-top: 4px;
+  border-left: 0;
+  padding-left: 0;
+  color: var(--mindmap-text-muted);
+  font-size: inherit;
+}
+
+.podcast-mindmap .mindmap-timestamp {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  border: 0;
+  border-radius: 9999px;
+  padding: 0 4px;
+  background: var(--mindmap-time-background);
+  color: var(--mindmap-text-muted);
+  font: 400 14px/20px "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+}
+
+.podcast-mindmap button.mindmap-timestamp:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.podcast-mindmap .mindmap-timestamp svg {
+  width: 14.5859375px;
+  height: 14px;
+  stroke-width: 1.8;
+  transform: translateY(1.5px);
+}
+
+.podcast-mindmap .mindmap-outline-child-shell {
+  position: relative;
+  z-index: auto;
+  width: 100%;
+  min-height: 28px;
+  height: auto;
+  overflow: visible;
+  padding-left: 12px;
+  box-sizing: border-box;
+}
+
+.podcast-mindmap .mindmap-outline-node-clip {
+  overflow: hidden;
+}
+
+.podcast-mindmap .mindmap-outline-child-rail {
+  position: absolute;
+  left: 8px;
+  top: -9984px;
+  width: 10px;
+  height: 10000px;
+  border-bottom: 4px solid var(--node-color);
+  border-left: 4px solid var(--node-color);
+  border-radius: 0 0 0 6px;
+  box-shadow: 0 0 0 2px var(--mindmap-outline-background);
+  pointer-events: none;
+}
+
+.podcast-mindmap .mindmap-outline-child-shell .mindmap-outline-marker {
+  border-color: var(--node-color);
+  background: var(--node-color);
+}
+
+.podcast-mindmap .mindmap-outline-branches > li.has-children:not(.is-collapsed) > .mindmap-outline-child-shell > .mindmap-outline-node-clip > .mindmap-outline-row .mindmap-outline-marker {
+  background: var(--mindmap-outline-background);
+}
+
+.podcast-mindmap .mindmap-outline-branches {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+}
+
+.podcast-mindmap .mindmap-outline-branches > li {
+  position: relative;
+  z-index: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.podcast-mindmap .mindmap-outline-branches .mindmap-outline-branches {
+  margin: 4px 0 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Terminal facts use compact markers regardless of optional Part nesting.
+ * Expandable topics must retain their disclosure circle at every depth. */
+.podcast-mindmap .mindmap-outline-branches > li:not(.has-children) > .mindmap-outline-child-shell > .mindmap-outline-node-clip > .mindmap-outline-row > .mindmap-outline-marker-column {
+  flex-basis: 12px;
+  width: 12px;
+  min-height: 16px;
+  height: 16px;
+}
+
+.podcast-mindmap .mindmap-outline-branches > li:not(.has-children) > .mindmap-outline-child-shell > .mindmap-outline-node-clip > .mindmap-outline-row > .mindmap-outline-marker-column > .mindmap-outline-marker-spacer {
+  width: 12px;
+  height: 8px;
+  flex-basis: 8px;
+}
+
+.podcast-mindmap .mindmap-outline-branches > li:not(.has-children) > .mindmap-outline-child-shell > .mindmap-outline-node-clip > .mindmap-outline-row > .mindmap-outline-marker-column > .mindmap-outline-marker {
+  flex-basis: 4px;
+  width: 4px;
+  height: 4px;
+  margin: 4px 4px 0;
+  border: 0;
+  background: var(--node-color);
+  box-shadow: none;
+}
+
+@media (max-width: 639px) {
+  .podcast-mindmap .podcast-mindmap-outline {
+    width: calc(100% - 4px);
+    padding-top: 48px;
+  }
+
+}
+
+/* Keep the compact authored hierarchy readable on every branch depth. */
+.podcast-mindmap .mindmap-outline-branches > li > .mindmap-outline-child-shell {
+  min-height: 28px;
+  height: auto;
+}
+
+.podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label {
+  line-height: 28px;
+}
+
+.podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label[aria-expanded="true"] {
+  color: var(--mindmap-text-primary);
+}
+
+/* Podwise switches the Outline reading contract at lg: the canvas keeps the
+ * Graph's compact 16/20 light type, while Outline becomes a normal-weight
+ * reading flow. Tablet owns a 24px safe edge; phones keep 16px. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .podcast-mindmap .podcast-mindmap-outline {
+    width: calc(100% - 8px);
+  }
+}
+
+@media (max-width: 1023px) {
+  /* The reference timestamp participates in the first text line. Keeping the
+   * independent Locate button as a float preserves that wrap without nesting
+   * it inside the expandable title button: continuation lines return to the
+   * topic edge instead of inheriting a permanent timestamp column. */
+  .podcast-mindmap .mindmap-outline-topic:has(> .mindmap-timestamp) {
+    display: flow-root;
+  }
+
+  .podcast-mindmap .mindmap-outline-topic:has(> .mindmap-timestamp) > .mindmap-timestamp {
+    float: left;
+    margin: 2px 4.5px 0 0;
+  }
+
+  .podcast-mindmap .mindmap-outline-topic:has(> .mindmap-timestamp) > button.mindmap-outline-node-label {
+    display: contents;
+  }
+
+  .podcast-mindmap .mindmap-timestamp svg {
+    transform: translateY(.5px);
+  }
+
+  .podcast-mindmap .mindmap-outline-row,
+  .podcast-mindmap .mindmap-outline-marker-column,
+  .podcast-mindmap .mindmap-outline-topic,
+  .podcast-mindmap .mindmap-outline-node-label,
+  .podcast-mindmap .mindmap-outline-child-shell,
+  .podcast-mindmap .mindmap-outline-branches > li > .mindmap-outline-child-shell {
+    min-height: 24px;
+  }
+
+  .podcast-mindmap .mindmap-outline-marker-spacer {
+    flex-basis: 8px;
+    height: 8px;
+  }
+
+  .podcast-mindmap .mindmap-outline-node-label,
+  .podcast-mindmap .mindmap-outline-branches .mindmap-outline-node-label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .podcast-mindmap .mindmap-outline-child-shell {
+    padding-left: 16px;
+  }
+
+  .podcast-mindmap .mindmap-outline-child-rail {
+    width: 14px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podcast-mindmap .mindmap-outline-toggle,
+  .podcast-mindmap .mindmap-timestamp {
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .workspace-content-highlights {
+    width: calc(100% - 48px);
+    padding-top: 16px;
+  }
+
+}
+
+@media (max-width: 639px) {
+  .workspace-content-highlights {
+    width: calc(100% - 32px);
+  }
+}

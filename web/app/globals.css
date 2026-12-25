@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "./globals-foundation.css";
+@import "./globals-shell.css";
+@import "./globals-home-library.css";
+@import "./globals-episode.css";
+@import "./globals-mindmap.css";
+@import "./globals-shownotes-dialogs.css";
+@import "./globals-settings.css";
+@import "./globals-theme.css";
+@import "./globals-ask-jobs-upload.css";
+@import "./globals-responsive.css";

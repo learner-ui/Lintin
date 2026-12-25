@@ -1,0 +1,23 @@
+.textAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 28px;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface-paper) 55%, transparent);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: background-color 150ms;
+}
+.textAction:hover, .textAction:active { background: var(--surface-paper); opacity: 1; }
+.textAction:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.textAction svg { flex: 0 0 auto; width: 16px; height: 16px; }

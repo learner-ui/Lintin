@@ -1,0 +1,31 @@
+[Unit]
+Description=Lintin public discovery refresh (metadata only, ADR 0002)
+After=network-online.target lintin-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=lintin
+Group=lintin
+WorkingDirectory=/srv/lintin/current
+EnvironmentFile=/etc/lintin/web.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+# Per-source due checks, a single lock and backoff live in the worker itself.
+# Collections are curated by hand for now (reference mirror), so topic curation is off.
+ExecStart=/srv/lintin/current/.venv/bin/python -m podcast_news_lab.discovery.refresh_worker --data-root /srv/lintin/shared/beta-data --database /srv/lintin/shared/beta-data/beta.sqlite3 --no-youtube --no-editorial
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min
+UMask=0077
+NoNewPrivileges=true
+# Server-side fetches (feeds, audio, providers) never reach private or metadata addresses, so a
+# hostile feed cannot aim the server at cloud metadata or internal hosts (SSRF).
+IPAddressDeny=169.254.0.0/16 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 fe80::/10 fc00::/7
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/lintin/shared/beta-data
+RestrictSUIDSGID=true
+MemoryMax=800M
+TasksMax=64

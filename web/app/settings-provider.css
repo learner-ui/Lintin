@@ -1,0 +1,6 @@
+/* Provider form constraints shared by the LLM and ASR settings panels. */
+.settings-reference-layout .ai-form-grid input,
+.settings-reference-layout .ai-form-grid select { min-height: 40px; border-radius: 6px; background: var(--surface-paper); }
+.settings-reference-layout .provider-edit-heading { gap: 12px; }
+.settings-reference-layout .ai-form-actions { align-items: stretch; }
+.settings-reference-layout .ai-form-actions button { width: 100%; }

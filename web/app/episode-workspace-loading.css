@@ -1,0 +1,147 @@
+.episode-workspace-loading {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.episode-loading-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.episode-loading-block {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface-muted, #f5f1ea);
+}
+
+.episode-workspace-loading:not(.is-error) .episode-loading-block {
+  animation: episode-workspace-pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
+}
+
+.episode-loading-cover-column {
+  display: grid;
+  gap: 8px;
+}
+
+.episode-loading-cover {
+  width: 144px;
+  height: 144px;
+  border-radius: 6px;
+}
+
+
+.episode-loading-copy {
+  justify-content: flex-start;
+}
+
+.episode-loading-meta {
+  width: 96px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.episode-loading-title-slot {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.episode-loading-title {
+  width: 384px;
+  max-width: 100%;
+  height: 32px;
+}
+
+.is-split .episode-loading-title { height: 28px; }
+
+
+.episode-loading-byline {
+  width: 112px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.episode-loading-actions { min-height: 44px; }
+.episode-loading-tabs .workspace-tabs button:disabled:not(.active) { opacity: .4; }
+.episode-loading-tabs .workspace-tabs button:disabled { cursor: default; }
+
+.episode-loading-content {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-top: 24px;
+}
+
+.episode-loading-lead {
+  width: 100%;
+  height: 18px;
+}
+
+.episode-loading-lead.is-short {
+  width: 50%;
+}
+
+@media (min-width: 1024px) {
+  .episode-loading-content { padding-top: 25px; }
+}
+
+.episode-loading-status {
+  min-height: 24px;
+  margin: 4px 0 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.episode-loading-status.is-error {
+  color: var(--danger-text, #a63f3f);
+}
+
+@keyframes episode-workspace-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .episode-loading-hero .episode-identity { gap: 16px; }
+  .episode-loading-copy { height: 112px; padding: 0; gap: 4px; }
+  .episode-loading-cover { width: 112px; height: 112px; }
+  .episode-loading-meta { height: 20px; }
+  .episode-loading-title { width: 160px; height: 28px; }
+}
+
+@media (max-width: 1023px) {
+  .episode-loading-content { gap: 16px; }
+  .episode-loading-lead { height: 16px; }
+}
+
+@media (max-width: 639px) {
+  .episode-loading-cover,
+  .episode-loading-cover-column {
+    width: 80px;
+  }
+
+  .episode-loading-cover {
+    height: 80px;
+  }
+  .episode-loading-meta { height: 16px; }
+  .episode-loading-title { width: 160px; height: 24px; }
+  .episode-loading-byline { height: 24px; }
+
+  .episode-loading-content {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .episode-workspace-loading:not(.is-error) .episode-loading-block {
+    animation: none;
+    background-image: none;
+  }
+}

@@ -1,0 +1,91 @@
+/* Parity with hosted Web login card (web/app/login/login.module.css) with iOS safe-area insets. */
+.cloudLoginPage {
+  --login-muted: #8a8492;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+:global(html[data-theme="dark"]) .cloudLoginPage { --login-muted: var(--text-secondary); }
+.cloudLoginStack { width: 100%; max-width: 512px; display: flex; flex-direction: column; align-items: center; }
+.cloudLoginBrand { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 4px 8px; color: var(--text-primary); }
+.cloudLoginBrand img { width: 48px; height: 48px; }
+.cloudLoginBrand span { font-size: 36px; font-weight: 650; line-height: 48px; }
+.cloudLoginPanelSlot { margin-top: 48px; width: 100%; flex: 1; display: flex; align-items: center; }
+.cloudLoginCard {
+  width: 100%;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 85%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-paper) 86%, transparent);
+  box-shadow: 0 22px 80px rgb(23 20 29 / 10%);
+}
+.cloudLoginCard h1 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; text-align: center; }
+.cloudLoginForm { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.cloudLoginForm input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+.cloudLoginForm input::placeholder { color: color-mix(in srgb, var(--login-muted) 70%, transparent); }
+.cloudLoginForm input:focus-visible {
+  border-color: var(--accent-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+}
+.cloudLoginCode { letter-spacing: .4em; font-variant-numeric: tabular-nums; }
+.cloudLoginPrimary, .cloudLoginSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.cloudLoginPrimary { background: var(--text-primary); color: var(--surface-canvas); }
+.cloudLoginPrimary:hover { background: color-mix(in srgb, var(--text-primary) 90%, transparent); }
+.cloudLoginSecondary { background: transparent; color: var(--text-primary); }
+.cloudLoginEmailChoice { background: var(--surface-muted); gap: 8px; }
+.cloudLoginOutline { border: 1px solid var(--border-subtle); }
+.cloudLoginSecondary svg { flex: 0 0 16px; margin-right: 8px; }
+.cloudLoginSecondary.cloudLoginEmailChoice svg { flex-basis: 20px; margin-right: 0; }
+.cloudLoginSecondary:hover { background: var(--surface-muted); }
+.cloudLoginPrimary:focus-visible, .cloudLoginSecondary:focus-visible, .cloudLoginBrand:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+.cloudLoginPrimary:disabled, .cloudLoginSecondary:disabled { opacity: .5; cursor: not-allowed; }
+.cloudLoginSecondaryRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cloudLoginHint, .cloudLoginError { margin: 0; font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+.cloudLoginHint { color: var(--text-secondary); }
+.cloudLoginError { color: #c2410c; }
+.cloudLoginLegal { margin: 16px 0 0; text-align: center; color: var(--login-muted); font-size: 14px; line-height: 24px; }
+.cloudLoginLegal a { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 639px) {
+  .cloudLoginBrand { height: 52px; }
+  .cloudLoginBrand img { width: 44px; height: 44px; }
+  .cloudLoginBrand span { font-size: 32px; line-height: 44px; }
+  .cloudLoginPanelSlot { margin-top: 40px; }
+  .cloudLoginCard { padding: 24px 20px; }
+}

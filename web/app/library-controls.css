@@ -1,0 +1,524 @@
+/* Library status, filter, select, and search controls. */
+.library-status-scroller { overflow-x: auto; scrollbar-width: none; }
+.library-status-scroller::-webkit-scrollbar { display: none; }
+.library-status-tabs {
+  width: max-content;
+  min-width: min-content;
+  height: 32px;
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+}
+.library-status-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+.library-status-divider {
+  width: 1px;
+  height: 24px;
+  flex: 0 0 1px;
+  margin: 0;
+  background: var(--line);
+}
+.library-status-tabs button {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.library-status-tabs button:hover:not(:disabled):not(.active) {
+  background: color-mix(in srgb, var(--surface-muted) 72%, var(--ink) 8%);
+}
+.library-status-tabs button:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.library-status-tabs button.active { background: var(--ink); color: var(--surface); }
+.library-status-tabs .library-refresh,
+.library-status-tabs .library-status-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.library-status-tabs .library-refresh {
+  width: 36px;
+  min-width: 36px;
+  height: 32px;
+  flex: 0 0 36px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.library-status-tabs .library-status-help {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 0;
+  background: transparent;
+}
+.library-status-tabs .library-refresh:hover:not(:disabled),
+.library-status-tabs .library-status-help:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--line) 65%, var(--ink));
+  background: var(--surface-muted);
+}
+.library-status-overflow-mobile { display: none; }
+@media (max-width: 639px) {
+  /* The reference hides Help visually on phones but keeps its 32px slot in
+   * the scrollable rail so the final tab and overflow affordance align. */
+  .library-status-tabs > .library-status-help:not(.library-status-overflow-mobile) {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: .5;
+    border: 0;
+    background: transparent;
+  }
+  .library-status-scroller { position: sticky; }
+  .library-status-overflow-mobile { display: inline-flex; position: absolute; top: 4px; right: 0; z-index: 95; box-shadow: 0 2px 10px rgb(23 20 29 / 12%); }
+}
+.library-status-tabs .library-refresh:disabled { opacity: .5; cursor: not-allowed; }
+.library-status-tabs .library-refresh .is-spinning {
+  animation: library-refresh-spin 1s linear infinite;
+}
+@keyframes library-refresh-spin { to { transform: rotate(360deg); } }
+
+.episode-filter-row,
+.podcast-search-row { margin-top: 16px; }
+.episode-filter-row { height: 40px; display: flex; justify-content: space-between; }
+.episode-filter-row.is-filter-only { justify-content: flex-start; }
+.episode-dismiss {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.episode-dismiss { min-width: 110px; padding: 8px 16px; cursor: pointer; }
+.episode-dismiss > svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.episode-dismiss:disabled { opacity: .5; cursor: not-allowed; }
+
+.library-select {
+  position: relative;
+  /* Keep the closed trigger in normal content paint order so it cannot cover
+   * the shared sticky Library toolbar while the page scrolls. The listbox
+   * below has its own z-index and remains an intentional popup layer. */
+  z-index: auto;
+  width: 160px;
+  height: 40px;
+}
+.library-select-trigger {
+  width: 100%;
+  height: 40px;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.library-select-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-select-trigger > svg { width: 16px; height: 16px; }
+.library-select-chevron { justify-self: end; transition: transform 150ms ease; }
+.library-select-trigger[aria-expanded="true"] .library-select-chevron { transform: rotate(180deg); }
+.library-select-trigger:focus-visible,
+.library-select-listbox [role="option"]:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.library-select-listbox {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  display: grid;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  transform-origin: top center;
+  animation: library-select-in 150ms ease both;
+}
+.library-select-listbox[data-state="closed"] {
+  pointer-events: none;
+  animation-name: library-select-out;
+}
+.library-select-listbox [role="option"] {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 2px;
+  padding: 6px 8px 6px 32px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.library-select-listbox [role="option"] > svg { position: absolute; left: 8px; width: 16px; height: 16px; }
+.library-select-listbox [role="option"][aria-selected="true"],
+.library-select-listbox [role="option"]:hover { background: var(--surface-muted); }
+@keyframes library-select-in {
+  from { opacity: 0; transform: translateY(-2px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes library-select-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-2px) scale(.98); }
+}
+
+.podcast-status-tabs { width: max-content; }
+.podcast-search-row {
+  width: 760px;
+  max-width: 100%;
+  height: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 576px) 128px 40px;
+  gap: 8px;
+}
+.podcast-search-row label {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.podcast-search-row input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+.podcast-search-row .podcast-sort { width: 128px; }
+.podcast-search-row .podcast-sort .library-select-trigger { padding: 8px 12px; }
+.podcast-search-row > button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+
+.library-single-search {
+  width: 624px;
+  max-width: 100%;
+  height: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 576px) 40px;
+  gap: 8px;
+  margin-top: 8px;
+}
+.episode-search-row.library-single-search { margin-top: 16px; }
+.clips-library-page .library-section-header { margin-bottom: 0; }
+.library-single-search label {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.library-single-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+.library-single-search > button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .library-status-scroller { margin-inline: 0; }
+  .library-status-tabs button { min-height: 32px; }
+  .episode-filter-row,
+  .podcast-search-row { margin-top: 16px; }
+  .episode-filter-row .library-select { width: 128px; }
+  .podcast-search-row { width: 100%; grid-template-columns: minmax(0, 1fr) 128px 40px; }
+  .library-single-search { width: 100%; grid-template-columns: minmax(0, 1fr) 40px; margin-top: 8px; }
+  .clips-library-search { margin-top: 0; }
+}
+
+@media (min-width: 640px) and (max-width: 760px) {
+  .episode-filter-row .library-select { width: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-status-tabs button { transition: none; }
+  .library-status-tabs .library-refresh .is-spinning { animation: none; }
+  .library-select-chevron,
+  .library-select-listbox { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Podwise keeps inactive status tabs transparent in the desktop dark shell;
+ * phone tabs retain the muted rail surface for contrast. */
+@media (min-width: 640px) {
+  html[data-theme="dark"] .library-status-tabs [role="tab"]:not(.active) {
+    background: transparent;
+  }
+}
+
+@media (max-width: 360px) {
+  .podcast-search-row { grid-template-columns: minmax(0, 1fr) 128px 40px; }
+}
+
+/* Episode status chrome mirrors the reference's three-part sticky row:
+ * refresh control, horizontally scrolling tabs, then the edge overflow trigger. */
+.episodes-status-toolbar {
+  width: calc(100% + 48px);
+  margin-top: 0;
+  margin-left: -24px;
+  overflow: visible;
+  /* The shared scroll scrim is z33; the docked status rail must remain above
+   * it so its tabs and edge overflow trigger stay readable while scrolling. */
+  z-index: 35;
+}
+.episodes-status-toolbar > .library-refresh,
+.episodes-status-toolbar > .library-status-overflow-mobile {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 32px;
+  min-height: 32px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: 2px solid rgb(255 255 255 / 70%);
+  outline-offset: 0;
+}
+.episodes-status-toolbar > .library-refresh {
+  margin-left: 24px;
+  margin-right: -8px;
+  z-index: 10;
+}
+.episodes-status-toolbar > .library-status-tabs {
+  width: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: calc(100% - 44px);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 24px 0 16px;
+  scrollbar-width: none;
+}
+.episodes-status-toolbar > .library-status-tabs::-webkit-scrollbar { display: none; }
+.episodes-status-toolbar > .library-status-overflow-mobile {
+  display: none;
+  position: static;
+  top: auto;
+  right: auto;
+  margin-left: -32px;
+  margin-right: 24px;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgb(23 20 29 / 12%);
+}
+.episodes-status-toolbar > .library-refresh:hover:not(:disabled),
+.episodes-status-toolbar > .library-status-overflow-mobile:hover {
+  background: var(--surface-muted);
+}
+.episodes-status-toolbar > .library-refresh > svg,
+.episodes-status-toolbar > .library-status-overflow-mobile > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+@media (max-width: 1023px) {
+  /* Tablet and phone rails fill the space between the two edge controls;
+   * only the desktop rail is intrinsic-width. */
+  .episodes-status-toolbar > .library-status-tabs,
+  .podcasts-scroll-toolbar > .library-status-tabs,
+  .lists-scroll-toolbar > .library-status-tabs {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+  }
+  .episodes-status-toolbar > .library-status-overflow-mobile { display: flex; }
+  /* Keep the desktop Help item in the rail's layout so the selected-tab
+   * scroll range matches the reference; the edge overflow trigger is the
+   * visible replacement at these widths. */
+  .episodes-status-toolbar .library-status-help-desktop {
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: .5;
+    border: 0;
+    background: transparent;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+}
+@media (max-width: 639px) {
+  .episodes-status-toolbar {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+  }
+  .episodes-status-toolbar > .library-refresh {
+    margin-left: 16px;
+  }
+  .episodes-status-toolbar > .library-status-overflow-mobile {
+    margin-right: 16px;
+  }
+  .episodes-status-toolbar > .library-status-tabs { padding: 0 16px; }
+  .podcasts-scroll-toolbar > .library-status-tabs,
+  .lists-scroll-toolbar > .library-status-tabs {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+  }
+}
+/* Podcast and List indexes use the same sibling refresh/tab rail as Episodes.
+ * Keeping the refresh outside the tablist preserves the reference hitboxes and
+ * leaves the tab rail independently horizontally scrollable. */
+.podcasts-scroll-toolbar,
+.lists-scroll-toolbar {
+  width: calc(100% + 48px);
+  margin-top: 0;
+  margin-left: -24px;
+  overflow: visible;
+  z-index: 35;
+}
+.podcasts-scroll-toolbar > .library-refresh,
+.lists-scroll-toolbar > .library-refresh {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 32px;
+  min-height: 32px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 24px;
+  margin-right: -8px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: 2px solid rgb(255 255 255 / 70%);
+  z-index: 10;
+}
+.podcasts-scroll-toolbar > .library-refresh > svg,
+.lists-scroll-toolbar > .library-refresh > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.podcasts-scroll-toolbar > .library-status-tabs,
+.lists-scroll-toolbar > .library-status-tabs {
+  width: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: calc(100% - 44px);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 24px 0 16px;
+  scrollbar-width: none;
+}
+.podcasts-scroll-toolbar > .library-status-tabs::-webkit-scrollbar,
+.lists-scroll-toolbar > .library-status-tabs::-webkit-scrollbar { display: none; }
+.podcasts-scroll-toolbar > .library-refresh:hover:not(:disabled),
+.lists-scroll-toolbar > .library-refresh:hover:not(:disabled) { background: var(--surface-muted); }
+.podcasts-library-page .podcast-search-row,
+.lists-library-page .lists-library-search { margin-top: 16px; }
+@media (max-width: 639px) {
+  .podcasts-scroll-toolbar,
+  .lists-scroll-toolbar {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+  }
+  .podcasts-scroll-toolbar > .library-refresh,
+  .lists-scroll-toolbar > .library-refresh { margin-left: 16px; }
+  .podcasts-scroll-toolbar > .library-status-tabs,
+  .lists-scroll-toolbar > .library-status-tabs { padding: 0 16px; }
+  .podcast-library-list { margin-top: 16px; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .episodes-status-toolbar > .library-status-tabs,
+  .podcasts-scroll-toolbar > .library-status-tabs,
+  .lists-scroll-toolbar > .library-status-tabs {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+  }
+}
+
+html[data-theme="dark"] .episodes-status-toolbar > .library-refresh,
+html[data-theme="dark"] .episodes-status-toolbar > .library-status-overflow-mobile,
+html[data-theme="dark"] .podcasts-scroll-toolbar > .library-refresh,
+html[data-theme="dark"] .lists-scroll-toolbar > .library-refresh {
+  outline-color: rgb(0 0 0 / 40%);
+}
