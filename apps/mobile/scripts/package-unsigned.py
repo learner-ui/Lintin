@@ -88,12 +88,11 @@ def main() -> None:
     assert (app / "public/index.html").is_file()
     output = ROOT / "build/ipa"
     output.mkdir(parents=True, exist_ok=True)
-    for edition in ("official", "self-hosted"):
-        name = "-".join(part for part in ("Lintin", build, args.label, edition, "unsigned") if part)
-        archive_edition(app, output, name, edition)
+    name = "-".join(part for part in ("Lintin", build, args.label, "official", "unsigned") if part)
+    archive_app(app, output, name)
 
 
-def archive_edition(app: Path, output: Path, name: str, edition: str) -> None:
+def archive_app(app: Path, output: Path, name: str) -> None:
     ipa = output / f"{name}.ipa"
     with tempfile.TemporaryDirectory(prefix="lintin-ipa-") as stage:
         payload = Path(stage) / "Payload"
@@ -101,25 +100,11 @@ def archive_edition(app: Path, output: Path, name: str, edition: str) -> None:
         run("ditto", *CLEAN_COPY, str(app), str(payload / "App.app"))
         copy = payload / "App.app"
         info = plistlib.loads((copy / "Info.plist").read_bytes())
-        info["LintinSelfHosted"] = edition == "self-hosted"
-        # SceneDelegate owns the initial controller. Avoid loading a WebView
-        # from a storyboard before the self-hosted destination is known.
+        # SceneDelegate creates the bridge after the cloud session is ready.
         info.pop("UIMainStoryboardFile", None)
         scenes = info["UIApplicationSceneManifest"]["UISceneConfigurations"]
         for scene in scenes["UIWindowSceneSessionRoleApplication"]:
             scene.pop("UISceneStoryboardFile", None)
-        if edition == "self-hosted":
-            info["CFBundleDisplayName"] = "Lintin 自建"
-            settings = copy / "Settings.bundle"
-            settings.mkdir()
-            toggle = {
-                "Type": "PSToggleSwitchSpecifier",
-                "Title": "下次冷启动时更换服务器",
-                "Key": "LintinChangeServer",
-                "DefaultValue": False,
-            }
-            content = plistlib.dumps({"PreferenceSpecifiers": [toggle]})
-            (settings / "Root.plist").write_bytes(content)
         (copy / "Info.plist").write_bytes(plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
         run("ditto", "-c", "-k", *CLEAN_COPY, "--keepParent", str(payload), str(ipa))
     assert_clean_archive(ipa)

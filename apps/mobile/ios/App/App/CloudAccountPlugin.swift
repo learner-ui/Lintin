@@ -31,12 +31,12 @@ final class CloudRuntimeSnapshotBox: @unchecked Sendable {
     static let shared = MobileCloudRuntime()
     private static var launchedSession: CloudAccountSession?
     static var sharedSession: CloudAccountSession {
-        guard let session = launchedSession else { preconditionFailure("Select an origin before starting the bridge") }
+        guard let session = launchedSession else { preconditionFailure("Start the cloud session before starting the bridge") }
         return session
     }
-    static func start(at origin: URL) {
+    static func start() {
         guard launchedSession == nil else { return }
-        let session = CloudAccountSession(origin: origin, playbackStore: FileCloudPlaybackStateStore.shared)
+        let session = CloudAccountSession()
         launchedSession = session
         Task.detached(priority: .userInitiated) { await session.preconnect() }
     }

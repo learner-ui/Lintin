@@ -1,6 +1,5 @@
 import UIKit
 import Capacitor
-import LintinCore
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -15,24 +14,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
-        let start: (URL) -> Void = { [weak self] origin in
-            MobileCloudRuntime.start(at: origin)
-            self?.window?.rootViewController = LintinBridgeViewController()
-            self?.window?.makeKeyAndVisible()
-            SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
-        }
-        let custom = Bundle.main.object(forInfoDictionaryKey: "LintinSelfHosted") as? Bool == true
-        let defaults = UserDefaults.standard
-        let saved = defaults.string(forKey: CloudServerOrigin.preference)
-        if let origin = CloudServerOrigin.resolve(selfHosted: custom, address: saved),
-           !custom || !defaults.bool(forKey: "LintinChangeServer") {
-            start(origin)
-        } else {
-            let setup = ServerSetupController()
-            setup.connect = start
-            window?.rootViewController = setup
-            window?.makeKeyAndVisible()
-        }
+        MobileCloudRuntime.start()
+        window?.rootViewController = LintinBridgeViewController()
+        window?.makeKeyAndVisible()
+        SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
@@ -41,45 +26,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
         SceneDelegateProxy.shared.scene(scene, continue: userActivity)
-    }
-}
-
-/// Only the self-hosted archive has a Settings switch. Changes take effect on
-/// cold launch so playback and in-flight requests cannot switch servers.
-@MainActor private final class ServerSetupController: UIViewController {
-    var connect: ((URL) -> Void)?
-    private weak var submit: UIAlertAction?
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        guard presentedViewController == nil else { return }
-        view.backgroundColor = .systemBackground
-        let dialog = UIAlertController(title: "连接自建服务器",
-            message: "请输入可信服务器的 HTTPS 域名，不含路径。登录信息和上传内容将发送到此服务器。",
-            preferredStyle: .alert)
-        dialog.addTextField { field in
-            field.placeholder = "https://podcasts.example.org"
-            field.keyboardType = .URL
-            field.autocapitalizationType = .none
-            field.autocorrectionType = .no
-            field.text = UserDefaults.standard.string(forKey: CloudServerOrigin.preference)
-            field.addTarget(self, action: #selector(self.validateAddress(_:)), for: .editingChanged)
-        }
-        let action = UIAlertAction(title: "继续", style: .default) { [weak self, weak dialog] _ in
-            guard let origin = CloudServerOrigin.resolve(selfHosted: true, address: dialog?.textFields?.first?.text)
-            else { return }
-            UserDefaults.standard.set(origin.absoluteString, forKey: CloudServerOrigin.preference)
-            UserDefaults.standard.set(false, forKey: "LintinChangeServer")
-            self?.connect?(origin)
-        }
-        dialog.addAction(action)
-        submit = action
-        if let field = dialog.textFields?.first { validateAddress(field) }
-        present(dialog, animated: true)
-    }
-
-    @objc private func validateAddress(_ field: UITextField) {
-        submit?.isEnabled = CloudServerOrigin.resolve(selfHosted: true, address: field.text) != nil
     }
 }
 

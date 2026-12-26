@@ -1,4 +1,4 @@
-"""Check the Git index and both unsigned iOS artifacts before attaching them to a release."""
+"""Check the Git index and the official unsigned iOS package before release."""
 
 import argparse
 import hashlib
@@ -47,8 +47,7 @@ def verify_index() -> None:
     print(f"Checked {len(filenames)} tracked files.")
 
 
-def verify_ipa(path: Path, custom: bool) -> tuple[str, dict[str, bytes]]:
-    shared = {}
+def verify_ipa(path: Path) -> str:
     with zipfile.ZipFile(path) as archive:
         names = archive.namelist()
         require(len(names) == len(set(names)) and archive.testzip() is None, "duplicate or bad ZIP")
@@ -59,13 +58,12 @@ def verify_ipa(path: Path, custom: bool) -> tuple[str, dict[str, bytes]]:
             require((entry.external_attr >> 16) & 0o170000 != 0o120000, name)
             data = archive.read(entry)
             require(not PERSONAL.search(data), f"review sensitive text: {name}")
-            if name != APP + "Info.plist" and not name.startswith(APP + "Settings.bundle/"):
-                shared[name] = hashlib.sha256(data).digest()
         info = plistlib.loads(archive.read(APP + "Info.plist"))
         require(info["CFBundleIdentifier"] == "app.wind4557.anteater5891", "bundle identifier")
         require(info["CFBundleSupportedPlatforms"] == ["iPhoneOS"], "not a device build")
-        require(info["LintinSelfHosted"] is custom, "edition mismatch")
-        require((APP + "Settings.bundle/Root.plist" in names) == custom, "settings mismatch")
+        require(info.get("LintinSelfHosted", False) is False, "unexpected server configuration")
+        settings = APP + "Settings.bundle/"
+        require(not any(n.startswith(settings) for n in names), "unexpected settings")
         require(APP + "public/index.html" in names, "missing bundled interface")
         config = json.loads(archive.read(APP + "capacitor.config.json"))
         require(not config.get("server", {}).get("url"), "remote entry point")
@@ -77,23 +75,26 @@ def verify_ipa(path: Path, custom: bool) -> tuple[str, dict[str, bytes]]:
             command, size = struct.unpack_from("<II", executable, offset)
             require(command != 0x1D and size >= 8, "signed or invalid Mach-O")
             offset += size
-        return info["CFBundleVersion"], shared
+        return info["CFBundleVersion"]
+
+
+def verify_artifacts(root: Path) -> None:
+    files = [p for p in root.iterdir() if p.suffix.lower() == ".ipa"]
+    require(len(files) == 1, "expected exactly one official IPA")
+    ipa = files[0]
+    version = verify_ipa(ipa)
+    require(ipa.name == f"Lintin-{version}-official-unsigned.ipa", "unexpected filename")
+    checksum = f"{hashlib.sha256(ipa.read_bytes()).hexdigest()}  {ipa.name}\n"
+    require(checksum == (root / "SHA256SUMS.txt").read_text(), "checksum mismatch")
+    print(f"Build {version}: verified the official IPA and checksum.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("release", type=Path, help="folder with two IPAs and SHA256SUMS.txt")
+    parser.add_argument("release", type=Path, help="folder with official IPA and SHA256SUMS.txt")
     root = parser.parse_args().release
     verify_index()
-    files = sorted(root.glob("*.ipa"))
-    require(len(files) == 2, "expected two IPAs")
-    sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files)
-    require(sums == (root / "SHA256SUMS.txt").read_text(), "checksum mismatch")
-    version, shared = verify_ipa(files[0], False)
-    require(verify_ipa(files[1], True) == (version, shared), "different builds or payloads")
-    for path, edition in zip(files, ("official", "self-hosted"), strict=True):
-        require(path.name == f"Lintin-{version}-{edition}-unsigned.ipa", "unexpected filename")
-    print(f"Build {version}: verified both editions, shared resources and checksums.")
+    verify_artifacts(root)
 
 
 if __name__ == "__main__":

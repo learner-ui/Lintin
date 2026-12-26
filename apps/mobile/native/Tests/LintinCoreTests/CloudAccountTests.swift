@@ -31,17 +31,21 @@ private actor CloudTestHTTP: CloudHTTPTransport {
 }
 
 final class CloudAccountTests: XCTestCase {
-    func testOfficialEditionIgnoresSettingsAndSelfHostedEditionFailsClosed() throws {
-        let resolve = CloudServerOrigin.resolve
-        XCTAssertEqual(resolve(false, "https://other.example"), CloudAccountSession.productionOrigin)
-        XCTAssertEqual(resolve(true, " HTTPS://POD.Example.org:443/ ")?.absoluteString, "https://pod.example.org")
-        XCTAssertNil(resolve(true, nil))
-        for input in ["", "http://pod.example", "https://example.org:0", "https://a.example/path",
-                      "https://a.example:8443", "https://a.example?x=1", "https://a.example#hash",
-                      "https://user@pod.example", "https://a.example%2Fb", "https://a..example",
-                      "https://127.0.0.1", "https://a.example\\b", "https://lintin.top", "https://www.lintin.top"] {
-            XCTAssertNil(resolve(true, input), input)
-        }
+    func testDefaultSessionUsesOfficialHTTPSOriginAndIsolatesCookies() async throws {
+        let secrets = CloudTestSecrets()
+        try secrets.insert("unrelated-cookie", account: origin.absoluteString)
+        let http = CloudTestHTTP([.init(json: user, cookie: cookie)])
+        let session = CloudAccountSession(secrets: secrets, transport: http,
+                                          playbackStore: InMemoryCloudPlaybackStateStore())
+        XCTAssertEqual(session.origin.absoluteString, "https://lintin.top")
+        _ = try await session.verify(email: "reader@example.test", code: "123456")
+        let requests = await http.requests
+        let request = try XCTUnwrap(requests.first)
+        XCTAssertEqual(request.url?.scheme, "https")
+        XCTAssertEqual(request.url?.host, "lintin.top")
+        XCTAssertNil(request.value(forHTTPHeaderField: "Cookie"))
+        XCTAssertEqual(try secrets.read(account: session.origin.absoluteString), "test-session-only")
+        XCTAssertEqual(try secrets.read(account: origin.absoluteString), "unrelated-cookie")
     }
 
     func testAnotherServerCannotRestoreCredentialsForTheSameUser() async throws {
@@ -49,7 +53,7 @@ final class CloudAccountTests: XCTestCase {
         let first = CloudAccountSession(origin: origin, secrets: secrets,
             transport: CloudTestHTTP([.init(json: user, cookie: cookie)]))
         _ = try await first.verify(email: "reader@example.test", code: "123456")
-        let secondOrigin = try XCTUnwrap(CloudServerOrigin.resolve(selfHosted: true, address: "https://pod.example.org"))
+        let secondOrigin = try XCTUnwrap(URL(string: "https://pod.example.org"))
         let http = CloudTestHTTP([.init(json: user, cookie: cookie)])
         let second = CloudAccountSession(origin: secondOrigin, secrets: secrets, transport: http)
         do {
