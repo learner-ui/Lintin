@@ -747,21 +747,18 @@ def test_catalog_healer_blocks_ssrf_redirects_and_isolates_private_podcasts(
     # 3. Verify hop-by-hop redirect SSRF check in _fetch_public_rss_safely blocks 302 -> internal IP
     # before sending a request to the redirect target.
     requested_hops: list[str] = []
-    orig_client = httpx.Client
 
-    def mock_redirect_client(**kwargs):
-        def handler(req: httpx.Request) -> httpx.Response:
-            requested_hops.append(str(req.url))
-            return httpx.Response(
-                302,
-                headers={"Location": "http://169.254.0.23/latest/meta-data"},
-                request=req,
-            )
-
-        return orig_client(transport=httpx.MockTransport(handler), **kwargs)
+    def handler(req: httpx.Request) -> httpx.Response:
+        requested_hops.append(str(req.url))
+        return httpx.Response(
+            302,
+            headers={"Location": "http://169.254.0.23/latest/meta-data"},
+            request=req,
+        )
 
     with pytest.MonkeyPatch.context() as mp:
-        mp.setattr(httpx, "Client", mock_redirect_client)
+        transport = httpx.MockTransport(handler)
+        mp.setattr(httpx.HTTPTransport, "handle_request", transport.handle_request)
         with pytest.raises(ValueError, match="non-global IP|public"):
             _fetch_public_rss_safely(
                 "https://migrated-public.example/rss.xml",

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import ipaddress
 import json
 import re
 import time
@@ -11,7 +10,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 import httpx
 from dateutil import parser as date_parser
@@ -22,6 +21,11 @@ from podcast_news_lab.feeds.apple import APPLE_LOOKUP_URL, AppleResolution, reso
 from podcast_news_lab.feeds.external import fetch_xiaoyuzhou
 from podcast_news_lab.feeds.rss import canonical_url, fetch_rss, parse_rss_bytes
 from podcast_news_lab.library.feed_preview_service import validate_preview_url
+from podcast_news_lab.network import (
+    ValidatedOutboundURL,
+    open_validated_stream,
+    validate_outbound_url_syntax,
+)
 from podcast_news_lab.schemas import EpisodeRecord, FeedResult, PodcastRecord
 
 APPLE_SEARCH_URL = "https://itunes.apple.com/search"
@@ -147,29 +151,9 @@ _MAX_HEAL_FEED_BYTES = 16_000_000
 
 
 def _validate_public_url_syntax_and_literal(url: str) -> None:
-    parsed = urlsplit(url.strip())
-    host = (parsed.hostname or "").strip().lower()
-    if (
-        parsed.scheme not in {"http", "https"}
-        or not host
-        or parsed.username
-        or parsed.password
-        or parsed.port not in {None, 80, 443}
-        or host == "localhost"
-        or host.endswith((".local", ".internal", ".localhost"))
-    ):
-        raise ValueError("Feed healing requires a public HTTP(S) URL without credentials")
-    try:
-        resolved = ipaddress.ip_address(host)
-    except ValueError:
-        return
-    mapped = (
-        ipaddress.IPv4Address(int(resolved) & 0xFFFFFFFF)
-        if resolved.version == 6 and resolved in ipaddress.ip_network("::ffff:0:0:0/96")
-        else resolved
-    )
-    if not mapped.is_global:
-        raise ValueError("Feed healing rejects non-global IP literals")
+    parsed = validate_outbound_url_syntax(url)
+    if (parsed.hostname or "").rstrip(".").endswith((".local", ".internal")):
+        raise ValueError("Feed healing requires a public HTTP(S) URL")
 
 
 def _fetch_public_rss_safely(
@@ -178,32 +162,30 @@ def _fetch_public_rss_safely(
     requested_count: int,
     apple: AppleResolution | None,
     timeout_seconds: float,
-    url_validator: Callable[[str], None] = validate_preview_url,
+    url_validator: Callable[[str], ValidatedOutboundURL | None] = validate_preview_url,
 ) -> tuple[FeedResult, str]:
     deadline = time.monotonic() + max(timeout_seconds * 1.5, 15.0)
-    url = feed_url
-    with httpx.Client(timeout=timeout_seconds, follow_redirects=False, trust_env=False) as client:
-        for _ in range(6):
-            _validate_public_url_syntax_and_literal(url)
-            url_validator(url)
-            with client.stream(
-                "GET",
-                url,
-                headers={"User-Agent": "podcast-news-lab/0.1 (+personal research)"},
-            ) as response:
-                if response.is_redirect:
-                    url = urljoin(url, response.headers.get("location", ""))
-                    continue
-                response.raise_for_status()
-                data = bytearray()
-                for chunk in response.iter_bytes():
-                    data.extend(chunk)
-                    if len(data) > _MAX_HEAL_FEED_BYTES:
-                        raise ValueError("RSS feed exceeds the 16 MB self-healing limit")
-                    if time.monotonic() > deadline:
-                        raise ValueError("RSS feed self-healing timed out")
-                return parse_rss_bytes(bytes(data), url, requested_count, apple), url
-    raise ValueError("RSS feed redirects too many times")
+
+    def validate(url: str) -> ValidatedOutboundURL | None:
+        _validate_public_url_syntax_and_literal(url)
+        return url_validator(url)
+
+    with open_validated_stream(
+        feed_url,
+        headers={"User-Agent": "podcast-news-lab/0.1 (+personal research)"},
+        timeout=timeout_seconds,
+        max_redirects=5,
+        validator=validate,
+    ) as (response, final_url):
+        response.raise_for_status()
+        data = bytearray()
+        for chunk in response.iter_bytes():
+            data.extend(chunk)
+            if len(data) > _MAX_HEAL_FEED_BYTES:
+                raise ValueError("RSS feed exceeds the 16 MB self-healing limit")
+            if time.monotonic() > deadline:
+                raise ValueError("RSS feed self-healing timed out")
+        return parse_rss_bytes(bytes(data), final_url, requested_count, apple), final_url
 
 
 def _podcast_is_private_or_unshared(connection: Any, podcast_id: int) -> bool:
@@ -238,7 +220,7 @@ class CatalogFeedHealer:
         xiaoyuzhou_fetcher: Callable[..., FeedResult] | None = None,
         apple_resolver: Callable[[str, float], AppleResolution] | None = None,
         http_get: Callable[..., httpx.Response] | None = None,
-        url_validator: Callable[[str], None] | None = None,
+        url_validator: Callable[[str], ValidatedOutboundURL | None] | None = None,
         timeout_seconds: float = 30,
     ) -> None:
         self.database = database

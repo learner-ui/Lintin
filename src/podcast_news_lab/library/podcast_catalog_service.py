@@ -17,6 +17,11 @@ from podcast_news_lab.feeds.external import (
     youtube_browser_payload,
 )
 from podcast_news_lab.jobs.store import ProcessingJobStore
+from podcast_news_lab.network import (
+    OutboundURLRejected,
+    validate_outbound_url,
+    validate_outbound_url_syntax,
+)
 
 
 class PodcastImportBadRequest(ValueError):
@@ -90,11 +95,24 @@ class PodcastCatalogService:
             raise PodcastImportBadRequest(
                 "Use a YouTube, Xiaoyuzhou, Apple Podcasts, or public RSS URL"
             )
+        try:
+            validate_outbound_url_syntax(url)
+        except OutboundURLRejected as exc:
+            raise PodcastImportBadRequest(
+                "Use a public HTTP or HTTPS URL without private or local addresses"
+            ) from exc
         if external_source_kind(url):
             try:
                 validate_external_url(url)
             except ExternalSourceError as exc:
                 raise PodcastImportBadRequest(str(exc)) from exc
+        if youtube is None:
+            try:
+                validate_outbound_url(url)
+            except (OutboundURLRejected, OSError) as exc:
+                raise PodcastImportBadRequest(
+                    "Use a public HTTP or HTTPS URL without private or local addresses"
+                ) from exc
         browser_youtube: list[str] = []
         if youtube is not None:
             try:

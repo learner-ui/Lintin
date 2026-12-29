@@ -24,7 +24,14 @@ from podcast_news_lab.download.integrity import (
     sha256_file,
     validate_existing,
 )
+from podcast_news_lab.feeds.external import youtube_video_id
 from podcast_news_lab.logging import log_event
+from podcast_news_lab.network import (
+    MAX_OUTBOUND_REDIRECTS,
+    OutboundURLRejected,
+    open_validated_stream,
+    validate_outbound_url_syntax,
+)
 
 TRANSIENT_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
 
@@ -255,6 +262,16 @@ class DownloadManager:
         raise RuntimeError(message)
 
     def _download_youtube_audio(self, url: str, part_path: Path) -> None:
+        # RSS also supplies enclosure_type. A video/youtube label alone must
+        # never hand an arbitrary publisher URL to yt-dlp's generic extractor.
+        try:
+            validate_outbound_url_syntax(url)
+        except OutboundURLRejected as exc:
+            raise PermanentDownloadError("Invalid YouTube video URL") from exc
+        video_id = youtube_video_id(url)
+        if not video_id:
+            raise PermanentDownloadError("Invalid YouTube video URL")
+        watch_url = f"https://www.youtube.com/watch?v={video_id}"
         try:
             import yt_dlp
         except ImportError as exc:  # pragma: no cover - dependency guard for partial installs
@@ -278,7 +295,7 @@ class DownloadManager:
             }
             try:
                 with yt_dlp.YoutubeDL(options) as client:
-                    client.extract_info(url, download=True)
+                    client.extract_info(watch_url, download=True)
             except yt_dlp.utils.DownloadError as exc:
                 raise OSError(f"YouTube audio download failed: {exc}") from exc
             candidates = [
@@ -296,30 +313,36 @@ class DownloadManager:
         if existing:
             headers["Range"] = f"bytes={existing}-"
         timeout = httpx.Timeout(self.config.timeout_seconds, connect=30)
-        with (
-            httpx.Client(
-                follow_redirects=self.config.follow_redirects,
+        max_redirects = MAX_OUTBOUND_REDIRECTS if self.config.follow_redirects else 0
+        try:
+            with open_validated_stream(
+                url,
+                headers=headers,
                 timeout=timeout,
-            ) as client,
-            client.stream("GET", url, headers=headers) as response,
-        ):
-            status = response.status_code
-            if status in TRANSIENT_STATUS:
-                raise httpx.HTTPStatusError(
-                    f"transient HTTP {status}",
-                    request=response.request,
-                    response=response,
-                )
-            if 400 <= status < 500:
-                raise PermanentDownloadError(f"permanent HTTP {status} for {url}")
-            response.raise_for_status()
-            append = existing > 0 and status == 206
-            mode = "ab" if append else "wb"
-            if existing and not append:
-                self.logger.info("服务器未接受 Range，从头重下: %s", part_path.name)
-            with part_path.open(mode) as handle:
-                for chunk in response.iter_bytes(chunk_size=1024 * 1024):
-                    if chunk:
-                        handle.write(chunk)
-                handle.flush()
-                os.fsync(handle.fileno())
+                max_redirects=max_redirects,
+            ) as (response, _final_url):
+                status = response.status_code
+                if status in TRANSIENT_STATUS:
+                    raise httpx.HTTPStatusError(
+                        f"transient HTTP {status}",
+                        request=response.request,
+                        response=response,
+                    )
+                if 400 <= status < 500:
+                    raise PermanentDownloadError(f"permanent HTTP {status}")
+                if not response.is_success:
+                    raise httpx.HTTPStatusError(
+                        f"unexpected HTTP {status}", request=response.request, response=response
+                    )
+                append = existing > 0 and status == 206
+                mode = "ab" if append else "wb"
+                if existing and not append:
+                    self.logger.info("服务器未接受 Range，从头重下: %s", part_path.name)
+                with part_path.open(mode) as handle:
+                    for chunk in response.iter_bytes(chunk_size=1024 * 1024):
+                        if chunk:
+                            handle.write(chunk)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+        except OutboundURLRejected as exc:
+            raise PermanentDownloadError("Audio URL requires a public network address") from exc

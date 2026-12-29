@@ -15,7 +15,9 @@ from podcast_news_lab.db import Database
 from podcast_news_lab.download.integrity import AudioIntegrityError
 from podcast_news_lab.library.clip_read_store import ClipReadStore
 from podcast_news_lab.library.clip_stream import (
+    ClipPlayback,
     ClipSourceInvalid,
+    ClipSourceTemporaryError,
     ClipSourceUnavailable,
     StreamedClipMedia,
 )
@@ -222,7 +224,7 @@ class ClipService:
             raise ClipNotFound(str(exc)) from exc
         except ClipSourceInvalid as exc:
             raise ClipBadRequest(str(exc)) from exc
-        except (OSError, subprocess.TimeoutExpired) as exc:
+        except (ClipSourceTemporaryError, OSError, subprocess.TimeoutExpired) as exc:
             raise ClipUnavailable("Audio source could not be checked") from exc
         clip_id = uuid.uuid4().hex
         with self.database.connect() as connection:
@@ -240,7 +242,7 @@ class ClipService:
         assert row is not None
         return without_owner(row)
 
-    def audio_stream(self, clip_id: str) -> Any:
+    def audio_stream(self, clip_id: str) -> ClipPlayback | None:
         """Byte iterator for a reference Clip, or None when it owns a stored file."""
         with self.database.connect() as connection:
             row = connection.execute(
@@ -251,12 +253,17 @@ class ClipService:
         if row["path"] or self.streamed is None:
             return None
         try:
-            self.streamed.source(int(row["episode_id"]))
+            return ClipPlayback(
+                self.streamed.stream(
+                    int(row["episode_id"]), float(row["start_seconds"]), float(row["end_seconds"])
+                )
+            )
         except ClipSourceUnavailable as exc:
             raise ClipNotFound(str(exc)) from exc
-        return self.streamed.stream(
-            int(row["episode_id"]), float(row["start_seconds"]), float(row["end_seconds"])
-        )
+        except ClipSourceInvalid as exc:
+            raise ClipUnprocessable(str(exc)) from exc
+        except (ClipSourceTemporaryError, OSError, subprocess.TimeoutExpired) as exc:
+            raise ClipUnavailable("Audio source is temporarily unavailable") from exc
 
     def list(self, *, limit: int) -> list[dict[str, Any]]:
         return ClipReadStore(self.database).list(limit=limit)

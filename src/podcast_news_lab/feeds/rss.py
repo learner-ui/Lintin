@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import socket
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -14,6 +15,11 @@ from dateutil import parser as date_parser
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential_jitter
 
 from podcast_news_lab.feeds.apple import AppleResolution
+from podcast_news_lab.network import (
+    OutboundURLRejected,
+    open_validated_stream,
+    validate_outbound_url,
+)
 from podcast_news_lab.schemas import EpisodeRecord, FeedResult, PodcastRecord
 
 
@@ -124,8 +130,12 @@ def _enclosure(entry: Any) -> tuple[str, str | None, int | None]:
         links = entry.get("links") or []
         enclosure = next((link for link in links if link.get("rel") == "enclosure"), {})
         url = enclosure.get("href")
-    if not isinstance(url, str) or not url.startswith(("http://", "https://")):
+    if not isinstance(url, str):
         raise ValueError("RSS item has no public HTTP enclosure")
+    try:
+        validate_outbound_url(url, resolve_dns=False)
+    except OutboundURLRejected as exc:
+        raise ValueError("RSS item has no public HTTP enclosure") from exc
     declared: int | None = None
     raw_length = enclosure.get("length")
     if raw_length not in (None, ""):
@@ -305,6 +315,9 @@ def _response_validator(value: str | None, *, maximum_length: int) -> str | None
 
 
 def _transient_fetch_error(error: BaseException) -> bool:
+    # Resolution now happens before HTTPX can wrap a transient resolver failure.
+    if isinstance(error, socket.gaierror):
+        return error.errno == socket.EAI_AGAIN
     # Certificate failures cannot recover through immediate retries. Keep TLS
     # verification enabled and let the caller choose a verified alternate source.
     if "CERTIFICATE_VERIFY_FAILED" in str(error):
@@ -336,8 +349,11 @@ def fetch_rss_conditionally(
         headers["If-None-Match"] = safe_etag
     if safe_last_modified is not None:
         headers["If-Modified-Since"] = safe_last_modified
-    with httpx.Client(follow_redirects=True, timeout=timeout_seconds) as client:
-        response = client.get(feed_url, headers=headers)
+    with open_validated_stream(
+        feed_url,
+        headers=headers,
+        timeout=timeout_seconds,
+    ) as (response, final_url):
         response_etag = _response_validator(response.headers.get("etag"), maximum_length=1024)
         response_last_modified = _response_validator(
             response.headers.get("last-modified"), maximum_length=256
@@ -345,16 +361,17 @@ def fetch_rss_conditionally(
         if response.status_code == 304:
             return RSSFetchResult(
                 feed=None,
-                final_url=str(response.url),
+                final_url=final_url,
                 status_code=304,
                 etag=response_etag or safe_etag,
                 last_modified=response_last_modified or safe_last_modified,
                 not_modified=True,
             )
         response.raise_for_status()
+        content = response.read()
         return RSSFetchResult(
-            feed=parse_rss_bytes(response.content, str(response.url), requested_count, apple),
-            final_url=str(response.url),
+            feed=parse_rss_bytes(content, final_url, requested_count, apple),
+            final_url=final_url,
             status_code=response.status_code,
             etag=response_etag,
             last_modified=response_last_modified,

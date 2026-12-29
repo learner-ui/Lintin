@@ -7,12 +7,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
+import pytest
 import respx
 
 from podcast_news_lab.config import DownloadConfig
 from podcast_news_lab.db import Database
 from podcast_news_lab.download.integrity import sha256_file
-from podcast_news_lab.download.manager import DownloadManager
+from podcast_news_lab.download.manager import DownloadManager, PermanentDownloadError
 from podcast_news_lab.schemas import EpisodeRecord, PodcastRecord
 
 
@@ -37,7 +38,7 @@ def _audio_bytes(tmp_path) -> bytes:
 
 
 @respx.mock
-def test_range_resume_length_warning_and_atomic_replace(tmp_path, caplog) -> None:
+def test_range_resume_length_warning_and_atomic_replace(tmp_path, caplog, public_feed_dns) -> None:
     audio = _audio_bytes(tmp_path)
     url = "https://cdn.example.com/episode.mp3"
     route = respx.get(url)
@@ -102,7 +103,10 @@ def test_range_resume_length_warning_and_atomic_replace(tmp_path, caplog) -> Non
     assert len(route.calls) == 1
 
 
-def test_youtube_download_extracts_real_m4a_and_ignores_sidecar(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize(
+    "url", ["https://www.youtube.com/watch?v=video-1", "https://youtu.be/video-1?token=sensitive"]
+)
+def test_youtube_download_extracts_real_m4a_and_ignores_sidecar(tmp_path, monkeypatch, url) -> None:
     class FakeYoutubeDL:
         def __init__(self, options):
             self.options = options
@@ -156,10 +160,42 @@ def test_youtube_download_extracts_real_m4a_and_ignores_sidecar(tmp_path, monkey
     )
     part_path = manager.audio_dir / "youtube.m4a.part"
 
-    manager._download_youtube_audio(
-        "https://www.youtube.com/watch?v=video-1",
-        part_path,
-    )
+    manager._download_youtube_audio(url, part_path)
 
     assert part_path.exists()
     assert part_path.stat().st_size > 0
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://publisher.example.org/audio.mp3?token=sensitive",
+        "https://user:sensitive@youtube.com/watch?v=video-1",
+        "https://www.youtube.com:8443/watch?v=video-1",
+        "https://www.youtube.com/channel/channel-id",
+        "https://youtu.be/video-1/other",
+    ],
+)
+def test_enclosure_type_cannot_send_arbitrary_urls_to_the_youtube_extractor(
+    tmp_path, monkeypatch, url
+):
+    def unexpected_extractor(*args, **kwargs):
+        pytest.fail("An unsupported URL reached the extractor")
+
+    monkeypatch.setitem(
+        sys.modules,
+        "yt_dlp",
+        SimpleNamespace(
+            YoutubeDL=unexpected_extractor, utils=SimpleNamespace(DownloadError=OSError)
+        ),
+    )
+    manager = DownloadManager(
+        Database(tmp_path / "data" / "db.sqlite3"),
+        tmp_path / "data",
+        DownloadConfig(minimum_free_gib=0),
+        __import__("logging").getLogger("test-youtube"),
+    )
+    with pytest.raises(PermanentDownloadError) as error:
+        manager._download_youtube_audio(url, manager.audio_dir / "invalid.part")
+    assert "sensitive" not in str(error.value)
+    assert not any(manager.audio_dir.iterdir())

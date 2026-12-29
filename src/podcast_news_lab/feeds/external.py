@@ -12,6 +12,11 @@ from urllib.parse import parse_qs, urlsplit
 
 import httpx
 
+from podcast_news_lab.network import (
+    OutboundURLRejected,
+    open_validated_stream,
+    validate_outbound_url_syntax,
+)
 from podcast_news_lab.schemas import EpisodeRecord, FeedResult, PodcastRecord
 
 YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
@@ -63,14 +68,12 @@ def youtube_video_id(value: str | None) -> str | None:
     if parsed.scheme not in {"http", "https"} or host not in YOUTUBE_HOSTS:
         return None
     if host == "youtu.be":
-        candidate = parsed.path.strip("/").split("/", 1)[0]
+        candidate = parsed.path.strip("/")
     elif parsed.path.rstrip("/") == "/watch":
         candidate = parse_qs(parsed.query).get("v", [""])[0].strip()
     else:
         return None
-    if not candidate or not all(
-        character.isalnum() or character in "-_" for character in candidate
-    ):
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", candidate):
         return None
     return candidate
 
@@ -84,11 +87,12 @@ def external_source_kind(value: str) -> str | None:
 
 
 def validate_external_url(value: str) -> str:
-    parsed = urlsplit(value.strip())
+    try:
+        parsed = validate_outbound_url_syntax(value.strip())
+    except OutboundURLRejected as exc:
+        raise ExternalSourceError("Use a public HTTP or HTTPS URL without credentials") from exc
     host = (parsed.hostname or "").lower()
     path = parsed.path.rstrip("/")
-    if parsed.scheme not in {"http", "https"}:
-        raise ExternalSourceError("External source URL must use HTTP or HTTPS")
     if host in YOUTUBE_HOSTS:
         valid = (
             (host == "youtu.be" and youtube_video_id(value) is not None)
@@ -163,6 +167,10 @@ def _xiaoyuzhou_episode(payload: dict[str, Any]) -> EpisodeRecord:
     enclosure_url = str(enclosure.get("url") or source.get("url") or "").strip()
     if not episode_id or not title or not enclosure_url.startswith("https://"):
         raise ExternalSourceError("Xiaoyuzhou episode has no public audio metadata")
+    try:
+        validate_outbound_url_syntax(enclosure_url)
+    except OutboundURLRejected as exc:
+        raise ExternalSourceError("Xiaoyuzhou episode has no public audio metadata") from exc
     if source and str(source.get("mode") or "PUBLIC") != "PUBLIC":
         raise ExternalSourceError("Private Xiaoyuzhou media cannot be imported")
     published = _published(payload.get("pubDate") or payload.get("datePublished"))
@@ -251,16 +259,14 @@ def parse_xiaoyuzhou_html(url: str, content: str, limit: int) -> FeedResult:
 def fetch_xiaoyuzhou(url: str, limit: int, *, timeout_seconds: float = 30) -> FeedResult:
     headers = {"User-Agent": "podcast-news-lab/0.1 (+personal research)"}
     try:
-        response = httpx.get(
-            url,
-            headers=headers,
-            timeout=timeout_seconds,
-            follow_redirects=True,
-        )
-        response.raise_for_status()
-    except httpx.HTTPError as exc:
-        raise ExternalSourceError(f"Xiaoyuzhou page request failed: {exc}") from exc
-    return parse_xiaoyuzhou_html(str(response.url), response.text, limit)
+        with open_validated_stream(url, headers=headers, timeout=timeout_seconds) as (
+            response, final_url,
+        ):
+            response.raise_for_status()
+            response.read()
+            return parse_xiaoyuzhou_html(final_url, response.text, limit)
+    except (OutboundURLRejected, OSError, httpx.HTTPError) as exc:
+        raise ExternalSourceError("Xiaoyuzhou page request failed") from exc
 
 
 YoutubeExtractor = Callable[[str, int], dict[str, Any]]

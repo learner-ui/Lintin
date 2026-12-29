@@ -69,7 +69,7 @@ def test_duration_and_canonical_url() -> None:
 
 
 @respx.mock
-def test_conditional_rss_fetch_returns_validators_with_parsed_feed() -> None:
+def test_conditional_rss_fetch_returns_validators_with_parsed_feed(public_feed_dns) -> None:
     route = respx.get("https://example.com/feed.xml").mock(
         return_value=httpx.Response(
             200,
@@ -97,7 +97,7 @@ def test_conditional_rss_fetch_returns_validators_with_parsed_feed() -> None:
 
 
 @respx.mock
-def test_conditional_rss_fetch_sends_validators_and_accepts_304() -> None:
+def test_conditional_rss_fetch_sends_validators_and_accepts_304(public_feed_dns) -> None:
     route = respx.get("https://example.com/feed.xml").mock(
         return_value=httpx.Response(304)
     )
@@ -122,7 +122,7 @@ def test_conditional_rss_fetch_sends_validators_and_accepts_304() -> None:
 
 
 @respx.mock
-def test_a_caller_can_cap_retries_on_a_feed_that_never_answers() -> None:
+def test_a_caller_can_cap_retries_on_a_feed_that_never_answers(public_feed_dns) -> None:
     # A DNS-poisoned host on the server: the connection never completes.
     route = respx.get("https://blocked.example.com/feed.xml").mock(
         side_effect=httpx.ConnectTimeout("no answer")

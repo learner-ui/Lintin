@@ -101,3 +101,46 @@ def test_playback_range_and_status_survive_redirects(status, range_value, body):
 def test_playback_refuses_malformed_ranges_before_fetching():
     with pytest.raises(AudioRelayError, match="单段"):
         open_audio_relay("https://cdn.example/audio", byte_range="bytes=0-1,4-5")
+
+
+@pytest.mark.parametrize(
+    ("byte_range", "content_range", "length"),
+    [
+        ("bytes=20-23", "bytes 10-13/100", "4"),
+        ("bytes=20-23", "bytes 20-24/100", "5"),
+        ("bytes=20-23", "bytes 20-23/100", "3"),
+        ("bytes=20-23", "bytes 20-23/23", "4"),
+        ("bytes=-4", "bytes 20-23/100", "4"),
+        ("bytes=20-23", "bytes 20-23/100", "4,4"),
+        ("bytes=20-", "bytes 20-23/1073741825", "4"),
+    ],
+)
+def test_relay_rejects_inconsistent_or_oversized_range_responses(byte_range, content_range, length):
+    upstream = httpx.Response(
+        206,
+        headers={"Content-Range": content_range, "Content-Length": length},
+        content=b"abcd",
+    )
+    with pytest.raises(AudioRelayError):
+        open_audio_relay(
+            "https://cdn.example/audio", validate=_public_only,
+            transport=httpx.MockTransport(lambda _: upstream), byte_range=byte_range,
+        )
+    assert upstream.is_closed
+
+
+def test_relay_masks_upstream_timeouts_and_preserves_head_responses():
+    def source(request):
+        if request.method == "HEAD":
+            return httpx.Response(200, headers={"content-length": "1024"})
+        raise httpx.ReadTimeout("private query")
+
+    transport = httpx.MockTransport(source)
+    url = "https://cdn.example/audio"
+    with pytest.raises(AudioRelayError) as failure:
+        open_audio_relay(url, validate=_public_only, transport=transport)
+    assert "private query" not in str(failure.value)
+    chunks, headers, status = open_audio_relay(
+        url, validate=_public_only, transport=transport, method="HEAD"
+    )
+    assert status == 200 and headers["Content-Length"] == "1024" and not list(chunks)

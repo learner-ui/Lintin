@@ -117,6 +117,7 @@ def install_library(
             StreamedClipMedia(
                 artifact_loader=episodes.persistence.artifact,
                 episode_loader=episodes.persistence.episode_row,
+                data_root=data_root,
             )
             if hosted
             else None
