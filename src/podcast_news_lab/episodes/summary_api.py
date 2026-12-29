@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
+from podcast_news_lab.accounts.api import hosted_admin_dependency
 from podcast_news_lab.api.schemas import SummaryPreviewRequest
 from podcast_news_lab.episodes.summary_service import (
     EpisodeSummaryConflict,
@@ -18,8 +19,11 @@ def create_episode_summary_router(
     provider_error_detail,
 ) -> APIRouter:
     router = APIRouter()
+    admin_only = [
+        Depends(hosted_admin_dependency(detail="重新生成与复核 AI 结果只有管理员可以操作。"))
+    ]
 
-    @router.post("/api/episodes/{episode_id}/summary-preview")
+    @router.post("/api/episodes/{episode_id:int}/summary-preview", dependencies=admin_only)
     def preview_episode_summary(
         episode_id: int,
         request: SummaryPreviewRequest,

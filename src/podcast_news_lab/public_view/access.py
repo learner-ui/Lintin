@@ -31,13 +31,13 @@ _EXACT_PATHS = frozenset(
 # by prefix so ``?q=`` stays out of the allowlist decision itself.
 _PREFIX_PATHS = ("/api/public/search",)
 _PARAMETERIZED = (
-    re.compile(r"/api/public/episodes/(\d+)(?:/related|/metadata|/translations)?"),
-    re.compile(r"/api/public/podcasts/(\d+)(?:/episodes)?"),
+    re.compile(r"/api/public/episodes/([0-9]+)(?:/related|/metadata|/translations)?"),
+    re.compile(r"/api/public/podcasts/([0-9]+)(?:/episodes)?"),
     re.compile(r"/api/discovery/collections/([A-Za-z0-9_-]+)"),
-    re.compile(r"/api/discovery/podcasts/(\d+)/episodes"),
+    re.compile(r"/api/discovery/podcasts/([0-9]+)/episodes"),
     # Visible publisher audio, including same-origin Range playback (?stream=1)
     # for iOS gain control. Explicit offline downloads (?relay=1) stay member-only.
-    re.compile(r"/api/episodes/(\d+)/audio"),
+    re.compile(r"/api/episodes/([0-9]+)/audio"),
 )
 
 

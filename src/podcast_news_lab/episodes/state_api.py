@@ -27,18 +27,18 @@ class PlaybackAdvance(BaseModel):
 def create_episode_state_router(service: EpisodeStateService) -> APIRouter:
     router = APIRouter()
 
-    @router.get("/api/episodes/{episode_id}/state")
+    @router.get("/api/episodes/{episode_id:int}/state")
     def get_state(episode_id: int) -> dict[str, object]:
         return service.get(episode_id)
 
-    @router.post("/api/episodes/{episode_id}/playback/start")
+    @router.post("/api/episodes/{episode_id:int}/playback/start")
     def start_playback(episode_id: int, request: PlaybackStart) -> dict[str, object]:
         try:
             return service.start(episode_id, **request.model_dump())
         except PlaybackConflict as error:
             raise HTTPException(status_code=409, detail="播放账号已改变，请刷新页面。") from error
 
-    @router.post("/api/episodes/{episode_id}/playback/advance")
+    @router.post("/api/episodes/{episode_id:int}/playback/advance")
     def advance_playback(episode_id: int, request: PlaybackAdvance) -> dict[str, object]:
         try:
             return service.advance(episode_id, **request.model_dump())
@@ -47,7 +47,7 @@ def create_episode_state_router(service: EpisodeStateService) -> APIRouter:
                 status_code=409, detail={"code": "playback_conflict", "state": error.state}
             ) from error
 
-    @router.put("/api/episodes/{episode_id}/state")
+    @router.put("/api/episodes/{episode_id:int}/state")
     def update_state(episode_id: int, update: StateUpdate) -> dict[str, object]:
         try:
             return service.update(

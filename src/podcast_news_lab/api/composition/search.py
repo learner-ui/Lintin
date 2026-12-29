@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from typing import Any
 
 from fastapi import FastAPI
 
@@ -68,6 +69,7 @@ def install_search(
     credits: CreditsService | None = None,
     episode_locked: Callable[[int], bool] | None = None,
     hosted: bool = False,
+    episode_dependencies: Sequence[Any] = (),
 ) -> None:
     search_store = SQLiteSearchStore(database)
     search_pipeline = HybridRetrievalPipeline(
@@ -117,4 +119,7 @@ def install_search(
         ),
     )
     app.include_router(create_ask_router(BilledAskService(ask_service, credits, episode_locked)))
-    app.include_router(create_chat_history_router(EpisodeChatHistoryStore(database)))
+    app.include_router(
+        create_chat_history_router(EpisodeChatHistoryStore(database)),
+        dependencies=list(episode_dependencies),
+    )

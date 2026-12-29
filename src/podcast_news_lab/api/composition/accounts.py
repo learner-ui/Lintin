@@ -26,6 +26,7 @@ from podcast_news_lab.accounts.admin_service import AdminUserService
 from podcast_news_lab.accounts.admin_store import AdminUserStore
 from podcast_news_lab.accounts.api import (
     EpisodeAccessGate,
+    EpisodeUnlockRequiredError,
     EpisodeVisibilityGate,
     ProviderSettingsAdminGate,
 )
@@ -102,7 +103,14 @@ def install_accounts(
             return JSONResponse({"detail": "登录参数不正确，请检查后重试。"}, status_code=422)
         return await request_validation_exception_handler(request, error)
 
+    async def unlock_required_error(request, error: EpisodeUnlockRequiredError):
+        return JSONResponse(
+            {"detail": str(error.detail), "unlock_required": True},
+            status_code=error.status_code,
+        )
+
     app.add_exception_handler(RequestValidationError, safe_validation_error)
+    app.add_exception_handler(EpisodeUnlockRequiredError, unlock_required_error)
     # Added first so they run inside RequireSession, which sets the acting user; the
     # visibility gate runs before the access gate, so a private episode stays a 404.
     if episode_locked is not None:
@@ -119,8 +127,16 @@ def install_credits(
     store: CreditsStore,
     service: CreditsService,
     episode_processed: Callable[[int], bool | None],
+    episode_dependencies: tuple[object, ...] = (),
 ) -> None:
-    app.include_router(create_credits_router(store, service, episode_processed=episode_processed))
+    app.include_router(
+        create_credits_router(
+            store,
+            service,
+            episode_processed=episode_processed,
+            episode_dependencies=episode_dependencies,
+        )
+    )
 
 
 def locked_episode_check(

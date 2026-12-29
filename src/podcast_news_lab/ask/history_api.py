@@ -26,11 +26,11 @@ class ChatSnapshot(BaseModel):
 def create_chat_history_router(store: EpisodeChatHistoryStore) -> APIRouter:
     router = APIRouter()
 
-    @router.get("/api/episodes/{episode_id}/chat-history")
+    @router.get("/api/episodes/{episode_id:int}/chat-history")
     def history(episode_id: int):
         return store.read(episode_id)
 
-    @router.put("/api/episodes/{episode_id}/chat-history")
+    @router.put("/api/episodes/{episode_id:int}/chat-history")
     def save(episode_id: int, snapshot: ChatSnapshot):
         messages = [message.model_dump(exclude_none=True) for message in snapshot.messages]
         for message in messages:

@@ -69,13 +69,13 @@ def create_admin_users_router(service: AdminUserService) -> APIRouter:
             page_size=page_size,
         )
 
-    @router.get("/api/admin/users/{user_id}", response_model=AdminUserDetail)
+    @router.get("/api/admin/users/{user_id:int}", response_model=AdminUserDetail)
     def detail(user_id: int, request: Request, response: Response):
         admin = require_admin(request)
         response.headers["Cache-Control"] = "no-store"
         return call(service.detail, admin.id, user_id)
 
-    @router.post("/api/admin/users/{user_id}/actions", response_model=AdminActionResult)
+    @router.post("/api/admin/users/{user_id:int}/actions", response_model=AdminActionResult)
     def action(user_id: int, body: AdminActionBody, request: Request, response: Response):
         admin = require_admin(request)
         response.headers["Cache-Control"] = "no-store"
@@ -93,7 +93,7 @@ def create_admin_users_router(service: AdminUserService) -> APIRouter:
         call(service.legacy_disable, require_admin(request).id, body.email)
         return {"disabled": True}
 
-    @router.post("/api/admin/users/{user_id}/credits")
+    @router.post("/api/admin/users/{user_id:int}/credits")
     def credits(user_id: int, body: LegacyBalanceBody, request: Request):
         return call(
             service.legacy_credits, require_admin(request).id, user_id, body.balance, body.reason

@@ -88,7 +88,7 @@ def create_discovery_router(database: Database) -> APIRouter:
             )
         return [as_payload(item) for item in languages.filter(results, language)]
 
-    @router.get("/podcasts/{podcast_id}/episodes")
+    @router.get("/podcasts/{podcast_id:int}/episodes")
     def podcast_episodes(
         podcast_id: int,
         limit: int = Query(default=100, ge=1, le=500),

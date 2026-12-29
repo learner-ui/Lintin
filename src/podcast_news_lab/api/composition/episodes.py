@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from fastapi import FastAPI
 
@@ -103,6 +105,8 @@ def install_episodes(
     access_gate=None,
     # Hosted only: per-use AI features are charged (ADR 0001 §7).
     ai_feature_credits: CreditsService | None = None,
+    episode_dependencies: Sequence[Any] = (),
+    unlocked_dependencies: Sequence[Any] = (),
 ) -> EpisodeComposition:
     episode_persistence = EpisodePersistence(database, data_root)
     persistence = EpisodePersistenceCompatibility(episode_persistence)
@@ -140,7 +144,12 @@ def install_episodes(
         corrected_file_exists=persistence.corrected_file_exists,
         now=now_iso,
     )
-    app.include_router(create_episode_list_router(episode_list_service))
+    app.include_router(
+        create_episode_list_router(
+            episode_list_service,
+            episode_dependencies=episode_dependencies,
+        )
+    )
 
     detail_service = EpisodeDetailService(
         database,
@@ -169,7 +178,13 @@ def install_episodes(
         access_gate=access_gate,
         data_root=data_root,
     )
-    app.include_router(create_episode_detail_router(detail_service))
+    app.include_router(
+        create_episode_detail_router(
+            detail_service,
+            episode_dependencies=episode_dependencies,
+            unlocked_dependencies=unlocked_dependencies,
+        )
+    )
 
     knowledge_service = EpisodeKnowledgeService(
         database,
@@ -282,6 +297,8 @@ def install_episodes(
         run_ai=ai.compatibility.run,
         provider_profile=ai.compatibility.profile,
     )
+    ep_deps = list(episode_dependencies)
+    ep_unlocked_deps = [*ep_deps, *unlocked_dependencies]
     app.include_router(
         create_episode_translation_router(
             translation_service
@@ -292,23 +309,35 @@ def install_episodes(
                 meter=AIFeatureMeter(ai_feature_credits, feature="translation", title="单集翻译"),
             ),
             provider_error_detail=ai_provider_error_detail,
+        ),
+        dependencies=ep_unlocked_deps,
+    )
+    app.include_router(
+        create_episode_media_router(
+            media_service,
+            episode_dependencies=episode_dependencies,
+            unlocked_dependencies=unlocked_dependencies,
         )
     )
-    app.include_router(create_episode_media_router(media_service))
-    app.include_router(create_episode_state_router(state_service))
+    app.include_router(create_episode_state_router(state_service), dependencies=ep_deps)
     app.include_router(create_playback_diagnostics_router(PlaybackDiagnostics()))
     app.include_router(
         create_episode_ai_router(
             episode_ai_service,
             provider_error_detail=ai_provider_error_detail,
-        )
+        ),
+        dependencies=ep_deps,
     )
     app.include_router(
         create_episode_summary_router(
             summary_service,
             provider_error_detail=ai_provider_error_detail,
-        )
+        ),
+        dependencies=ep_deps,
     )
-    app.include_router(create_episode_processing_router(processing_service))
-    app.include_router(create_episode_ai_processing_router(processing_service))
+    app.include_router(create_episode_processing_router(processing_service), dependencies=ep_deps)
+    app.include_router(
+        create_episode_ai_processing_router(processing_service),
+        dependencies=ep_unlocked_deps,
+    )
     return EpisodeComposition(persistence=persistence, detail_service=detail_service)

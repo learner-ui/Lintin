@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +64,8 @@ def install_library(
     hosted: bool = False,
     # Hosted only: AI clip ranges and clip summaries cost 1 credit each (ADR 0001 §7).
     ai_feature_credits: CreditsService | None = None,
+    episode_dependencies: Sequence[Any] = (),
+    unlocked_dependencies: Sequence[Any] = (),
 ) -> None:
     app.include_router(
         create_catalog_history_router(CatalogHistoryService(CatalogHistoryStore(database)))
@@ -96,7 +98,9 @@ def install_library(
         ),
         corrected_file_exists=episodes.persistence.corrected_file_exists,
     )
-    app.include_router(create_list_router(list_service))
+    app.include_router(
+        create_list_router(list_service, episode_dependencies=episode_dependencies)
+    )
     app.include_router(
         create_list_share_router(ListShareService(ListShareStore(database), list_service))
     )
@@ -143,7 +147,8 @@ def install_library(
                 method="plan",
                 meter=AIFeatureMeter(ai_feature_credits, feature="clip_range", title="AI 选段"),
             )
-        )
+        ),
+        dependencies=[*episode_dependencies, *unlocked_dependencies],
     )
     app.include_router(
         create_clip_router(clip_service, ClipCreationService(clip_service, summaries))

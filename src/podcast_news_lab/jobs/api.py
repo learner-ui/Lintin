@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -13,8 +14,13 @@ from podcast_news_lab.jobs.query_service import (
 )
 
 
-def create_jobs_router(service: JobQueryService) -> APIRouter:
+def create_jobs_router(
+    service: JobQueryService,
+    *,
+    episode_dependencies: Sequence[Any] = (),
+) -> APIRouter:
     router = APIRouter()
+    ep_deps = list(episode_dependencies)
 
     @router.get("/api/jobs")
     def list_jobs(limit: int = Query(default=50, ge=1, le=200)) -> list[dict[str, Any]]:
@@ -27,7 +33,7 @@ def create_jobs_router(service: JobQueryService) -> APIRouter:
         except JobNotFoundError as exc:
             raise HTTPException(404, "Processing job not found") from exc
 
-    @router.get("/api/episodes/{episode_id}/processing")
+    @router.get("/api/episodes/{episode_id:int}/processing", dependencies=ep_deps)
     def episode_processing(episode_id: int) -> dict[str, Any] | None:
         try:
             return service.episode_processing(episode_id)

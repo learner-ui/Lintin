@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 
-from podcast_news_lab.accounts.api import viewer_is_member
+from podcast_news_lab.accounts.api import hosted_admin_dependency, viewer_is_member
 from podcast_news_lab.ai.errors import (
     AIProviderConflict,
     AIProviderNotFound,
@@ -44,13 +44,16 @@ def create_ai_provider_router(
     runs: AIRunService,
 ) -> APIRouter:
     router = APIRouter()
+    admin_only = [
+        Depends(hosted_admin_dependency(detail="模型与语音识别配置只有管理员可以修改。"))
+    ]
 
     @router.get("/api/ai/settings")
     def get_ai_settings(request: Request) -> dict[str, object]:
         settings = providers.settings(cached_presence=True)
         return _member_view(settings) if viewer_is_member(request) else settings
 
-    @router.put("/api/ai/settings")
+    @router.put("/api/ai/settings", dependencies=admin_only)
     def update_ai_settings(request: AISettingsUpdate) -> dict[str, object]:
         try:
             return providers.update_active(request)
@@ -62,14 +65,14 @@ def create_ai_provider_router(
         profiles = providers.list_profiles(cached_presence=True)
         return [_member_view(item) for item in profiles] if viewer_is_member(request) else profiles
 
-    @router.post("/api/ai/providers")
+    @router.post("/api/ai/providers", dependencies=admin_only)
     def create_ai_provider(request: AIProviderCreate) -> dict[str, object]:
         try:
             return providers.create(request)
         except Exception as exc:
             raise_ai_http_error(exc)
 
-    @router.put("/api/ai/providers/{provider_id}")
+    @router.put("/api/ai/providers/{provider_id:int}", dependencies=admin_only)
     def update_ai_provider(
         provider_id: int,
         request: AISettingsUpdate,
@@ -79,14 +82,14 @@ def create_ai_provider_router(
         except Exception as exc:
             raise_ai_http_error(exc)
 
-    @router.post("/api/ai/providers/{provider_id}/activate")
+    @router.post("/api/ai/providers/{provider_id:int}/activate", dependencies=admin_only)
     def activate_ai_provider(provider_id: int) -> dict[str, object]:
         try:
             return providers.activate(provider_id)
         except Exception as exc:
             raise_ai_http_error(exc)
 
-    @router.post("/api/ai/models")
+    @router.post("/api/ai/models", dependencies=admin_only)
     def list_ai_models(provider_id: int | None = None) -> dict[str, object]:
         try:
             return providers.list_models(provider_id)
@@ -95,7 +98,7 @@ def create_ai_provider_router(
         except Exception as exc:
             raise HTTPException(502, f"Could not read provider models: {exc}") from exc
 
-    @router.post("/api/ai/models/preview")
+    @router.post("/api/ai/models/preview", dependencies=admin_only)
     def preview_ai_models(request: AIModelListDraft) -> dict[str, object]:
         try:
             return providers.preview_models(**request.model_dump())
@@ -104,7 +107,7 @@ def create_ai_provider_router(
         except Exception as exc:
             raise HTTPException(502, "无法拉取模型，请检查地址、密钥或手动填写模型") from exc
 
-    @router.delete("/api/ai/providers/{provider_id}")
+    @router.delete("/api/ai/providers/{provider_id:int}", dependencies=admin_only)
     def delete_ai_provider(provider_id: int) -> dict[str, bool]:
         try:
             providers.delete(provider_id)
@@ -112,7 +115,7 @@ def create_ai_provider_router(
             raise_ai_http_error(exc)
         return {"deleted": True}
 
-    @router.post("/api/ai/test")
+    @router.post("/api/ai/test", dependencies=admin_only)
     def test_ai_provider(provider_id: int | None = None) -> dict[str, object]:
         resolved_provider_id: int | None = None
         try:

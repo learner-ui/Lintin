@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
+from podcast_news_lab.accounts.api import hosted_admin_dependency
 from podcast_news_lab.api.schemas import AIEpisodeRequest
 from podcast_news_lab.episodes.ai_service import EpisodeAIService
 from podcast_news_lab.episodes.cleanup_service import EpisodeCleanupConflict
@@ -18,8 +19,11 @@ def create_episode_ai_router(
     provider_error_detail,
 ) -> APIRouter:
     router = APIRouter()
+    admin_only = [
+        Depends(hosted_admin_dependency(detail="重新生成与复核 AI 结果只有管理员可以操作。"))
+    ]
 
-    @router.post("/api/episodes/{episode_id}/ai")
+    @router.post("/api/episodes/{episode_id:int}/ai", dependencies=admin_only)
     def generate_episode_ai(
         episode_id: int,
         request: AIEpisodeRequest,

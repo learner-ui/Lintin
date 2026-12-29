@@ -36,7 +36,7 @@ def create_highlight_router(service: HighlightService) -> APIRouter:
     def list_highlights(limit: int = Query(default=100, ge=1, le=500)) -> list[dict[str, Any]]:
         return service.list(limit=limit)
 
-    @router.delete("/api/highlights/{highlight_id}")
+    @router.delete("/api/highlights/{highlight_id:int}")
     def delete_highlight(highlight_id: int) -> dict[str, Any]:
         try:
             return service.delete(highlight_id)
