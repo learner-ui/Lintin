@@ -24,11 +24,13 @@ from podcast_news_lab.download.integrity import (
     sha256_file,
     validate_existing,
 )
+from podcast_news_lab.feeds.external import youtube_video_id
 from podcast_news_lab.logging import log_event
 from podcast_news_lab.network import (
     MAX_OUTBOUND_REDIRECTS,
     OutboundURLRejected,
     open_validated_stream,
+    validate_outbound_url_syntax,
 )
 
 TRANSIENT_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
@@ -260,6 +262,16 @@ class DownloadManager:
         raise RuntimeError(message)
 
     def _download_youtube_audio(self, url: str, part_path: Path) -> None:
+        # RSS also supplies enclosure_type. A video/youtube label alone must
+        # never hand an arbitrary publisher URL to yt-dlp's generic extractor.
+        try:
+            validate_outbound_url_syntax(url)
+        except OutboundURLRejected as exc:
+            raise PermanentDownloadError("Invalid YouTube video URL") from exc
+        video_id = youtube_video_id(url)
+        if not video_id:
+            raise PermanentDownloadError("Invalid YouTube video URL")
+        watch_url = f"https://www.youtube.com/watch?v={video_id}"
         try:
             import yt_dlp
         except ImportError as exc:  # pragma: no cover - dependency guard for partial installs
@@ -283,7 +295,7 @@ class DownloadManager:
             }
             try:
                 with yt_dlp.YoutubeDL(options) as client:
-                    client.extract_info(url, download=True)
+                    client.extract_info(watch_url, download=True)
             except yt_dlp.utils.DownloadError as exc:
                 raise OSError(f"YouTube audio download failed: {exc}") from exc
             candidates = [

@@ -68,14 +68,12 @@ def youtube_video_id(value: str | None) -> str | None:
     if parsed.scheme not in {"http", "https"} or host not in YOUTUBE_HOSTS:
         return None
     if host == "youtu.be":
-        candidate = parsed.path.strip("/").split("/", 1)[0]
+        candidate = parsed.path.strip("/")
     elif parsed.path.rstrip("/") == "/watch":
         candidate = parse_qs(parsed.query).get("v", [""])[0].strip()
     else:
         return None
-    if not candidate or not all(
-        character.isalnum() or character in "-_" for character in candidate
-    ):
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", candidate):
         return None
     return candidate
 
