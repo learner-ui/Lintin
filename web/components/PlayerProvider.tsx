@@ -255,8 +255,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     return openTranscript(episode);
   }, [current, currentTime, openTranscript]);
 
+  const clockStore = useMemo(() => createPlayerClockStore(0), []);
+
   usePlayerHotkeys({
-    router, current, currentTime, drawer, expanded, hotkeysOpen,
+    router, current, getCurrentTime: clockStore.getTime, drawer, expanded, hotkeysOpen,
     settingsMounted: settingsPresence !== "unmounted",
     closeDrawer, closeHotkeys, collapseExpandedPlayer, openHotkeys, seek, setRate, togglePlay,
   });
@@ -266,7 +268,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (clipAudioRef.current) clipAudioRef.current.playbackRate = rate;
   }, [clipAudioRef, rate]);
 
-  const clockStore = useMemo(() => createPlayerClockStore(0), []);
   const latestHandlersRef = useRef({ openTranscript, reportMediaPlaying });
   useEffect(() => {
     clockStore.setTime(currentTime);
@@ -435,6 +436,11 @@ export function usePlayerControl(): PlayerControlContextValue {
   const fallback = use(PlayerContext);
   if (!fallback) throw new Error("usePlayerControl must be used inside PlayerProvider");
   return fallback;
+}
+
+export function usePlayerCurrentTimeGetter(): () => number {
+  const clockStore = useContext(PlayerClockStoreContext);
+  return useCallback(() => clockStore?.getTime() ?? 0, [clockStore]);
 }
 
 export function useEpisodeLivePlayback(episodeId: number): { position: number; duration: number } | undefined {

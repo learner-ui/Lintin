@@ -1,15 +1,15 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { usePlayer } from "../../components/PlayerProvider";
+import { useEpisodeLivePlayback, usePlayerControl } from "../../components/PlayerProvider";
 import { OfflineEpisodeScreen } from "./offline-episode-screen";
 import { browserOffline, browserOfflineAudio } from "./browser-offline-store";
 
 export function BrowserOfflineEpisode({ id }: { id: number }) {
-  const player = usePlayer(), router = useRouter();
+  const player = usePlayerControl(), livePlayback = useEpisodeLivePlayback(id), router = useRouter();
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), [id]);
-  return <OfflineEpisodeScreen key={id} id={id} port={browserOffline} currentTime={player.current?.id === id ? player.currentTime : 0}
+  return <OfflineEpisodeScreen key={id} id={id} port={browserOffline} currentTime={livePlayback?.position ?? 0}
     playing={player.current?.id === id && player.playing} pause={player.togglePlay}
     play={async (copy, seconds) => {
       pending.current?.abort();

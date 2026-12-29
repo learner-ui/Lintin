@@ -178,3 +178,52 @@ test("keeps PlayerControlContext isolated from 4Hz currentTime ticks and lazy-lo
   assert.match(workspaceContent, /<Suspense fallback=\{null\}><PodcastMindmap/);
   assert.doesNotMatch(workspaceContent, /next\/dynamic/);
 });
+
+test("decouples episode workspace, offline screen, projection, and hotkeys from 4Hz currentTime ticks", async () => {
+  const [
+    provider,
+    hotkeys,
+    workspace,
+    playerHandoff,
+    sidePanels,
+    header,
+    projection,
+    navigationState,
+    offlineEpisode,
+  ] = await Promise.all([
+    readFile(new URL("../components/PlayerProvider.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../features/player/use-player-hotkeys.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/dashboard/episodes/[id]/workspace.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/dashboard/episodes/[id]/use-episode-player-handoff.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/dashboard/episodes/[id]/episode-workspace-side-panels.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/dashboard/episodes/[id]/episode-workspace-header.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/dashboard/episodes/[id]/use-episode-workspace-projection.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/dashboard/episodes/[id]/use-workspace-navigation-state.ts", import.meta.url), "utf8"),
+    readFile(new URL("../features/offline/browser-offline-episode.tsx", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(workspace, /usePlayerControl\(\)/);
+  assert.doesNotMatch(workspace, /\busePlayer\(\)/);
+  assert.match(playerHandoff, /usePlayerControl\(\)/);
+  assert.doesNotMatch(playerHandoff, /\busePlayer\(\)/);
+  assert.match(sidePanels, /usePlayerControl\(\)/);
+  assert.doesNotMatch(sidePanels, /\busePlayer\(\)/);
+  assert.match(offlineEpisode, /usePlayerControl\(\)/);
+  assert.doesNotMatch(offlineEpisode, /\busePlayer\(\)/);
+
+  assert.match(provider, /usePlayerHotkeys\(\{[\s\S]*?getCurrentTime:\s*clockStore\.getTime/);
+  const hotkeysEffectDeps = hotkeys.match(/useEffect\(\(\) => \{[\s\S]*?\n {2}\}, \[([^\]]+)\]\);/);
+  assert.ok(hotkeysEffectDeps, "usePlayerHotkeys must register listeners inside useEffect");
+  assert.doesNotMatch(hotkeysEffectDeps[1], /\bcurrentTime\b/);
+  assert.match(hotkeysEffectDeps[1], /\bgetCurrentTime\b/);
+
+  const projectionMemoDeps = projection.match(/return useMemo\(\(\) => \{[\s\S]*?\n {2}\}, \[([^\]]+)\]\);/);
+  assert.ok(projectionMemoDeps, "useEpisodeWorkspaceProjection must memoize workspace projections");
+  assert.doesNotMatch(projectionMemoDeps[1], /\bactiveTime\b/);
+  assert.doesNotMatch(projectionMemoDeps[1], /\bplayerCurrentTime\b/);
+
+  assert.match(header, /useEpisodeLivePlayback\(/);
+  assert.match(sidePanels, /useEpisodeLivePlayback\(episodeId\)/);
+  assert.match(navigationState, /getActiveTime\?: \(\) => number/);
+  assert.match(navigationState, /getActiveTime \? getActiveTime\(\) : initialActiveTime/);
+});

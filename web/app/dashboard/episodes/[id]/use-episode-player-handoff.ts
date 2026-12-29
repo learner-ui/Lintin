@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  usePlayer,
+  usePlayerControl,
+  usePlayerCurrentTimeGetter,
   type PlayerEpisode,
 } from "../../../../components/PlayerProvider";
 import type { EpisodeDetail, WorkspaceMode, WorkspaceTab } from "./episode-types";
@@ -10,7 +11,8 @@ import { asPlayerEpisode } from "./episode-workspace-side-panels";
 import { WORKSPACE_DESKTOP_MEDIA_QUERY } from "../../../../features/workspace/workspace-layout-preference";
 
 type EpisodePlaybackClock = {
-  activeTime: number;
+  fallbackTime: number;
+  getActiveTime: () => number;
   setFallbackTime: (seconds: number) => void;
 };
 
@@ -28,11 +30,23 @@ type UseEpisodePlayerHandoffOptions = {
 };
 
 export function useEpisodePlaybackClock(episodeId: number): EpisodePlaybackClock {
-  const player = usePlayer();
+  const player = usePlayerControl();
+  const getCurrentTime = usePlayerCurrentTimeGetter();
   const [fallbackTime, setFallbackTime] = useState(0);
+  const fallbackTimeRef = useRef(fallbackTime);
+  const isCurrentEpisode = player.current?.id === episodeId;
+  const isCurrentEpisodeRef = useRef(isCurrentEpisode);
+  useEffect(() => {
+    fallbackTimeRef.current = fallbackTime;
+    isCurrentEpisodeRef.current = isCurrentEpisode;
+  }, [fallbackTime, isCurrentEpisode]);
+  const getActiveTime = useCallback(
+    () => (isCurrentEpisodeRef.current ? getCurrentTime() : fallbackTimeRef.current),
+    [getCurrentTime],
+  );
   return {
-    activeTime:
-      player.current?.id === episodeId ? player.currentTime : fallbackTime,
+    fallbackTime,
+    getActiveTime,
     setFallbackTime,
   };
 }
@@ -46,8 +60,8 @@ export function useEpisodePlayerHandoff({
   selectWorkspaceMode,
   selectWorkspaceTab,
 }: UseEpisodePlayerHandoffOptions) {
-  const player = usePlayer();
-  const { activeTime, setFallbackTime } = playbackClock;
+  const player = usePlayerControl();
+  const { setFallbackTime } = playbackClock;
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -122,7 +136,6 @@ export function useEpisodePlayerHandoff({
   );
 
   return {
-    activeTime,
     locateTranscript,
     openPlayerTranscript,
     seek,

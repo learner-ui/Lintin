@@ -108,10 +108,16 @@ function MobilePlayerHotkeys({
     toggleMobileEpisodePlayback(episode, playback);
   }, [episode, playback]);
 
+  const effectivePositionRef = useRef(effectivePosition);
+  useEffect(() => {
+    effectivePositionRef.current = effectivePosition;
+  }, [effectivePosition]);
+  const getCurrentTime = useCallback(() => effectivePositionRef.current, []);
+
   usePlayerHotkeys({
     router,
     current,
-    currentTime: effectivePosition,
+    getCurrentTime,
     ...overlays,
     settingsMounted: overlays.settingsPresence !== 'unmounted',
     seek,

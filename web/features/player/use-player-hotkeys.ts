@@ -5,7 +5,7 @@ import { isHotkeyEditingTarget, matchPlayerHotkey, TRANSCRIPT_SYNC_HOTKEY_EVENT 
 type PlayerHotkeysOptions = {
   router: { push: (href: string, options: { scroll: false }) => void };
   current: PlayerEpisode | null;
-  currentTime: number;
+  getCurrentTime: () => number;
   drawer: "queue" | null;
   expanded: boolean;
   hotkeysOpen: boolean;
@@ -22,7 +22,7 @@ type PlayerHotkeysOptions = {
 export function usePlayerHotkeys({
   router,
   current,
-  currentTime,
+  getCurrentTime,
   drawer,
   expanded,
   hotkeysOpen,
@@ -78,6 +78,7 @@ export function usePlayerHotkeys({
       }
       if (!action && !accidentalActivation) return;
       event.preventDefault();
+      const currentTime = getCurrentTime();
       if (action === "play") togglePlay();
       if (action === "back") seek(currentTime - 10);
       if (action === "forward") seek(currentTime + 10);
@@ -93,5 +94,5 @@ export function usePlayerHotkeys({
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointerdown", onPointerDown, true);
     };
-  }, [closeDrawer, closeHotkeys, collapseExpandedPlayer, current, currentTime, drawer, expanded, hotkeysOpen, openHotkeys, router, seek, setRate, settingsMounted, togglePlay]);
+  }, [closeDrawer, closeHotkeys, collapseExpandedPlayer, current, drawer, expanded, getCurrentTime, hotkeysOpen, openHotkeys, router, seek, setRate, settingsMounted, togglePlay]);
 }
