@@ -443,6 +443,12 @@ test('Bug 2: shownotes structure & descriptionHtml pipeline preserves Episode 12
   const collapsedTimeline = '<p>主播 | 刘飞 潇磊 本期聊聊星巴克。 —— 时间轴： 03:30 第一回：寒门立志闯江湖 09:21 舒尔茨的职业生涯转折 15:47 第二回：意式浓缩惊四座</p>';
   const renderedTimeline = structureShownotesHtml(collapsedTimeline);
   assert.match(renderedTimeline, /03:30 第一回[\s\S]*<br>[\s\S]*09:21 舒尔茨[\s\S]*<br>[\s\S]*15:47 第二回/);
+
+  // 4. Literal Private Use Area sentinel text stays plain text and never duplicates anchors:
+  const sentinelInput = '<p>Intro. * First \uE000T0\uE001 marker. * Second <a href="https://example.com">link</a></p>';
+  const renderedSentinel = structureShownotesHtml(sentinelInput);
+  assert.equal((renderedSentinel.match(/<a\b/gi) ?? []).length, 1);
+  assert.ok(renderedSentinel.includes('\uE000T0\uE001'));
 });
 
 test('Bug 3: playback error notice ignores benign/transient states, deduplicates, and clears immediately on recovery', () => {

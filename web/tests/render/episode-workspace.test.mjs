@@ -492,10 +492,10 @@ test("keeps episode knowledge dense with concise bullets, full-width related car
   assert.match(shownotes, /shownotes-origin/);
   assert.match(shownotes, /shownotes-separator/);
   assert.match(shownotes, /shownotes-prose/);
-  assert.match(shownotes, /proseRef/);
+  assert.match(shownotes, /sanitizeShownotesToFragment/);
   assert.match(shownotes, /shownotes-image-unavailable/);
   assert.match(shownotes, /image\.naturalWidth === 0/);
-  assert.match(shownotes, /dangerouslySetInnerHTML=\{\{ __html: descriptionHtml \}\}/);
+  assert.doesNotMatch(shownotes, /dangerouslySetInnerHTML/);
   assert.match(shownotes, /节目说明来自播客原始发布内容，不由聆听生成/);
   assert.match(shownotes, /name="info"/);
   assert.doesNotMatch(workspace, /className="shownotes"><h2>\{text\("节目说明"/);
@@ -503,7 +503,7 @@ test("keeps episode knowledge dense with concise bullets, full-width related car
   assert.match(css, /\.shownotes\s*\{[^}]*border:\s*0/s);
   assert.match(css, /\.shownotes-prose\s*\{/);
   assert.match(css, /\.shownotes-prose img\s*\{[^}]*width:\s*100%/s);
-  assert.match(shownotes, /image\.loading = "eager"/);
+  assert.match(shownotes, /loading="eager"/);
   assert.match(css, /\.shownotes-prose\s*\{[^}]*font-size:\s*16px;[^}]*line-height:\s*28px/s);
   assert.match(css, /\.shownotes-prose img\s*\{[^}]*margin:\s*32px 0/s);
   assert.match(css, /\.shownotes-prose ul\s*\{[^}]*list-style:\s*disc outside/s);

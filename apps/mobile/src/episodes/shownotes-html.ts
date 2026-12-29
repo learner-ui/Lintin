@@ -101,7 +101,7 @@ export function shownotesHTML(source: string | null | undefined, document: Docum
   if (result && !hasBlock) {
     result = plainTextBlocksToHtml(result);
   }
-  return structureShownotesHtml(result);
+  return structureShownotesHtml(result, document);
 }
 
 function plainTextBlocksToHtml(source: string): string {
