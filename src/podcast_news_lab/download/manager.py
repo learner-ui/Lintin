@@ -317,8 +317,11 @@ class DownloadManager:
                         response=response,
                     )
                 if 400 <= status < 500:
-                    raise PermanentDownloadError(f"permanent HTTP {status} for {url}")
-                response.raise_for_status()
+                    raise PermanentDownloadError(f"permanent HTTP {status}")
+                if not response.is_success:
+                    raise httpx.HTTPStatusError(
+                        f"unexpected HTTP {status}", request=response.request, response=response
+                    )
                 append = existing > 0 and status == 206
                 mode = "ab" if append else "wb"
                 if existing and not append:

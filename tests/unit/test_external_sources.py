@@ -226,6 +226,9 @@ def test_youtube_video_id_only_accepts_supported_video_urls() -> None:
     "url",
     [
         "ftp://youtube.com/watch?v=video-id",
+        "https://user:pass@youtube.com/watch?v=video-id",
+        "https://xiaoyuzhoufm.com:8080/episode/episode-id",
+        "https://[xiaoyuzhoufm.com/episode/episode-id",
         "https://youtube.com/channel/",
         "https://xiaoyuzhoufm.com/episode/",
         "https://youtube.com.example.com/watch?v=video-id",

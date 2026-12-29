@@ -20,8 +20,10 @@ from tenacity import wait_none
 from podcast_news_lab.config import DownloadConfig
 from podcast_news_lab.db import Database
 from podcast_news_lab.download.manager import DownloadManager, PermanentDownloadError
+from podcast_news_lab.feeds.external import ExternalSourceError, fetch_xiaoyuzhou
 from podcast_news_lab.feeds.rss import RSSParseError, fetch_rss_conditionally, parse_rss_bytes
 from podcast_news_lab.jobs import JobManager
+from podcast_news_lab.library.catalog_feed_healer import _fetch_public_rss_safely
 from podcast_news_lab.library.clip_stream import ClipSourceUnavailable, StreamedClipMedia
 from podcast_news_lab.library.feed_preview_service import fetch_preview_bytes
 from podcast_news_lab.network import (
@@ -156,15 +158,36 @@ def test_rss_recovers_from_a_temporary_dns_error(monkeypatch):
     assert route.call_count == 1
 
 
-def test_preview_reuses_validated_dns_at_the_actual_connection(monkeypatch):
+@pytest.mark.parametrize("operation", ["preview", "heal", "xiaoyuzhou"])
+def test_feed_reads_reuse_validated_dns_at_the_actual_connection(monkeypatch, operation):
     lookup = Mock(wraps=_fake_public_dns({"feeds.example.org": ["93.184.216.34"]}))
     connect = Mock(side_effect=RuntimeError("stop before socket"))
     monkeypatch.setattr(socket, "getaddrinfo", lookup)
     monkeypatch.setattr(httpcore.SyncBackend, "connect_tcp", connect)
     with pytest.raises(RuntimeError, match="stop before socket"):
-        fetch_preview_bytes("https://feeds.example.org/rss")
+        url = "https://feeds.example.org/rss"
+        if operation == "preview":
+            fetch_preview_bytes(url)
+        elif operation == "heal":
+            _fetch_public_rss_safely(url, requested_count=1, apple=None, timeout_seconds=2)
+        else:
+            fetch_xiaoyuzhou(url, 1)
     assert lookup.call_count == 1
     assert connect.call_args.args[:2] == ("93.184.216.34", 443)
+
+
+@respx.mock
+def test_xiaoyuzhou_redirects_are_validated_before_the_next_request(monkeypatch):
+    monkeypatch.setattr(
+        socket, "getaddrinfo", _fake_public_dns({"www.xiaoyuzhoufm.com": ["93.184.216.34"]})
+    )
+    url = "https://www.xiaoyuzhoufm.com/podcast/example?token=sensitive"
+    respx.get(url).respond(302, headers={"location": "http://localhost/other"})
+    with pytest.raises(ExternalSourceError) as error:
+        fetch_xiaoyuzhou(url, 1)
+    assert "sensitive" not in str(error.value)
+    assert isinstance(error.value.__cause__, OutboundURLRejected)
+    assert len(respx.calls) == 1
 
 
 @pytest.mark.parametrize(
@@ -435,6 +458,16 @@ def test_download_manager_blocks_direct_and_redirect_to_loopback(
     )
     manager._stream_download("https://cdn1.example.org/public.mp3", part_path)
     assert part_path.read_bytes() == b"public-audio-bytes"
+
+    # Error messages are persisted in artifacts and can be displayed to users.
+    for status, error_type in [(403, PermanentDownloadError), (501, httpx.HTTPStatusError)]:
+        url = f"https://cdn1.example.org/{status}.mp3?token=sensitive"
+        respx.get(url).respond(status)
+        with pytest.raises(error_type, match=str(status)) as error:
+            manager._stream_download(url, part_path)
+        assert "sensitive" not in str(error.value)
+        assert "example.org" not in str(error.value)
+        assert part_path.read_bytes() == b"public-audio-bytes"
 
 
 @respx.mock
