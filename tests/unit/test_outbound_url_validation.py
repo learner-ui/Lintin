@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import socket
+import ssl
 import subprocess
 import threading
 from http.client import HTTPConnection
@@ -30,6 +31,7 @@ from podcast_news_lab.network import (
     OutboundURLRejected,
     ValidatedOutboundURL,
     _PinnedNetworkBackend,
+    open_validated_stream,
     validate_outbound_url,
 )
 from tests.api.support import seeded_client
@@ -156,6 +158,49 @@ def test_rss_recovers_from_a_temporary_dns_error(monkeypatch):
     assert result.feed is not None and result.feed.podcast.title == "Public Show"
     assert lookup.call_count == 2
     assert route.call_count == 1
+
+
+def test_transport_pins_both_hops_and_preserves_https_identity(monkeypatch):
+    """Exercise HTTPX and httpcore together, substituting only the TCP stream."""
+    hosts = {"feeds.example.org": "93.184.216.34", "cdn.example.org": "93.184.216.35"}
+    lookup = Mock(wraps=_fake_public_dns({host: [ip] for host, ip in hosts.items()}))
+    monkeypatch.setattr(socket, "getaddrinfo", lookup)
+    monkeypatch.setenv("HTTPS_PROXY", "http://unexpected.example.org:8080")
+    connected = []
+    tls_names = []
+    requests = bytearray()
+    replies = iter([
+        b"HTTP/1.1 302 Found\r\nLocation: https://cdn.example.org/audio\r\n"
+        b"Content-Length: 0\r\n\r\n",
+        b"HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nabc",
+    ])
+
+    class Stream(httpcore.MockStream):
+        def get_extra_info(self, info):
+            if info == "server_addr":
+                return connected[-1], 443
+            return super().get_extra_info(info)
+
+        def start_tls(self, ssl_context, server_hostname=None, timeout=None):
+            assert ssl_context.check_hostname and ssl_context.verify_mode == ssl.CERT_REQUIRED
+            tls_names.append(server_hostname)
+            return self
+
+        def write(self, buffer, timeout=None):
+            requests.extend(buffer)
+
+    def connect(self, host, port, **kwargs):
+        assert port == 443
+        connected.append(host)
+        return Stream([next(replies)])
+
+    monkeypatch.setattr(httpcore.SyncBackend, "connect_tcp", connect)
+    with open_validated_stream("https://feeds.example.org/audio") as (response, final_url):
+        assert final_url == "https://cdn.example.org/audio"
+        assert response.read() == b"abc"
+    assert [call.args[0] for call in lookup.call_args_list] == list(hosts)
+    assert connected == list(hosts.values()) and tls_names == list(hosts)
+    assert all(f"Host: {host}\r\n".encode() in requests for host in hosts)
 
 
 @pytest.mark.parametrize("operation", ["preview", "heal", "xiaoyuzhou"])

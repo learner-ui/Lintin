@@ -6,7 +6,7 @@ import ipaddress
 import socket
 import sys
 from collections.abc import Callable, Iterator, Mapping
-from contextlib import ExitStack, contextmanager
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import SplitResult, urljoin, urlsplit
@@ -21,7 +21,6 @@ _MACOS_FAKE_IP_NETWORK = ipaddress.ip_network("198.18.0.0/15")
 _SIIT_IPV4_TRANSLATED_V6_NETWORK = ipaddress.ip_network("::ffff:0:0:0/96")
 _NAT64_V6_NETWORK = ipaddress.ip_network("64:ff9b::/96")
 _REDIRECT_STATUS_CODES = frozenset({301, 302, 303, 307, 308})
-_ORIGINAL_HTTPX_CLIENT = httpx.Client
 
 
 class OutboundURLRejected(ValueError):
@@ -205,12 +204,17 @@ class _PinnedNetworkBackend(httpcore.SyncBackend):
         raise OutboundURLRejected("Outbound requests require a public network address")
 
 
-def _build_validated_transport(
-    pinned: dict[tuple[str, int], ValidatedOutboundURL],
-) -> httpx.HTTPTransport:
-    transport = httpx.HTTPTransport(trust_env=False)
-    transport._pool._network_backend = _PinnedNetworkBackend(pinned)
-    return transport
+class _PinnedHTTPTransport(httpx.HTTPTransport):
+    """Use HTTPX's normal request/response mapping with a pinned httpcore pool."""
+
+    def __init__(self, pinned: dict[tuple[str, int], ValidatedOutboundURL]) -> None:
+        # HTTPX exposes no network_backend parameter. Set its pool once here
+        # and pass the backend through httpcore's supported constructor.
+        self._pool = httpcore.ConnectionPool(
+            ssl_context=httpx.create_ssl_context(trust_env=False),
+            network_backend=_PinnedNetworkBackend(pinned),
+            max_keepalive_connections=0,
+        )
 
 
 @contextmanager
@@ -222,43 +226,32 @@ def open_validated_stream(
     timeout: float | httpx.Timeout = 30.0,
     max_redirects: int = MAX_OUTBOUND_REDIRECTS,
     validator: Callable[[str], ValidatedOutboundURL | None] = validate_outbound_url,
-    client_factory: Callable[..., httpx.Client] = httpx.Client,
     transport: httpx.BaseTransport | None = None,
 ) -> Iterator[tuple[httpx.Response, str]]:
     """Open a streaming HTTP response after validating the initial URL and every redirect hop."""
     pinned: dict[tuple[str, int], ValidatedOutboundURL] = {}
-    client_kwargs: dict[str, Any] = {
-        "timeout": timeout,
-        "follow_redirects": False,
-        "trust_env": False,
-    }
-    if transport is not None:
-        client_kwargs["transport"] = transport
-    elif client_factory is _ORIGINAL_HTTPX_CLIENT:
-        client_kwargs["transport"] = _build_validated_transport(pinned)
-
     current_url = url
-    with ExitStack() as stack:
-        client = stack.enter_context(client_factory(**client_kwargs))
+    with httpx.Client(
+        timeout=timeout,
+        follow_redirects=False,
+        trust_env=False,
+        transport=transport if transport is not None else _PinnedHTTPTransport(pinned),
+    ) as client:
         for hop in range(max_redirects + 1):
             validated = validator(current_url)
-            if isinstance(validated, ValidatedOutboundURL) and validated.addresses:
+            if validated is not None and validated.addresses:
                 pinned[(validated.hostname, validated.port)] = validated
-            response = stack.enter_context(
-                client.stream(method, current_url, headers=dict(headers) if headers else None)
-            )
-            if response.status_code in _REDIRECT_STATUS_CODES:
+            with client.stream(method, current_url, headers=headers) as response:
+                if response.status_code not in _REDIRECT_STATUS_CODES:
+                    yield response, current_url
+                    return
                 location = response.headers.get("location", "").strip()
                 if not location:
                     raise OutboundURLRejected("Redirect response missing Location header")
                 if hop >= max_redirects:
                     raise OutboundURLRejected("Outbound URL redirects too many times")
-                response.close()
                 try:
                     current_url = urljoin(current_url, location)
                 except ValueError as exc:
                     raise OutboundURLRejected("Invalid redirect destination") from exc
-                continue
-            yield response, current_url
-            return
     raise OutboundURLRejected("Outbound URL redirects too many times")

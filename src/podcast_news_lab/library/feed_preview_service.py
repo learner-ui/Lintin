@@ -31,7 +31,6 @@ def fetch_preview_bytes(
         timeout=timeout,
         max_redirects=5,
         validator=validate_preview_url,
-        client_factory=httpx.Client,
     ) as (response, final_url):
         response.raise_for_status()
         data = bytearray()

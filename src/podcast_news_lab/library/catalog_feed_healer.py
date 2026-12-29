@@ -176,7 +176,6 @@ def _fetch_public_rss_safely(
         timeout=timeout_seconds,
         max_redirects=5,
         validator=validate,
-        client_factory=httpx.Client,
     ) as (response, final_url):
         response.raise_for_status()
         data = bytearray()
