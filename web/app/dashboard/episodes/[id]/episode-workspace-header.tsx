@@ -1,24 +1,21 @@
 "use client";
 import Link from "../../../../features/accounts/episode-link";
 import { useEpisodeLivePlayback } from "../../../../components/PlayerProvider";
-import { EpisodeWorkspaceHeaderSurface, type EpisodeWorkspaceHeaderProps } from "./episode-workspace-header-surface";
+import { EpisodePlaybackProgress, EpisodeWorkspaceHeaderSurface, type EpisodeWorkspaceHeaderProps } from "./episode-workspace-header-surface";
 
-export function EpisodeWorkspaceHeader({
-  playbackDuration,
-  ...props
-}: Omit<EpisodeWorkspaceHeaderProps, "playbackPosition">) {
-  const livePlayback = useEpisodeLivePlayback(props.detail.episode.id);
-  const resolvedDuration = Math.max(1, Number(livePlayback?.duration || playbackDuration || 1));
-  const playbackPosition = Math.min(
-    resolvedDuration,
-    Math.max(0, livePlayback?.position ?? 0),
-  );
+function LiveEpisodeProgress({ episodeId, duration }: { episodeId: number; duration: number }) {
+  const live = useEpisodeLivePlayback(episodeId);
+  const playbackDuration = Math.max(1, live?.duration || duration || 1);
+  const playbackPosition = Math.min(playbackDuration, Math.max(0, live?.position ?? 0));
+  return <EpisodePlaybackProgress playbackDuration={playbackDuration} playbackPosition={playbackPosition} />;
+}
+
+export function EpisodeWorkspaceHeader(props: EpisodeWorkspaceHeaderProps) {
   return (
     <EpisodeWorkspaceHeaderSurface
       {...props}
       Link={Link}
-      playbackDuration={resolvedDuration}
-      playbackPosition={playbackPosition}
+      playbackProgress={<LiveEpisodeProgress episodeId={props.detail.episode.id} duration={props.playbackDuration} />}
     />
   );
 }

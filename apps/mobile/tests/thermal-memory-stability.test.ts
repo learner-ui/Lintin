@@ -38,6 +38,7 @@ import {
 import {
   createMobilePlayerClockStore,
   hasStructuralPlayerStateChanged,
+  readMobileEpisodeSecond,
 } from '../src/player/mobile-player-clock.ts';
 import { idlePlayer, type NativePlayerState } from '../src/player/player-contract.ts';
 import { createSurfaceLayoutLoop } from '../src/player/video-surface-loop.ts';
@@ -95,6 +96,18 @@ const sampleEpisode = (id: number): CatalogEpisode => ({
   remoteAudioUrl: `https://cdn.example/ep-${id}.mp3`,
   hasLocalAudio: false,
   audioOrigin: 'rss',
+});
+
+test('hotkeys read the latest whole second and never reuse a different episode position', () => {
+  const clock = createMobilePlayerClockStore();
+  const read = () => readMobileEpisodeSecond(clock, 7);
+  assert.equal(read(), 0);
+  clock.update({ ...idlePlayer, episodeID: 7, position: 42.75 });
+  assert.equal(read(), 42);
+  clock.update({ ...idlePlayer, episodeID: 7, position: 0 });
+  assert.equal(read(), 0);
+  clock.update({ ...idlePlayer, episodeID: 8, position: 57.25 });
+  assert.equal(read(), 0);
 });
 
 test('1. active-player-snapshot throttles steady 4Hz position ticks (0 localStorage writes in 10s) and flushes immediately on pause, episode switch, and visibility hidden', () => {

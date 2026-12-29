@@ -270,10 +270,7 @@ export function TranscriptReader({
             <TranscriptTurnHeader startsSpeakerTurn={block.startsSpeakerTurn} speaker={block.speaker}
               speakerLabel={speakerLabel} startSeconds={block.start_seconds} onPlay={() => seek(Math.max(0, block.start_seconds + offset))} />
             {showSource ? <p className="transcript-turn-copy">{block.sentences.map((sentence, blockSentenceIndex) => {
-              const sentenceIndex = sentences.findIndex((item) => item.id === sentence.id);
-              const selectionStart = selection ? sentences.findIndex((item) => item.id === selection.startId) : -1;
-              const selectionEnd = selection ? sentences.findIndex((item) => item.id === selection.endId) : -1;
-              const isSelected = selection?.layer === "source" && selectionStart >= 0 && sentenceIndex >= Math.min(selectionStart, selectionEnd) && sentenceIndex <= Math.max(selectionStart, selectionEnd);
+              const isSelected = selection?.layer === "source" && selection.sentenceIds.has(sentence.id);
               const sentenceIsActive = !isSelected && activeSentence?.id === sentence.id;
               return <Fragment key={sentence.id}><span
                   id={`transcript-sentence-${sentence.id}`}
@@ -282,10 +279,7 @@ export function TranscriptReader({
                 ><TranscriptText value={sentence.text} language={displayLanguage} compact={!desktop} /></span>{blockSentenceIndex < block.sentences.length - 1 ? " " : null}</Fragment>;
             })}</p> : null}
             {showTranslation ? <p className={`transcript-turn-translation${!showSource ? " is-translation-only" : ""}`}>{translatedSentences.map(({ sentence, text: translatedText }, translatedIndex) => {
-              const sentenceIndex = sentences.findIndex((item) => item.id === sentence.id);
-              const selectionStart = selection ? sentences.findIndex((item) => item.id === selection.startId) : -1;
-              const selectionEnd = selection ? sentences.findIndex((item) => item.id === selection.endId) : -1;
-              const isSelected = selection?.layer === "translation" && selectionStart >= 0 && sentenceIndex >= Math.min(selectionStart, selectionEnd) && sentenceIndex <= Math.max(selectionStart, selectionEnd);
+              const isSelected = selection?.layer === "translation" && selection.sentenceIds.has(sentence.id);
               const sentenceIsActive = !isSelected && activeSentence?.id === sentence.id;
               return <Fragment key={`translation-${sentence.id}`}><span
                 id={!showSource ? `transcript-sentence-${sentence.id}` : undefined}

@@ -42,8 +42,6 @@ export function WorkspacePlayerPanel({
   openTranscript,
   swap,
 }: {
-  detail: EpisodeDetail;
-  activeTime?: number;
   openTranscript: (episode: PlayerEpisode, seconds: number) => boolean | void;
   swap: () => void;
 }) {

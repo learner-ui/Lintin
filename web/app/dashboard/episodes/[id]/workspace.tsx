@@ -481,7 +481,6 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
       swap={togglePanesReversed}
     /> : null}
     {activeWorkspaceMode === "player" ? <WorkspacePlayerPanel
-      detail={detail}
       openTranscript={openPlayerTranscript}
       swap={togglePanesReversed}
     /> : null}

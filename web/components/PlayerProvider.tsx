@@ -172,10 +172,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (!guestPlayback && current?.id && Number.isSafeInteger(current.id) && current.id > 0) prefetchWebRoute(router, `/dashboard/episodes/${current.id}`);
   }, [current?.id, guestPlayback, router]);
 
+  // startClipReview is part of PlayerControlContext. Keep its dependencies stable on clock ticks.
+  const pauseGlobalMedia = useCallback(() => audioRef.current?.pause(), []);
   const clipReviewState = useClipReview({
     clipUrl,
     dispatchMediaCommand,
-    pauseGlobalMedia: () => audioRef.current?.pause(),
+    pauseGlobalMedia,
     setGlobalPlaying: setPlaying,
   });
   const {
@@ -438,16 +440,22 @@ export function usePlayerControl(): PlayerControlContextValue {
   return fallback;
 }
 
-export function usePlayerCurrentTimeGetter(): () => number {
+/** The page can read this episode's position on demand. Only live displays subscribe. */
+export function useEpisodeClock(episodeId: number, idleTime = 0) {
+  const { current, duration } = usePlayerControl();
   const clockStore = useContext(PlayerClockStoreContext);
-  return useCallback(() => clockStore?.getTime() ?? 0, [clockStore]);
+  const active = current?.id === episodeId;
+  const fallbackTime = active && !clockStore ? (use(PlayerContext)?.currentTime ?? idleTime) : idleTime;
+  return useMemo(() => ({
+    active,
+    duration: active ? duration : 0,
+    getTime: active && clockStore ? clockStore.getTime : () => fallbackTime,
+    subscribe: active && clockStore ? clockStore.subscribe : NOOP_CLOCK_SUBSCRIBE,
+  }), [active, clockStore, duration, fallbackTime]);
 }
 
 export function useEpisodeLivePlayback(episodeId: number): { position: number; duration: number } | undefined {
-  const control = usePlayerControl();
-  const clockStore = useContext(PlayerClockStoreContext);
-  const active = control.current?.id === episodeId;
-  const fallbackTime = active && !clockStore ? (use(PlayerContext)?.currentTime ?? 0) : 0;
-  const position = useSyncExternalStore(active && clockStore ? clockStore.subscribe : NOOP_CLOCK_SUBSCRIBE, () => (active && clockStore ? clockStore.getTime() : fallbackTime), () => 0);
-  return active ? { position, duration: control.duration } : undefined;
+  const clock = useEpisodeClock(episodeId);
+  const position = useSyncExternalStore(clock.subscribe, clock.getTime, () => 0);
+  return clock.active ? { position, duration: clock.duration } : undefined;
 }

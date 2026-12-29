@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ShellLink } from "../../components/ShellPlatform";
 import { AppIcon } from "../../components/AppIcon";
 import { useLanguage } from "../../components/LanguageProvider";
@@ -16,18 +16,26 @@ import { AIKnowledgeSummary } from "../../app/dashboard/episodes/[id]/episode-su
 import { EpisodeKeywords } from "../../app/dashboard/episodes/[id]/episode-keywords";
 import { EpisodeHighlights } from "../../app/dashboard/episodes/[id]/episode-highlights";
 import { EpisodeShownotes } from "../../app/dashboard/episodes/[id]/episode-shownotes";
-import { TranscriptReader } from "../../app/dashboard/episodes/[id]/transcript-reader";
+import { TranscriptReader, type TranscriptReaderProps } from "../../app/dashboard/episodes/[id]/transcript-reader";
 import { EpisodeTranslateDialog } from "../../app/dashboard/episodes/[id]/episode-translate-dialog";
 import { episodeWorkspaceTabs } from "../../app/dashboard/episodes/[id]/episode-workspace-tabs";
 import { projectedMindmap } from "../../app/dashboard/episodes/[id]/episode-translation";
 import type { EpisodeTranslationDisplayMode, WorkspaceTab } from "../../app/dashboard/episodes/[id]/episode-types";
 import type { TranscriptLocateTarget } from "../../app/dashboard/episodes/[id]/transcript/transcript-types";
 import type { OfflineEpisode, OfflinePort } from "./offline-contract";
+import type { PlayerClockStore } from "../player/player-clock-store";
 import menuStyles from "../../app/dashboard/episodes/[id]/episode-action-menu.module.css";
 import styles from "./offline.module.css";
 
-export function OfflineEpisodeScreen({ id, port, currentTime, playing, play, pause, onDeleted }: {
-  id: number; port: OfflinePort; currentTime: number; playing: boolean;
+type OfflineClock = Pick<PlayerClockStore, "getTime" | "subscribe">;
+
+function OfflineTranscript({ clock, ...props }: Omit<TranscriptReaderProps, "activeTime"> & { clock: OfflineClock }) {
+  const activeTime = useSyncExternalStore(clock.subscribe, clock.getTime, () => 0);
+  return <TranscriptReader {...props} activeTime={activeTime} />;
+}
+
+export function OfflineEpisodeScreen({ id, port, clock, playing, play, pause, onDeleted }: {
+  id: number; port: OfflinePort; clock: OfflineClock; playing: boolean;
   play: (copy: OfflineEpisode, seconds: number) => Promise<void>; pause: () => void; onDeleted: () => void;
 }) {
   const { text } = useLanguage();
@@ -69,9 +77,9 @@ export function OfflineEpisodeScreen({ id, port, currentTime, playing, play, pau
     <div className="episode-workspace">
       <EpisodeWorkspaceHeaderSurface Link={ShellLink} detail={{ episode, title: episode.title, navigation: {} }} heroRef={hero} heroTitleRef={title}
         offline completed={false} isYouTubeEpisode={false} isCurrentEpisode={false} isInPlaybackQueue={false}
-        playbackDuration={episode.duration_seconds ?? 0} playbackPosition={currentTime} />
+        playbackDuration={episode.duration_seconds ?? 0} />
       <div ref={actions} className={`episode-primary-actions ${styles.offlineActions}`}><div className="episode-actions">
-        <div className="episode-action-group"><button className="play-button" disabled={!copy.audio} onClick={() => playing ? pause() : seek(currentTime)}><AppIcon name={playing ? "pause" : "circle-play"} size={16} />{playing ? text("暂停", "Pause") : text("播放", "Play")}</button>
+        <div className="episode-action-group"><button className="play-button" disabled={!copy.audio} onClick={() => playing ? pause() : seek(clock.getTime())}><AppIcon name={playing ? "pause" : "circle-play"} size={16} />{playing ? text("暂停", "Pause") : text("播放", "Play")}</button>
           <div className="action-popover-wrap"><button ref={moreTriggerRef} className="more-button" aria-label={text("更多操作", "More actions")} aria-haspopup="menu" aria-expanded={moreOpen} onClick={() => moreOpen ? closeMoreMenu(true) : openMoreMenu()}><AppIcon name="ellipsis" size={16} /></button>
             {moreMounted ? <div ref={moreMenuRef} className={`action-menu ${menuStyles.menu} ${styles.offlineMenu}`} role="menu" tabIndex={-1} aria-hidden={!moreOpen} inert={!moreOpen} data-state={morePresence === "open" ? "open" : "closed"} onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); closeMoreMenu(true); } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) { event.preventDefault(); moveMoreMenuFocus(event.key === "ArrowDown" ? "next" : event.key === "ArrowUp" ? "previous" : event.key === "Home" ? "first" : "last"); } }}>
               <ShellLink role="menuitem" href={`/dashboard/episodes/${id}`} onClick={() => closeMoreMenu()}><AppIcon name="globe" size={16} />{text("在线节目", "Online Episode")}</ShellLink>
@@ -91,7 +99,7 @@ export function OfflineEpisodeScreen({ id, port, currentTime, playing, play, pau
         {tab === "mindmap" && knowledge?.output.mindmap ? <PodcastMindmap mindmap={projectedMindmap(knowledge.output.mindmap, translation?.mindmap, translationMode)} episodeTitle={episode.title} translationMode={translationMode} locate={locate} /> : null}
         {tab === "keywords" && knowledge ? <EpisodeKeywords aiKeywords={knowledge.output.keywords} fallbackKeywords={[]} segments={[]} translatedKeywords={translation?.keywords} translationMode={translationMode} /> : null}
         {tab === "highlights" && knowledge ? <EpisodeHighlights episodeTitle={episode.title} podcastTitle={episode.podcast_title} podcastImageUrl={episode.podcast_image_url} aiHighlights={knowledge.output.highlights} savedHighlights={[]} sentences={content?.sentences ?? []} seek={seek} locate={locate} onNotice={message => notify(message)} onDelete={async () => { throw new Error("离线副本为只读。"); }} translatedHighlights={translation?.highlights} translationMode={translationMode} /> : null}
-        {tab === "transcript" && content?.sentences.length ? <TranscriptReader sentences={content.sentences} activeTime={currentTime} playing={playing}
+        {tab === "transcript" && content?.sentences.length ? <OfflineTranscript sentences={content.sentences} clock={clock} playing={playing}
           episodeTitle={episode.title} podcastTitle={episode.podcast_title} podcastImageUrl={episode.podcast_image_url} seek={seek}
           translations={translations} translationMode={translationMode} followPlayback={following} onFollowPlaybackChange={setFollowing}
           locateTarget={locateTarget} onLocateConsumed={() => setLocateTarget(null)} onMessage={notify}

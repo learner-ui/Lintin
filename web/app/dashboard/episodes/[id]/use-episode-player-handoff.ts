@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
+  useEpisodeClock,
   usePlayerControl,
-  usePlayerCurrentTimeGetter,
   type PlayerEpisode,
 } from "../../../../components/PlayerProvider";
 import type { EpisodeDetail, WorkspaceMode, WorkspaceTab } from "./episode-types";
@@ -30,23 +30,11 @@ type UseEpisodePlayerHandoffOptions = {
 };
 
 export function useEpisodePlaybackClock(episodeId: number): EpisodePlaybackClock {
-  const player = usePlayerControl();
-  const getCurrentTime = usePlayerCurrentTimeGetter();
   const [fallbackTime, setFallbackTime] = useState(0);
-  const fallbackTimeRef = useRef(fallbackTime);
-  const isCurrentEpisode = player.current?.id === episodeId;
-  const isCurrentEpisodeRef = useRef(isCurrentEpisode);
-  useEffect(() => {
-    fallbackTimeRef.current = fallbackTime;
-    isCurrentEpisodeRef.current = isCurrentEpisode;
-  }, [fallbackTime, isCurrentEpisode]);
-  const getActiveTime = useCallback(
-    () => (isCurrentEpisodeRef.current ? getCurrentTime() : fallbackTimeRef.current),
-    [getCurrentTime],
-  );
+  const clock = useEpisodeClock(episodeId, fallbackTime);
   return {
     fallbackTime,
-    getActiveTime,
+    getActiveTime: clock.getTime,
     setFallbackTime,
   };
 }

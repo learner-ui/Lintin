@@ -1,7 +1,7 @@
 "use client";
 import { episodeCoverUrl, durationLabel } from "../../../../../packages/podcast-domain/src/episode-presentation";
 
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { ShellLinkProps } from "../../../../components/ShellPlatform";
 import type { RefObject } from "react";
 import { AppIcon } from "../../../../components/AppIcon";
@@ -19,9 +19,16 @@ export type EpisodeWorkspaceHeaderProps = {
   isCurrentEpisode: boolean;
   isInPlaybackQueue: boolean;
   playbackDuration: number;
-  playbackPosition: number;
   offline?: boolean;
 };
+
+export function EpisodePlaybackProgress({ playbackDuration, playbackPosition }: {
+  playbackDuration: number;
+  playbackPosition: number;
+}) {
+  const { text } = useLanguage();
+  return <progress className="episode-playback-progress" max={playbackDuration} value={playbackPosition} aria-label={text("本期播放进度", "Episode playback progress")} />;
+}
 
 export function EpisodeWorkspaceHeaderSurface({
   Link,
@@ -33,9 +40,14 @@ export function EpisodeWorkspaceHeaderSurface({
   isCurrentEpisode,
   isInPlaybackQueue,
   playbackDuration,
-  playbackPosition,
+  playbackPosition = 0,
+  playbackProgress,
   offline = false,
-}: EpisodeWorkspaceHeaderProps & { Link: ComponentType<ShellLinkProps> }) {
+}: EpisodeWorkspaceHeaderProps & {
+  Link: ComponentType<ShellLinkProps>;
+  playbackPosition?: number;
+  playbackProgress?: ReactNode;
+}) {
   const { locale, text } = useLanguage();
   const { episode } = detail;
   const byline = <>
@@ -59,7 +71,10 @@ export function EpisodeWorkspaceHeaderSurface({
             {isYouTubeEpisode ? <span className="episode-youtube-source" aria-label="YouTube"><YouTubeMark size={16} /></span> : null}
             <span>{dateLabel(episode.published_at, locale)}</span>
             <span><AppIcon name="clock" size={15} />{durationLabel(episode.duration_seconds)}</span>
-            {completed ? <span className="episode-completed-meta" aria-label={text("已完成", "Completed")}><AppIcon name="complete" size={14} /></span> : isCurrentEpisode ? <span className="episode-playback-meta" aria-label={text("当前选中本期", "Current episode selected")}><AppIcon name="headphones" size={14} /><progress className="episode-playback-progress" max={playbackDuration} value={playbackPosition} aria-label={text("本期播放进度", "Episode playback progress")} /></span> : null}
+            {completed ? <span className="episode-completed-meta" aria-label={text("已完成", "Completed")}><AppIcon name="complete" size={14} /></span> : isCurrentEpisode ? <span className="episode-playback-meta" aria-label={text("当前选中本期", "Current episode selected")}>
+              <AppIcon name="headphones" size={14} />
+              {playbackProgress ?? <EpisodePlaybackProgress playbackDuration={playbackDuration} playbackPosition={playbackPosition} />}
+            </span> : null}
             {isInPlaybackQueue ? <span className="episode-queue-meta" aria-label={text("已加入播放队列", "In Queue")}><AppIcon name="list-end" size={14} /><span className="episode-queue-label">{text("队列中", "In Queue")}</span></span> : null}
           </div>
           <div className="episode-title-slot"><h1 ref={heroTitleRef}>{detail.title}</h1></div>

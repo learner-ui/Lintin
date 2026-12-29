@@ -53,6 +53,7 @@
     "queue-overlay-motion-matrix": "node scripts/queue-overlay-motion-matrix.mjs",
     "player-queue-feedback-matrix": "node scripts/player-queue-feedback-matrix.mjs",
     "player-progress-preview-matrix": "node scripts/player-progress-preview-matrix.mjs",
+    "player-clock-matrix": "node --test scripts/player-clock-matrix.mjs",
     "player-transcript-split-matrix": "node scripts/player-transcript-split-matrix.mjs",
     "episode-player-history-follow-matrix": "node scripts/episode-player-history-follow-matrix.mjs",
     "transcript-search-matrix": "node scripts/transcript-search-matrix.mjs",
@@ -64,6 +65,7 @@
     "import-home-matrix": "node scripts/import-home-matrix.mjs"
   },
   "dependencies": {
+    "esbuild": "0.28.2",
     "pixelmatch": "7.2.0",
     "playwright": "1.61.1",
     "pngjs": "7.0.0"

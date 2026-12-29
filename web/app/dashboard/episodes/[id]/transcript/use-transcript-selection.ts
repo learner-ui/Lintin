@@ -11,8 +11,7 @@ const SENTENCE_SELECTOR = "[data-transcript-id], [data-transcript-translation-id
 export type TranscriptSelection = {
   sentence: TranscriptSentence;
   contextual: boolean;
-  startId: number;
-  endId: number;
+  sentenceIds: ReadonlySet<number>;
   layer: "source" | "translation";
   left: number;
   top: number;
@@ -167,8 +166,8 @@ export function useTranscriptSelection({
     setSelection({
       sentence: { ...first, text: selectedText, end_seconds: last.end_seconds },
       contextual,
-      startId: first.id,
-      endId: last.id,
+      // Resolve the range once per gesture. Sentence IDs need not be consecutive.
+      sentenceIds: new Set(sentences.slice(firstIndex, lastIndex + 1).map(item => item.id)),
       layer,
       ...actionPosition,
     });

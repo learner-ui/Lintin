@@ -24,6 +24,18 @@ npm --prefix apps/mobile test
 
 Web 默认测试面向个人模式。托管服务请在构建时设置 `NEXT_PUBLIC_PNLAB_HOSTED=1`。账号管理和访问控制由 FastAPI 负责。前端只应通过同源 API 或原生端口访问业务数据。数据库迁移请追加新文件，并保留升级测试。
 
+## 播放时钟回归
+
+完成 Web 依赖安装后，在仓库根目录运行以下命令。测试使用隔离的 Chromium 页面、模拟接口和本地生成的测试音频，无需启动服务或登录账号。
+
+```sh
+npm --prefix experiments/ui-reference-lab install --no-package-lock
+(cd experiments/ui-reference-lab && npx --no-install playwright install --only-shell chromium)
+npm --prefix experiments/ui-reference-lab run player-clock-matrix
+```
+
+测试先实际播放并暂停音频，再连续送入 20 个间隔 0.25 秒的播放位置。进度条和逐字稿高亮应跟随时间变化，工作区、页头和离线整页不应因此重新渲染，思维导图不应重新计算，快捷键也不应重新绑定。另有用例检查跨集定位、离线续播、片段播放和跨句选区。
+
 ## 构建 iOS
 
 在安装完整 Xcode 和 iOS SDK 的 Mac 上执行。先完成上方两个 npm 安装步骤。v1.0 构建使用 Xcode 27.3，最低运行系统为 iOS 17。
