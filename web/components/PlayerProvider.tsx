@@ -172,10 +172,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (!guestPlayback && current?.id && Number.isSafeInteger(current.id) && current.id > 0) prefetchWebRoute(router, `/dashboard/episodes/${current.id}`);
   }, [current?.id, guestPlayback, router]);
 
+  // startClipReview is part of PlayerControlContext. Keep its dependencies stable on clock ticks.
+  const pauseGlobalMedia = useCallback(() => audioRef.current?.pause(), []);
   const clipReviewState = useClipReview({
     clipUrl,
     dispatchMediaCommand,
-    pauseGlobalMedia: () => audioRef.current?.pause(),
+    pauseGlobalMedia,
     setGlobalPlaying: setPlaying,
   });
   const {
@@ -255,8 +257,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     return openTranscript(episode);
   }, [current, currentTime, openTranscript]);
 
+  const clockStore = useMemo(() => createPlayerClockStore(0), []);
+
   usePlayerHotkeys({
-    router, current, currentTime, drawer, expanded, hotkeysOpen,
+    router, current, getCurrentTime: clockStore.getTime, drawer, expanded, hotkeysOpen,
     settingsMounted: settingsPresence !== "unmounted",
     closeDrawer, closeHotkeys, collapseExpandedPlayer, openHotkeys, seek, setRate, togglePlay,
   });
@@ -266,7 +270,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (clipAudioRef.current) clipAudioRef.current.playbackRate = rate;
   }, [clipAudioRef, rate]);
 
-  const clockStore = useMemo(() => createPlayerClockStore(0), []);
   const latestHandlersRef = useRef({ openTranscript, reportMediaPlaying });
   useEffect(() => {
     clockStore.setTime(currentTime);
@@ -437,11 +440,22 @@ export function usePlayerControl(): PlayerControlContextValue {
   return fallback;
 }
 
-export function useEpisodeLivePlayback(episodeId: number): { position: number; duration: number } | undefined {
-  const control = usePlayerControl();
+/** The page can read this episode's position on demand. Only live displays subscribe. */
+export function useEpisodeClock(episodeId: number, idleTime = 0) {
+  const { current, duration } = usePlayerControl();
   const clockStore = useContext(PlayerClockStoreContext);
-  const active = control.current?.id === episodeId;
-  const fallbackTime = active && !clockStore ? (use(PlayerContext)?.currentTime ?? 0) : 0;
-  const position = useSyncExternalStore(active && clockStore ? clockStore.subscribe : NOOP_CLOCK_SUBSCRIBE, () => (active && clockStore ? clockStore.getTime() : fallbackTime), () => 0);
-  return active ? { position, duration: control.duration } : undefined;
+  const active = current?.id === episodeId;
+  const fallbackTime = active && !clockStore ? (use(PlayerContext)?.currentTime ?? idleTime) : idleTime;
+  return useMemo(() => ({
+    active,
+    duration: active ? duration : 0,
+    getTime: active && clockStore ? clockStore.getTime : () => fallbackTime,
+    subscribe: active && clockStore ? clockStore.subscribe : NOOP_CLOCK_SUBSCRIBE,
+  }), [active, clockStore, duration, fallbackTime]);
+}
+
+export function useEpisodeLivePlayback(episodeId: number): { position: number; duration: number } | undefined {
+  const clock = useEpisodeClock(episodeId);
+  const position = useSyncExternalStore(clock.subscribe, clock.getTime, () => 0);
+  return clock.active ? { position, duration: clock.duration } : undefined;
 }

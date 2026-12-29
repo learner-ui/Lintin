@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DownloadDialog } from "../../../../features/offline/download-dialog";
 import { browserOffline } from "../../../../features/offline/browser-offline-store";
 import { useLanguage } from "../../../../components/LanguageProvider";
-import { usePlayer } from "../../../../components/PlayerProvider";
+import { usePlayerControl } from "../../../../components/PlayerProvider";
 import { useDashboardScrollChrome } from "../../../../components/DashboardScrollChrome";
 import type {
   EpisodeDetail,
@@ -64,7 +64,7 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
   const requestSignIn = () => window.location.assign(loginUrl(`${window.location.pathname}${window.location.search}`));
   const [downloadOpen, setDownloadOpen] = useState(false);
   const { text } = useLanguage();
-  const player = usePlayer();
+  const player = usePlayerControl();
   const tabs = useMemo(() => episodeWorkspaceTabs(text), [text]);
   const {
     closeExport,
@@ -124,7 +124,6 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
   }, [refreshDetail, dismissNotice]);
   const { unlocking, unlock } = useEpisodeUnlock(episodeId, notifyError, text("解锁失败，请重试。", "Could not unlock this episode."), refreshUnlockedDetail);
   const playbackClock = useEpisodePlaybackClock(episodeId);
-  const activeTime = playbackClock.activeTime;
   const {
     activeWorkspaceMode,
     closeSplitWorkspace,
@@ -138,7 +137,7 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
     selectWorkspaceTab,
     togglePanesReversed,
     transcriptLocateTarget,
-  } = useWorkspaceNavigation({ episodeId, workspaceReady: detail ? Boolean(detail.quality.workspace_ready) : undefined, activeTime, queueScrollHandoff, onBeforeTabChange: rememberTabScroll });
+  } = useWorkspaceNavigation({ episodeId, workspaceReady: detail ? Boolean(detail.quality.workspace_ready) : undefined, getActiveTime: playbackClock.getActiveTime, queueScrollHandoff, onBeforeTabChange: rememberTabScroll });
 
 
   const {
@@ -238,10 +237,9 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
     episodeId,
     activeWorkspaceMode,
     tabs,
-    activeTime,
+    idleTime: playbackClock.fallbackTime,
     playerCurrentId: player.current?.id,
     playerDurationSeconds: player.current?.durationSeconds,
-    playerCurrentTime: player.currentTime,
     playerPlaying: player.playing,
     playerQueueLength: player.queue.length,
     activeTranslation,
@@ -323,7 +321,6 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
     isInPlaybackQueue,
     isYouTubeEpisode,
     playbackDuration,
-    playbackPosition,
     transcriptReaderProps,
     visibleTabs,
   } = projection;
@@ -335,7 +332,7 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
       translations: translationTargets, canDownloadAudio: detail.media.kind === "audio" && detail.quality.can_stream }}
       onClose={() => setDownloadOpen(false)} onSaved={() => { setDownloadOpen(false); notify(text("节目已下载", "Episode downloaded")); }} /> : null}
     <div className={player.current ? "episode-workspace has-player" : "episode-workspace"}>
-      <EpisodeWorkspaceHeader detail={detail} heroRef={heroRef} heroTitleRef={heroTitleRef} completed={Boolean(state.completed)} isYouTubeEpisode={isYouTubeEpisode} isCurrentEpisode={isCurrentEpisode} isInPlaybackQueue={isInPlaybackQueue} playbackDuration={playbackDuration} playbackPosition={playbackPosition} />
+      <EpisodeWorkspaceHeader detail={detail} heroRef={heroRef} heroTitleRef={heroTitleRef} completed={Boolean(state.completed)} isYouTubeEpisode={isYouTubeEpisode} isCurrentEpisode={isCurrentEpisode} isInPlaybackQueue={isInPlaybackQueue} playbackDuration={playbackDuration} />
 
       <div ref={actionsRef} className="episode-primary-actions">
         <EpisodeWorkspaceActions
@@ -484,8 +481,6 @@ export default function EpisodeWorkspace({ episodeId, initialPublic }: { episode
       swap={togglePanesReversed}
     /> : null}
     {activeWorkspaceMode === "player" ? <WorkspacePlayerPanel
-      detail={detail}
-      activeTime={activeTime}
       openTranscript={openPlayerTranscript}
       swap={togglePanesReversed}
     /> : null}

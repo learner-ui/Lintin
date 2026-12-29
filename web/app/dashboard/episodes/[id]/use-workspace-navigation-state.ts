@@ -8,7 +8,8 @@ import { useWorkspaceLayoutPreference } from "../../../../features/workspace/use
 
 export type UseWorkspaceNavigationOptions = {
   episodeId: number;
-  activeTime: number;
+  activeTime?: number;
+  getActiveTime?: () => number;
   workspaceReady?: boolean;
   queueScrollHandoff: (mode: WorkspaceMode, explicitAnchor?: HTMLElement | null) => void;
   onBeforeTabChange?: (from: WorkspaceTab, to: WorkspaceTab) => void;
@@ -30,7 +31,8 @@ export type WorkspaceNavigationRoute = {
 
 export function useWorkspaceNavigationState({
   episodeId,
-  activeTime,
+  activeTime: initialActiveTime,
+  getActiveTime,
   workspaceReady,
   queueScrollHandoff,
   onBeforeTabChange,
@@ -102,7 +104,8 @@ export function useWorkspaceNavigationState({
     const url = readURL();
     if (value === "clips") {
       url.searchParams.set("tab", value);
-      if (!url.searchParams.has("t") && Number.isFinite(activeTime) && activeTime >= 0) {
+      const activeTime = getActiveTime ? getActiveTime() : initialActiveTime;
+      if (!url.searchParams.has("t") && activeTime != null && Number.isFinite(activeTime) && activeTime >= 0) {
         url.searchParams.set("t", String(Math.floor(activeTime)));
       }
     } else {
@@ -115,7 +118,7 @@ export function useWorkspaceNavigationState({
     // the scroller across tabs. Without `scroll: false` the App Router jumps
     // to the top after every tab switch and fights the per-tab memory.
     router.replace(`${url.pathname}${url.search}`, { scroll: false });
-  }, [activeTime, effectiveWorkspaceTab, onBeforeTabChange, router, readURL]);
+  }, [effectiveWorkspaceTab, getActiveTime, initialActiveTime, onBeforeTabChange, router, readURL]);
 
   const selectWorkspaceMode = useCallback((value: WorkspaceMode, explicitAnchor?: HTMLElement | null) => {
     if (value !== activeWorkspaceMode) queueScrollHandoff(value, explicitAnchor);

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
-  usePlayer,
+  useEpisodeClock,
+  usePlayerControl,
   type PlayerEpisode,
 } from "../../../../components/PlayerProvider";
 import type { EpisodeDetail, WorkspaceMode, WorkspaceTab } from "./episode-types";
@@ -10,7 +11,8 @@ import { asPlayerEpisode } from "./episode-workspace-side-panels";
 import { WORKSPACE_DESKTOP_MEDIA_QUERY } from "../../../../features/workspace/workspace-layout-preference";
 
 type EpisodePlaybackClock = {
-  activeTime: number;
+  fallbackTime: number;
+  getActiveTime: () => number;
   setFallbackTime: (seconds: number) => void;
 };
 
@@ -28,11 +30,11 @@ type UseEpisodePlayerHandoffOptions = {
 };
 
 export function useEpisodePlaybackClock(episodeId: number): EpisodePlaybackClock {
-  const player = usePlayer();
   const [fallbackTime, setFallbackTime] = useState(0);
+  const clock = useEpisodeClock(episodeId, fallbackTime);
   return {
-    activeTime:
-      player.current?.id === episodeId ? player.currentTime : fallbackTime,
+    fallbackTime,
+    getActiveTime: clock.getTime,
     setFallbackTime,
   };
 }
@@ -46,8 +48,8 @@ export function useEpisodePlayerHandoff({
   selectWorkspaceMode,
   selectWorkspaceTab,
 }: UseEpisodePlayerHandoffOptions) {
-  const player = usePlayer();
-  const { activeTime, setFallbackTime } = playbackClock;
+  const player = usePlayerControl();
+  const { setFallbackTime } = playbackClock;
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -122,7 +124,6 @@ export function useEpisodePlayerHandoff({
   );
 
   return {
-    activeTime,
     locateTranscript,
     openPlayerTranscript,
     seek,

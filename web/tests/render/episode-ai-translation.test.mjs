@@ -187,7 +187,7 @@ test("ships a real podcast mind map with graph and outline views", async () => {
   assert.match(packageJson, /"test:workspace-tab-scroll"/);
   // Per-tab scroll memory: capture before commit, restore with the reference rule, never let the router reset the page.
   assert.match(workspaceNavigation, /onBeforeTabChange\?\.\(effectiveWorkspaceTab, value\);/);
-  assert.match(workspaceNavigation, /router\.replace\(`\$\{url\.pathname\}\$\{url\.search\}`, \{ scroll: false \}\);\s*\n\s*\}, \[activeTime, effectiveWorkspaceTab, onBeforeTabChange, router, readURL\]\);/);
+  assert.match(workspaceNavigation, /router\.replace\(`\$\{url\.pathname\}\$\{url\.search\}`, \{ scroll: false \}\);\s*\n\s*\}, \[effectiveWorkspaceTab, getActiveTime, initialActiveTime, onBeforeTabChange, router, readURL\]\);/);
   assert.doesNotMatch(workspaceNavigation, /router\.replace\(`\$\{url\.pathname\}\$\{url\.search\}`\);/);
   assert.match(workspaceSource, /useWorkspaceTabScrollMemory\(\{\s*effectiveWorkspaceTab,\s*getScrollTarget: getWorkspaceScrollTarget,\s*stickyNavRef,\s*\}\)/);
   assert.match(workspaceSource, /onBeforeTabChange: rememberTabScroll/);
@@ -352,7 +352,7 @@ test("ships a real podcast mind map with graph and outline views", async () => {
   assert.match(splitMatrix, /complete two-column SVG structure/);
   assert.match(splitMatrix, /still a text fallback/);
   assert.match(splitMatrix, /compact split panel is not fixed overlay/);
-  assert.match(workspace, /<TranscriptReader \{\.\.\.readerProps\} variant="panel" \/>/);
+  assert.match(workspace, /<LiveTranscriptReader \{\.\.\.readerProps\} variant="panel" \/>/);
   assert.doesNotMatch(workspace, /workspace-pane-tools/);
   assert.match(alignmentCss, /Podwise only compacts the desktop primary rail while the Episode/);
   assert.match(alignmentCss, /@media \(min-width:\s*1024px\)[\s\S]*?\.episode-layout\.is-split \.episode-actions \.episode-queue-actions,[\s\S]*?\.episode-layout\.is-split \.episode-actions \.episode-action-complete,[\s\S]*?\.episode-layout\.is-split \.episode-actions \.episode-action-star,[\s\S]*?\.episode-layout\.is-split \.episode-actions \.episode-action-list\s*\{[^}]*display:\s*none/s);

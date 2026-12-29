@@ -2,9 +2,23 @@
 import { episodeCoverUrl } from "../../../../lib/episode-presentation";
 import { useEffect } from "react";
 import { WorkspaceTranscriptPanelSurface, WorkspacePlayerPanelSurface } from "./episode-workspace-panel-surfaces";
-import { usePlayer, type PlayerEpisode } from "../../../../components/PlayerProvider";
+import { useEpisodeLivePlayback, usePlayerControl, type PlayerEpisode } from "../../../../components/PlayerProvider";
 import type { EpisodeDetail } from "./episode-types";
 import { TranscriptReader, type TranscriptReaderProps } from "./transcript-reader";
+
+export type LiveTranscriptReaderProps = Omit<TranscriptReaderProps, "activeTime"> & {
+  episodeId: number;
+  idleTime?: number;
+};
+
+export function LiveTranscriptReader({
+  episodeId,
+  idleTime = 0,
+  ...readerProps
+}: LiveTranscriptReaderProps) {
+  const livePlayback = useEpisodeLivePlayback(episodeId);
+  return <TranscriptReader {...readerProps} activeTime={livePlayback ? livePlayback.position : idleTime} />;
+}
 
 export function asPlayerEpisode(detail: EpisodeDetail): PlayerEpisode {
   return {
@@ -18,9 +32,9 @@ export function WorkspaceTranscriptPanel({
   close,
   swap,
   ...readerProps
-}: TranscriptReaderProps & { close: () => void; swap: () => void }) {
+}: Omit<LiveTranscriptReaderProps, "variant"> & { close: () => void; swap: () => void }) {
   return <WorkspaceTranscriptPanelSurface close={close} swap={swap}>
-    <TranscriptReader {...readerProps} variant="panel" />
+    <LiveTranscriptReader {...readerProps} variant="panel" />
   </WorkspaceTranscriptPanelSurface>;
 }
 
@@ -28,12 +42,10 @@ export function WorkspacePlayerPanel({
   openTranscript,
   swap,
 }: {
-  detail: EpisodeDetail;
-  activeTime: number;
   openTranscript: (episode: PlayerEpisode, seconds: number) => boolean | void;
   swap: () => void;
 }) {
-  const player = usePlayer();
+  const player = usePlayerControl();
   const registerWorkspaceTranscriptHandler = player.registerWorkspaceTranscriptHandler;
 
   useEffect(

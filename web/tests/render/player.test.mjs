@@ -161,7 +161,8 @@ test("ships Clip Review and global player coexistence contracts", async () => {
 
   assert.match(provider, /useClipReview\(\{/);
   assert.match(provider, /usePlayerMedia\(\{/);
-  assert.match(provider, /pauseGlobalMedia: \(\) => audioRef\.current\?\.pause\(\)/);
+  assert.match(provider, /const pauseGlobalMedia = useCallback\(\(\) => audioRef\.current\?\.pause\(\), \[\]\)/);
+  assert.match(provider, /useClipReview\(\{[^}]*\bpauseGlobalMedia,/);
   assert.match(mediaHook, /const startEpisode[\s\S]*pauseClipReview\(\)/);
   assert.match(mediaHook, /await sync\.start\(episode\.id, startSeconds\)/);
   assert.match(clipReviewHook, /const startClipReview[\s\S]*pauseGlobalMedia\(\)/);

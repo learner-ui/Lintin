@@ -131,6 +131,12 @@ export function useMobileClipReviewPosition(clock: MobilePlayerClockStore, enabl
   );
 }
 
+/** Read the whole-second cursor without subscribing or borrowing another episode's time. */
+export function readMobileEpisodeSecond(clock: MobilePlayerClockStore, episodeID: number): number {
+  const snapshot = clock.getSnapshot();
+  return snapshot.episodeID === episodeID ? Math.floor(snapshot.position) : 0;
+}
+
 /**
  * Subscribes to the clock ONLY when `isCurrent` is true, and quantizes to integer seconds (`<= 1Hz`)
  * so row/header progress bars never re-render at 4Hz and non-active rows do 0 re-renders.
@@ -142,11 +148,7 @@ export function useMobileQuantizedEpisodePosition(
 ): number {
   return useSyncExternalStore(
     isCurrent ? clock.subscribe : NOOP_SUBSCRIBE,
-    () => {
-      if (!isCurrent) return 0;
-      const snap = clock.getSnapshot();
-      return snap.episodeID === episodeID ? Math.floor(snap.position) : 0;
-    },
+    () => isCurrent ? readMobileEpisodeSecond(clock, episodeID) : 0,
     () => 0,
   );
 }

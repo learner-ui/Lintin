@@ -16,6 +16,7 @@ import {
   projectedMindmap,
   projectedTranslationText,
 } from "./episode-translation";
+import type { LiveTranscriptReaderProps } from "./episode-workspace-side-panels";
 import type { TranscriptReaderProps } from "./transcript-reader";
 
 export type WorkspaceTabEntry = [WorkspaceTab, string, AppIconName];
@@ -25,10 +26,9 @@ type UseEpisodeWorkspaceProjectionOptions = {
   episodeId: number;
   activeWorkspaceMode: WorkspaceMode;
   tabs: WorkspaceTabEntry[];
-  activeTime: number;
+  idleTime: number;
   playerCurrentId?: number;
   playerDurationSeconds?: number | null;
-  playerCurrentTime: number;
   playerPlaying: boolean;
   playerQueueLength: number;
   activeTranslation: EpisodeTranslationOutput | null;
@@ -53,12 +53,11 @@ export type EpisodeWorkspaceProjection = {
   isCurrentEpisode: boolean;
   isInPlaybackQueue: boolean;
   playbackDuration: number;
-  playbackPosition: number;
   displayedMindmap: NonNullable<AIKnowledge["mindmap"]>;
   displayedMindmapOutline: OutlineItem[];
   splitLayout: boolean;
   visibleTabs: WorkspaceTabEntry[];
-  transcriptReaderProps: Omit<TranscriptReaderProps, "variant">;
+  transcriptReaderProps: Omit<LiveTranscriptReaderProps, "variant">;
 };
 
 export function useEpisodeWorkspaceProjection({
@@ -66,10 +65,9 @@ export function useEpisodeWorkspaceProjection({
   episodeId,
   activeWorkspaceMode,
   tabs,
-  activeTime,
+  idleTime,
   playerCurrentId,
   playerDurationSeconds,
-  playerCurrentTime,
   playerPlaying,
   playerQueueLength,
   activeTranslation,
@@ -133,10 +131,6 @@ export function useEpisodeWorkspaceProjection({
         state.queued || (isCurrentEpisode && playerQueueLength > 0),
       ),
       playbackDuration,
-      playbackPosition: Math.min(
-        playbackDuration,
-        Math.max(0, playerCurrentTime),
-      ),
       displayedMindmap,
       displayedMindmapOutline,
       splitLayout: activeWorkspaceMode !== "content",
@@ -145,9 +139,10 @@ export function useEpisodeWorkspaceProjection({
           ? tabs.filter(([value]) => value !== "transcript")
           : tabs,
       transcriptReaderProps: {
+        episodeId,
+        idleTime,
         sentences: detail.sentences,
         speakerNames,
-        activeTime,
         playing: isCurrentEpisode && playerPlaying,
         episodeTitle: detail.title,
         seek,
@@ -165,7 +160,6 @@ export function useEpisodeWorkspaceProjection({
       },
     };
   }, [
-    activeTime,
     activeTranslation,
     activeTranslationLanguage,
     activeWorkspaceMode,
@@ -173,11 +167,11 @@ export function useEpisodeWorkspaceProjection({
     detail,
     effectiveTranslationMode,
     episodeId,
+    idleTime,
     onMessage,
     onTranscriptFollowPlaybackChange,
     onTranscriptLocateConsumed,
     playerCurrentId,
-    playerCurrentTime,
     playerDurationSeconds,
     playerPlaying,
     playerQueueLength,

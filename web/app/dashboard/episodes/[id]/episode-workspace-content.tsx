@@ -17,7 +17,7 @@ import { createListOverHttp } from "../../lists/list-create-api";
 import { EpisodeHighlights } from "./episode-highlights";
 import { EpisodeKeywords } from "./episode-keywords";
 import { EpisodeShownotes } from "./episode-shownotes";
-import { TranscriptReader, type TranscriptReaderProps } from "./transcript-reader";
+import { LiveTranscriptReader, type LiveTranscriptReaderProps } from "./episode-workspace-side-panels";
 import { TranscriptGeneration } from "./episode-unprocessed-state";
 import type {
   AIKnowledge,
@@ -44,7 +44,7 @@ type EpisodeWorkspaceContentProps = {
   displayedMindmapOutline: OutlineItem[];
   activeTranslation: EpisodeTranslationOutput | null;
   effectiveTranslationMode: EpisodeTranslationDisplayMode;
-  transcriptReaderProps: Omit<TranscriptReaderProps, "variant">;
+  transcriptReaderProps: Omit<LiveTranscriptReaderProps, "variant">;
   processingJob: ProcessingJob | null;
   lists: NamedList[];
   onDeleteClip: (clip: EpisodeDetail["clips"][number], signal?: AbortSignal) => Promise<void>;
@@ -111,7 +111,7 @@ export function EpisodeWorkspaceContent({
       {effectiveWorkspaceTab === "transcript" ? (
         <div className="transcript-view">
           {detail.ai.review ? <AIReviewPanel artifact={detail.ai.review} seek={seek} /> : null}
-          {detail.sentences.length ? <TranscriptReader {...transcriptReaderProps} /> : !processingJob || !["PENDING", "RUNNING"].includes(processingJob.status) ? <TranscriptGeneration start={(trigger) => requestProcessConfirmation(trigger, "draft", false)} /> : null}
+          {detail.sentences.length ? <LiveTranscriptReader {...transcriptReaderProps} /> : !processingJob || !["PENDING", "RUNNING"].includes(processingJob.status) ? <TranscriptGeneration start={(trigger) => requestProcessConfirmation(trigger, "draft", false)} /> : null}
         </div>
       ) : null}
       {effectiveWorkspaceTab === "clips" ? <EpisodeClips

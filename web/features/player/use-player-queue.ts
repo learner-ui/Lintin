@@ -11,6 +11,10 @@ import {
 
 type PlayerText = (zh: string, en: string) => string;
 
+// A new array on every guest tick invalidates togglePlay and rebinds the global shortcuts.
+const EMPTY_QUEUE: PlayerEpisode[] = [];
+Object.freeze(EMPTY_QUEUE);
+
 type UsePlayerQueueOptions = {
   current: PlayerEpisode | null;
   request: PlayerApiRequest;
@@ -102,7 +106,7 @@ export function usePlayerQueue({ current, request, readOnly = false, enabled = t
   // Disabled reads stay unfetched and empty; mutations are already blocked by readOnly.
   return {
     clearQueue,
-    queue: enabled ? queue : [],
+    queue: enabled ? queue : EMPTY_QUEUE,
     queueError: enabled ? queueError : "",
     runQueueOperation,
     isQueueIdle,

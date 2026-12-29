@@ -26,7 +26,7 @@ import {
   toggleMobileEpisodePlayback,
 } from './active-player-snapshot';
 import { useMobilePlayback } from './MobilePlaybackProvider';
-import { useMobileClipReviewPosition, useMobileQuantizedEpisodePosition } from './mobile-player-clock';
+import { readMobileEpisodeSecond, useMobileClipReviewPosition } from './mobile-player-clock';
 import type { useNativePlayer } from './use-native-player';
 import { useQueueMetadata } from './use-queue-metadata';
 import { NativePlayerSurface } from './NativePlayerSurface';
@@ -78,17 +78,12 @@ function MobilePlayerHotkeys({
   overlays: ReturnType<typeof usePlayerOverlays>;
   navigate: (href: string) => void;
 }) {
-  const isCurrent = Boolean(episode && playback.state.episodeID === episode.id);
-  const quantizedPosition = useMobileQuantizedEpisodePosition(
-    playback.clock,
-    episode?.id ?? 0,
-    isCurrent,
-  );
-  const effectivePosition = isCurrent
-    ? quantizedPosition
-    : episode
-      ? (resolveResumePosition(episode, playback.state) ?? 0)
-      : 0;
+  const getCurrentTime = useCallback(() => {
+    if (!episode) return 0;
+    return playback.state.episodeID === episode.id
+      ? readMobileEpisodeSecond(playback.clock, episode.id)
+      : (resolveResumePosition(episode, playback.state) ?? 0);
+  }, [episode, playback]);
   const router = useMemo(() => ({ push: (href: string) => { void navigate(href); } }), [navigate]);
   const current = useMemo(() => (episode ? episodePresentation(episode).player : null), [episode]);
   const seek = useCallback((seconds: number) => {
@@ -111,7 +106,7 @@ function MobilePlayerHotkeys({
   usePlayerHotkeys({
     router,
     current,
-    currentTime: effectivePosition,
+    getCurrentTime,
     ...overlays,
     settingsMounted: overlays.settingsPresence !== 'unmounted',
     seek,
