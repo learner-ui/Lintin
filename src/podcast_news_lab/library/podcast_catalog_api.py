@@ -46,7 +46,7 @@ def create_podcast_catalog_router(service: PodcastCatalogService) -> APIRouter:
     def refresh_library_podcasts() -> dict[str, Any]:
         return service.refresh()
 
-    @router.post("/api/podcasts/{podcast_id}/catalog-refresh")
+    @router.post("/api/podcasts/{podcast_id:int}/catalog-refresh")
     def refresh_podcast_catalog(podcast_id: int) -> dict[str, Any]:
         try:
             return service.refresh_catalog(podcast_id=podcast_id)

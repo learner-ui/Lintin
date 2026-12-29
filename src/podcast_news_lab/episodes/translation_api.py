@@ -20,11 +20,11 @@ def create_episode_translation_router(
 ) -> APIRouter:
     router = APIRouter()
 
-    @router.get("/api/episodes/{episode_id}/translations")
+    @router.get("/api/episodes/{episode_id:int}/translations")
     def list_episode_translations(episode_id: int) -> list[dict[str, object]]:
         return translations.list_runs(episode_id)
 
-    @router.post("/api/episodes/{episode_id}/translations")
+    @router.post("/api/episodes/{episode_id:int}/translations")
     def translate_episode(
         episode_id: int,
         request: EpisodeTranslationRequest,

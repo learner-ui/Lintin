@@ -66,7 +66,7 @@ def create_clip_router(
     def list_clips(limit: int = Query(default=100, ge=1, le=500)) -> list[dict[str, Any]]:
         return service.list(limit=limit)
 
-    @router.put("/api/lists/{list_id}/clips/{clip_id}")
+    @router.put("/api/lists/{list_id:int}/clips/{clip_id}")
     def add_list_clip(list_id: int, clip_id: str) -> dict[str, Any]:
         try:
             return service.add_to_list(list_id, clip_id)

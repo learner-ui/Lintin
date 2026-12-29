@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -9,8 +10,13 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from podcast_news_lab.uploads.service import UploadAudioService, UploadError
 
 
-def create_upload_router(service: UploadAudioService) -> APIRouter:
+def create_upload_router(
+    service: UploadAudioService,
+    *,
+    episode_dependencies: Sequence[Any] = (),
+) -> APIRouter:
     router = APIRouter()
+    ep_deps = list(episode_dependencies)
 
     @router.post("/api/uploads")
     def upload_audio(
@@ -36,7 +42,7 @@ def create_upload_router(service: UploadAudioService) -> APIRouter:
     def upload_usage() -> dict[str, int | None]:  # used, limit, retention_days
         return service.usage()
 
-    @router.delete("/api/uploads/{episode_id}")
+    @router.delete("/api/uploads/{episode_id:int}", dependencies=ep_deps)
     def delete_upload(episode_id: int) -> dict[str, bool]:
         try:
             return service.delete(episode_id)

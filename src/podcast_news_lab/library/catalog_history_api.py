@@ -24,14 +24,14 @@ class HistoryResult(HistoryStatus):
 def create_catalog_history_router(service: CatalogHistoryService) -> APIRouter:
     router = APIRouter()
 
-    @router.get("/api/podcasts/{podcast_id}/catalog-history", response_model=HistoryStatus)
+    @router.get("/api/podcasts/{podcast_id:int}/catalog-history", response_model=HistoryStatus)
     def status(podcast_id: int):
         try:
             return service.status(podcast_id)
         except LookupError as error:
             raise HTTPException(404, "Podcast not found") from error
 
-    @router.post("/api/podcasts/{podcast_id}/catalog-history", response_model=HistoryResult)
+    @router.post("/api/podcasts/{podcast_id:int}/catalog-history", response_model=HistoryResult)
     def load(podcast_id: int, request: HistoryRequest):
         try:
             return service.load(podcast_id, request.request_key)

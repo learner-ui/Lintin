@@ -23,7 +23,7 @@ from podcast_news_lab.episodes.processing_service import (
 def create_episode_processing_router(service: EpisodeProcessingService) -> APIRouter:
     router = APIRouter()
 
-    @router.post("/api/episodes/{episode_id}/process")
+    @router.post("/api/episodes/{episode_id:int}/process")
     def process_episode(episode_id: int, request: ProcessRequest) -> dict[str, object]:
         try:
             return service.start(

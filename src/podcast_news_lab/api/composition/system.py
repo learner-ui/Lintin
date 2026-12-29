@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 from fastapi import FastAPI
 
@@ -24,6 +26,7 @@ def install_system(
     jobs: JobManager,
     hosted: bool = False,
     upload_retention_days: int | None = None,
+    episode_dependencies: Sequence[Any] = (),
 ) -> None:
     upload_service = UploadAudioService(
         data_root,
@@ -35,5 +38,15 @@ def install_system(
         retention_days=upload_retention_days if hosted else None,
     )
     app.include_router(create_system_router(SystemService(database)))
-    app.include_router(create_jobs_router(JobQueryService(database)))
-    app.include_router(create_upload_router(upload_service))
+    app.include_router(
+        create_jobs_router(
+            JobQueryService(database),
+            episode_dependencies=episode_dependencies,
+        )
+    )
+    app.include_router(
+        create_upload_router(
+            upload_service,
+            episode_dependencies=episode_dependencies,
+        )
+    )

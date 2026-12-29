@@ -13,7 +13,7 @@ class ListShareUpdate(BaseModel):
 def create_list_share_router(service: ListShareService) -> APIRouter:
     router = APIRouter()
 
-    @router.get("/api/lists/{list_id}/share")
+    @router.get("/api/lists/{list_id:int}/share")
     def read_share(list_id: int, response: Response) -> dict:
         response.headers["Cache-Control"] = "no-store"
         try:
@@ -21,7 +21,7 @@ def create_list_share_router(service: ListShareService) -> APIRouter:
         except LookupError as exc:
             raise HTTPException(404, str(exc)) from exc
 
-    @router.put("/api/lists/{list_id}/share")
+    @router.put("/api/lists/{list_id:int}/share")
     def update_share(list_id: int, request: ListShareUpdate) -> dict:
         try:
             return service.update(list_id, request.enabled)

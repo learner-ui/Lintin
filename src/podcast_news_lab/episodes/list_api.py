@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -9,8 +10,13 @@ from fastapi import APIRouter, HTTPException, Query
 from podcast_news_lab.episodes.list_service import EpisodeListService
 
 
-def create_episode_list_router(service: EpisodeListService) -> APIRouter:
+def create_episode_list_router(
+    service: EpisodeListService,
+    *,
+    episode_dependencies: Sequence[Any] = (),
+) -> APIRouter:
     router = APIRouter()
+    ep_deps = list(episode_dependencies)
 
     @router.get("/api/episodes")
     def episodes(
@@ -48,7 +54,7 @@ def create_episode_list_router(service: EpisodeListService) -> APIRouter:
     def dismiss_episode_inbox() -> dict[str, int]:
         return service.dismiss_inbox()
 
-    @router.delete("/api/episodes/{episode_id}/library")
+    @router.delete("/api/episodes/{episode_id:int}/library", dependencies=ep_deps)
     def remove_episode_from_library(episode_id: int) -> dict[str, bool]:
         try:
             return service.remove_from_library(episode_id)

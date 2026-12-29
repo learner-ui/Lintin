@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -42,6 +42,8 @@ def install_asr(
     episode_adapter_factory: Callable[..., Any] | None = None,
     on_episode_finished: Callable[[int], object] | None = None,
     pool_monitor: ASRPoolMonitor | None = None,
+    episode_dependencies: Sequence[Any] = (),
+    unlocked_dependencies: Sequence[Any] = (),
 ) -> ASRComposition:
     provider_store = ASRProviderStore(database, secret_store)
     run_store = ASRRunStore(database)
@@ -69,7 +71,10 @@ def install_asr(
         **verification_options,
     )
     app.include_router(create_asr_provider_router(provider_store, run_store, verification))
-    app.include_router(create_asr_run_router(run_store))
+    app.include_router(
+        create_asr_run_router(run_store),
+        dependencies=[*episode_dependencies, *unlocked_dependencies],
+    )
     app.include_router(create_pool_monitor_router(pool_monitor or ASRPoolMonitor()))
     return ASRComposition(
         provider_store=provider_store,

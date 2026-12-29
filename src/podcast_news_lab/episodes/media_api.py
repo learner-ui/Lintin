@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
@@ -18,11 +20,20 @@ from podcast_news_lab.episodes.media_service import (
 
 def create_episode_media_router(
     service: EpisodeMediaService,
+    *,
+    episode_dependencies: Sequence[Any] = (),
+    unlocked_dependencies: Sequence[Any] = (),
 ) -> APIRouter:
     router = APIRouter()
+    ep_deps = list(episode_dependencies)
+    export_deps = [*ep_deps, *unlocked_dependencies]
 
-    @router.get("/api/episodes/{episode_id}/audio")
-    @router.head("/api/episodes/{episode_id}/audio", include_in_schema=False)
+    @router.get("/api/episodes/{episode_id:int}/audio", dependencies=ep_deps)
+    @router.head(
+        "/api/episodes/{episode_id:int}/audio",
+        include_in_schema=False,
+        dependencies=ep_deps,
+    )
     def episode_audio(
         episode_id: int, request: Request, relay: bool = False, stream: bool = False
     ) -> Response:
@@ -59,7 +70,7 @@ def create_episode_media_router(
             headers={"Cache-Control": "no-store"},
         )
 
-    @router.get("/api/episodes/{episode_id}/export/{kind}")
+    @router.get("/api/episodes/{episode_id:int}/export/{kind}", dependencies=export_deps)
     def export_episode(episode_id: int, kind: str) -> Response:
         try:
             selection = service.export(episode_id, kind)

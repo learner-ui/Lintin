@@ -5,10 +5,14 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from podcast_news_lab.accounts.actor import submit_task_in_context
+from podcast_news_lab.accounts.api import (
+    episode_unlocked_dependency,
+    episode_visibility_dependency,
+)
 from podcast_news_lab.accounts.credits_service import CreditsService
 from podcast_news_lab.accounts.credits_store import CreditsStore
 from podcast_news_lab.ai_provider import SecretStore
@@ -145,6 +149,16 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    episode_visible_deps: tuple[Any, ...] = (
+        (Depends(episode_visibility_dependency(database)),)
+        if hosted_accounts is not None
+        else ()
+    )
+    episode_unlocked_deps: tuple[Any, ...] = (
+        (Depends(episode_unlocked_dependency(episode_locked)),)
+        if hosted_accounts is not None and episode_locked is not None
+        else ()
+    )
     install_system(
         app,
         database=database,
@@ -155,6 +169,7 @@ def create_app(
         upload_retention_days=(
             hosted_accounts.upload_retention_days if hosted_accounts is not None else None
         ),
+        episode_dependencies=episode_visible_deps,
     )
     asr = install_asr(
         app,
@@ -167,6 +182,8 @@ def create_app(
         episode_adapter_factory=asr_episode_adapter_factory,
         on_episode_finished=on_episode_finished,
         pool_monitor=asr_pool_monitor,
+        episode_dependencies=episode_visible_deps,
+        unlocked_dependencies=episode_unlocked_deps,
     )
     ai = install_ai(
         app,
@@ -194,6 +211,8 @@ def create_app(
             else None
         ),
         ai_feature_credits=credits if hosted_accounts is not None else None,
+        episode_dependencies=episode_visible_deps,
+        unlocked_dependencies=episode_unlocked_deps,
     )
 
     def episode_processed(episode_id: int) -> bool | None:
@@ -203,7 +222,13 @@ def create_app(
             return None
         return persistence.has_source_transcript(episode_id)
 
-    install_credits(app, store=credits_store, service=credits, episode_processed=episode_processed)
+    install_credits(
+        app,
+        store=credits_store,
+        service=credits,
+        episode_processed=episode_processed,
+        episode_dependencies=episode_visible_deps,
+    )
 
     install_library(
         app,
@@ -215,6 +240,8 @@ def create_app(
         ai=ai,
         hosted=hosted_accounts is not None,
         ai_feature_credits=credits if hosted_accounts is not None else None,
+        episode_dependencies=episode_visible_deps,
+        unlocked_dependencies=episode_unlocked_deps,
     )
     install_search(
         app,
@@ -227,6 +254,7 @@ def create_app(
         credits=credits,
         episode_locked=episode_locked,
         hosted=hosted_accounts is not None,
+        episode_dependencies=episode_visible_deps,
     )
     if hosted_accounts is not None and public_samples is not None:
         # Guest preview surface: mounted last, matched by RequireSession's allowlist.

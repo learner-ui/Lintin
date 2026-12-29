@@ -63,7 +63,7 @@ def create_public_router(service: PublicViewService) -> APIRouter:
         response.headers.update(NO_STORE)
         return service.search(q, limit=limit, offset=offset)
 
-    @router.get("/episodes/{episode_id}")
+    @router.get("/episodes/{episode_id:int}")
     def episode(episode_id: int, include_related: bool = Query(default=True)) -> Response:
         return Response(
             content=service.episode_json(episode_id, include_related=include_related),
@@ -71,27 +71,27 @@ def create_public_router(service: PublicViewService) -> APIRouter:
             headers=NO_STORE,
         )
 
-    @router.get("/episodes/{episode_id}/related")
+    @router.get("/episodes/{episode_id:int}/related")
     def related(response: Response, episode_id: int) -> list[dict[str, Any]]:
         response.headers.update(NO_STORE)
         return service.related(episode_id)
 
-    @router.get("/episodes/{episode_id}/metadata")
+    @router.get("/episodes/{episode_id:int}/metadata")
     def metadata(response: Response, episode_id: int) -> dict[str, Any]:
         response.headers.update(NO_STORE)
         return service.metadata(episode_id)
 
-    @router.get("/episodes/{episode_id}/translations")
+    @router.get("/episodes/{episode_id:int}/translations")
     def translations(response: Response, episode_id: int) -> list[dict[str, Any]]:
         response.headers.update(NO_STORE)
         return service.translations(episode_id)
 
-    @router.get("/podcasts/{podcast_id}")
+    @router.get("/podcasts/{podcast_id:int}")
     def podcast(response: Response, podcast_id: int) -> dict[str, Any]:
         response.headers.update(NO_STORE)
         return service.podcast(podcast_id)
 
-    @router.get("/podcasts/{podcast_id}/episodes")
+    @router.get("/podcasts/{podcast_id:int}/episodes")
     def podcast_episodes(
         response: Response,
         podcast_id: int,
@@ -131,7 +131,7 @@ def create_sample_admin_router(service: PublicViewService) -> APIRouter:
             raise HTTPException(404, "Episode not found or private")
         return {"published": True, "episode_id": episode_id}
 
-    @router.delete("/api/admin/public-samples/{episode_id}")
+    @router.delete("/api/admin/public-samples/{episode_id:int}")
     def revoke(request: Request, response: Response, episode_id: int) -> dict[str, Any]:
         response.headers.update(NO_STORE)
         require_admin(request)

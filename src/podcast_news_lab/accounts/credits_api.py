@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
@@ -22,9 +22,11 @@ def create_credits_router(
     service: CreditsService,
     *,
     episode_processed: Callable[[int], bool | None],
+    episode_dependencies: Sequence[Any] = (),
 ) -> APIRouter:
     """`episode_processed` returns None for an unknown episode."""
     router = APIRouter()
+    ep_deps = list(episode_dependencies)
 
     def _summary(user_id: int, credits: dict[str, Any]) -> dict[str, Any]:
         return {
@@ -60,7 +62,7 @@ def create_credits_router(
             raise HTTPException(403, str(exc)) from exc
         return {"success": success, "message": message, **_summary(user_id, credits)}
 
-    @router.post("/api/episodes/{episode_id}/unlock")
+    @router.post("/api/episodes/{episode_id:int}/unlock", dependencies=ep_deps)
     def unlock_episode(episode_id: int) -> dict[str, Any]:
         processed = episode_processed(episode_id)
         if processed is None:
@@ -74,7 +76,7 @@ def create_credits_router(
         except CreditsUserNotFound as exc:
             raise HTTPException(403, str(exc)) from exc
 
-    @router.get("/api/episodes/{episode_id}/estimate-credits")
+    @router.get("/api/episodes/{episode_id:int}/estimate-credits", dependencies=ep_deps)
     def estimate_episode_credits(episode_id: int) -> dict[str, Any]:
         info = store.get_episode_estimate(episode_id)
         if info is None:

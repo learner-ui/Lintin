@@ -12,7 +12,7 @@ from podcast_news_lab.search.preview_service import SearchPreviewNotFound, Searc
 def create_search_preview_router(service: SearchPreviewService) -> APIRouter:
     router = APIRouter()
 
-    @router.get("/api/search/preview/{kind}/{item_id}")
+    @router.get("/api/search/preview/{kind}/{item_id:int}")
     def search_preview(kind: Literal["episode", "podcast"], item_id: int) -> dict[str, Any]:
         try:
             return service.preview(kind, item_id)

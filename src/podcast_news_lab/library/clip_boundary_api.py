@@ -18,7 +18,7 @@ class ClipBoundaryRequest(BaseModel):
 def create_clip_boundary_router(service: ClipBoundaryService) -> APIRouter:
     router = APIRouter()
 
-    @router.post("/api/episodes/{episode_id}/clip-range")
+    @router.post("/api/episodes/{episode_id:int}/clip-range")
     def plan(episode_id: int, request: ClipBoundaryRequest) -> dict:
         if not request.confirmed:
             raise HTTPException(422, "Explicit selection confirmation is required")

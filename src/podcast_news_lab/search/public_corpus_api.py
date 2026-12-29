@@ -77,7 +77,7 @@ def create_public_corpus_router(
             raise HTTPException(400, str(exc)) from exc
         return _source_payload(source)
 
-    @router.patch("/feeds/{source_id}")
+    @router.patch("/feeds/{source_id:int}")
     def update_feed(
         source_id: int, request: UpdatePublicFeedRequest
     ) -> dict[str, object]:
@@ -87,7 +87,7 @@ def create_public_corpus_router(
             raise HTTPException(404, str(exc)) from exc
         return _source_payload(source)
 
-    @router.post("/feeds/{source_id}/sync")
+    @router.post("/feeds/{source_id:int}/sync")
     def sync_feed(
         source_id: int, request: SyncPublicFeedRequest
     ) -> dict[str, object]:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
@@ -31,14 +32,19 @@ def _raise_list_error(exc: Exception) -> None:
     raise AssertionError(f"Unsupported list error: {exc}")
 
 
-def create_list_router(service: ListService) -> APIRouter:
+def create_list_router(
+    service: ListService,
+    *,
+    episode_dependencies: Sequence[Any] = (),
+) -> APIRouter:
     router = APIRouter()
+    ep_deps = list(episode_dependencies)
 
     @router.get("/api/lists")
     def list_collections() -> list[dict[str, Any]]:
         return service.list_all()
 
-    @router.get("/api/lists/{list_id}")
+    @router.get("/api/lists/{list_id:int}")
     def get_list(list_id: int) -> dict[str, Any]:
         try:
             return service.detail(list_id)
@@ -59,7 +65,7 @@ def create_list_router(service: ListService) -> APIRouter:
             _raise_list_error(exc)
         raise AssertionError("unreachable")
 
-    @router.put("/api/lists/{list_id}")
+    @router.put("/api/lists/{list_id:int}")
     def update_list(list_id: int, request: ListUpdate) -> dict[str, Any]:
         try:
             return service.update(
@@ -72,7 +78,7 @@ def create_list_router(service: ListService) -> APIRouter:
             _raise_list_error(exc)
         raise AssertionError("unreachable")
 
-    @router.put("/api/lists/{list_id}/episodes/{episode_id}")
+    @router.put("/api/lists/{list_id:int}/episodes/{episode_id:int}", dependencies=ep_deps)
     def add_list_episode(list_id: int, episode_id: int) -> dict[str, Any]:
         try:
             return service.add_episode(list_id, episode_id)
@@ -80,7 +86,7 @@ def create_list_router(service: ListService) -> APIRouter:
             _raise_list_error(exc)
         raise AssertionError("unreachable")
 
-    @router.put("/api/lists/{list_id}/podcasts/{podcast_id}")
+    @router.put("/api/lists/{list_id:int}/podcasts/{podcast_id:int}")
     def add_list_podcast(list_id: int, podcast_id: int) -> dict[str, Any]:
         try:
             return service.add_podcast(list_id, podcast_id)
@@ -88,7 +94,7 @@ def create_list_router(service: ListService) -> APIRouter:
             _raise_list_error(exc)
         raise AssertionError("unreachable")
 
-    @router.delete("/api/podcasts/{podcast_id}/list")
+    @router.delete("/api/podcasts/{podcast_id:int}/list")
     def remove_podcast_list(podcast_id: int) -> dict[str, Any]:
         try:
             return service.remove_podcast(podcast_id)
@@ -96,7 +102,7 @@ def create_list_router(service: ListService) -> APIRouter:
             _raise_list_error(exc)
         raise AssertionError("unreachable")
 
-    @router.delete("/api/lists/{list_id}/episodes/{episode_id}")
+    @router.delete("/api/lists/{list_id:int}/episodes/{episode_id:int}", dependencies=ep_deps)
     def remove_list_episode(list_id: int, episode_id: int) -> dict[str, Any]:
         try:
             return service.remove_episode(list_id, episode_id)
@@ -104,7 +110,7 @@ def create_list_router(service: ListService) -> APIRouter:
             _raise_list_error(exc)
         raise AssertionError("unreachable")
 
-    @router.delete("/api/lists/{list_id}")
+    @router.delete("/api/lists/{list_id:int}")
     def delete_list(list_id: int) -> dict[str, Any]:
         try:
             return service.delete(list_id)
