@@ -1,4 +1,5 @@
 import socket
+import sys
 
 import pytest
 from fastapi import FastAPI
@@ -55,12 +56,16 @@ def test_preview_rejects_private_network_and_credentials(monkeypatch, url):
 
 @pytest.mark.parametrize("address", ["198.18.1.32", "::ffff:0:c612:120"])
 def test_https_public_hostname_supports_macos_fake_dns(monkeypatch, address):
+    monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", (address, 443))])
     validate_preview_url("https://example.org/feed")
     with pytest.raises(ValueError):
         validate_preview_url("http://example.org/feed")
     with pytest.raises(ValueError):
         validate_preview_url("https://198.18.1.32/feed")
+    monkeypatch.setattr(sys, "platform", "linux")
+    with pytest.raises(ValueError):
+        validate_preview_url("https://example.org/feed")
 
 
 def test_preview_stops_after_first_complete_item(monkeypatch):

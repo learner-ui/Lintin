@@ -12,7 +12,9 @@ from podcast_news_lab.schemas import EpisodeRecord, FeedResult, PodcastRecord
 from tests.api.support import seeded_client
 
 
-def test_podcast_import_launches_metadata_only_refresh(tmp_path: Path, monkeypatch) -> None:
+def test_podcast_import_launches_metadata_only_refresh(
+    tmp_path: Path, monkeypatch, public_feed_dns
+) -> None:
     captured: dict[str, Any] = {}
 
     def fake_launch(self, **kwargs):  # noqa: ANN001, ANN202
@@ -50,7 +52,7 @@ def test_podcast_import_launches_metadata_only_refresh(tmp_path: Path, monkeypat
 
 
 def test_private_podcast_import_stays_out_of_public_catalog_and_unfollowed(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, public_feed_dns
 ) -> None:
     captured: dict[str, Any] = {}
 

@@ -106,14 +106,7 @@ class PodcastCatalogService:
                 validate_external_url(url)
             except ExternalSourceError as exc:
                 raise PodcastImportBadRequest(str(exc)) from exc
-            if youtube is None:
-                try:
-                    validate_outbound_url(url)
-                except (OutboundURLRejected, OSError) as exc:
-                    raise PodcastImportBadRequest(
-                        "Use a public HTTP or HTTPS URL without private or local addresses"
-                    ) from exc
-        else:
+        if youtube is None:
             try:
                 validate_outbound_url(url)
             except (OutboundURLRejected, OSError) as exc:

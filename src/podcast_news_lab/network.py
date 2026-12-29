@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 import socket
+import sys
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
@@ -12,7 +13,6 @@ from urllib.parse import SplitResult, urljoin, urlsplit
 
 import httpcore
 import httpx
-from httpcore._backends.sync import SyncBackend
 
 MAX_OUTBOUND_REDIRECTS = 6
 ALLOWED_OUTBOUND_SCHEMES = frozenset({"http", "https"})
@@ -68,25 +68,29 @@ def _is_allowed_ip(address: str, *, scheme: str, hostname: str) -> bool:
     # never admit literal/private addresses or plain HTTP via this exception.
     if _is_ip_literal(hostname):
         return False
-    return scheme == "https" and mapped in _MACOS_FAKE_IP_NETWORK
+    return sys.platform == "darwin" and scheme == "https" and mapped in _MACOS_FAKE_IP_NETWORK
 
 
 def validate_outbound_url_syntax(url: str) -> SplitResult:
     """Validate URL scheme, host syntax, credentials, port, and literal IP safety."""
-    if not isinstance(url, str) or not url or any(ch in url for ch in ("\r", "\n", "\x00")):
+    if not isinstance(url, str) or not url or any(ord(ch) < 32 or ord(ch) == 127 for ch in url):
         raise OutboundURLRejected("Use a public HTTP or HTTPS URL without credentials")
-    parsed = urlsplit(url)
-    scheme = parsed.scheme.lower()
-    hostname = (parsed.hostname or "").lower()
     try:
-        port = parsed.port
-    except ValueError as exc:
+        # Catch malformed authorities before dispatch. Pin the same ASCII host
+        # HTTPX passes to the transport, including for internationalized names.
+        raw = urlsplit(url)
+        port = raw.port
+        parsed = urlsplit(str(httpx.URL(url)))
+        hostname = parsed.hostname or ""
+    except (ValueError, httpx.InvalidURL) as exc:
         raise OutboundURLRejected("Use a public HTTP or HTTPS URL without credentials") from exc
     if (
-        scheme not in ALLOWED_OUTBOUND_SCHEMES
+        parsed.scheme not in ALLOWED_OUTBOUND_SCHEMES
+        or not raw.hostname
         or not hostname
-        or parsed.username
-        or parsed.password
+        or "@" in raw.netloc
+        or "%" in hostname
+        or "\\" in raw.netloc
         or port not in ALLOWED_OUTBOUND_PORTS
     ):
         raise OutboundURLRejected("Use a public HTTP or HTTPS URL without credentials")
@@ -100,7 +104,7 @@ def validate_outbound_url_syntax(url: str) -> SplitResult:
         raise OutboundURLRejected("Outbound requests require a public network address")
 
     if _is_ip_literal(hostname):
-        if not _is_allowed_ip(hostname, scheme=scheme, hostname=hostname):
+        if not _is_allowed_ip(hostname, scheme=parsed.scheme, hostname=hostname):
             raise OutboundURLRejected("Outbound requests require a public network address")
     elif "." not in normalized_host:
         raise OutboundURLRejected("Outbound requests require a public network address")
@@ -124,7 +128,10 @@ def validate_outbound_url(url: str, *, resolve_dns: bool = True) -> ValidatedOut
             addresses=(),
         )
 
-    infos = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
+    try:
+        infos = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
+    except UnicodeError as exc:
+        raise OutboundURLRejected("Invalid outbound hostname") from exc
     if not infos:
         raise OutboundURLRejected("Outbound requests require a public network address")
 
@@ -147,7 +154,7 @@ def validate_outbound_url(url: str, *, resolve_dns: bool = True) -> ValidatedOut
     )
 
 
-class _PinnedNetworkBackend(SyncBackend):
+class _PinnedNetworkBackend(httpcore.SyncBackend):
     """Connect only to pre-validated public IPs and verify the connected peer address."""
 
     def __init__(self, pinned: dict[tuple[str, int], ValidatedOutboundURL]) -> None:
@@ -164,8 +171,7 @@ class _PinnedNetworkBackend(SyncBackend):
         key = (host.lower(), port)
         target = self._pinned.get(key)
         if target is None:
-            scheme = "https" if port == 443 else "http"
-            target = validate_outbound_url(f"{scheme}://{host}:{port}/", resolve_dns=True)
+            raise OutboundURLRejected("Missing validated network address")
 
         last_exc: Exception | None = None
         for ip in target.addresses:
@@ -177,15 +183,21 @@ class _PinnedNetworkBackend(SyncBackend):
                     local_address=local_address,
                     socket_options=socket_options,
                 )
-            except Exception as exc:
+            except (httpcore.ConnectError, httpcore.ConnectTimeout, OSError) as exc:
                 last_exc = exc
                 continue
-            peer = stream.get_extra_info("server_addr")
-            if isinstance(peer, tuple) and peer:
-                peer_ip = str(peer[0])
-                if not _is_allowed_ip(peer_ip, scheme=target.scheme, hostname=target.hostname):
-                    stream.close()
-                    raise OutboundURLRejected("Outbound requests require a public network address")
+            try:
+                peer = stream.get_extra_info("server_addr")
+                if (
+                    not isinstance(peer, tuple)
+                    or len(peer) < 2
+                    or peer[1] != port
+                    or _unwrap_ip(peer[0]) != _unwrap_ip(ip)
+                ):
+                    raise ValueError("Unexpected peer address")
+            except (ValueError, OSError, TypeError, AttributeError) as exc:
+                stream.close()
+                raise OutboundURLRejected("Could not verify the connected peer") from exc
             return stream
 
         if last_exc is not None:
@@ -242,7 +254,10 @@ def open_validated_stream(
                 if hop >= max_redirects:
                     raise OutboundURLRejected("Outbound URL redirects too many times")
                 response.close()
-                current_url = urljoin(current_url, location)
+                try:
+                    current_url = urljoin(current_url, location)
+                except ValueError as exc:
+                    raise OutboundURLRejected("Invalid redirect destination") from exc
                 continue
             yield response, current_url
             return

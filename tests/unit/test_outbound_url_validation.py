@@ -7,10 +7,13 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 
+import httpcore
 import httpx
 import pytest
 import respx
+from tenacity import wait_none
 
 from podcast_news_lab.config import DownloadConfig
 from podcast_news_lab.db import Database
@@ -18,6 +21,7 @@ from podcast_news_lab.download.manager import DownloadManager, PermanentDownload
 from podcast_news_lab.feeds.rss import RSSParseError, fetch_rss_conditionally, parse_rss_bytes
 from podcast_news_lab.jobs import JobManager
 from podcast_news_lab.library.clip_stream import ClipSourceUnavailable, StreamedClipMedia
+from podcast_news_lab.library.feed_preview_service import fetch_preview_bytes
 from podcast_news_lab.network import (
     OutboundURLRejected,
     ValidatedOutboundURL,
@@ -111,6 +115,10 @@ def _fake_public_dns(host_ips: dict[str, list[str]]):
         "http://[::ffff:169.254.169.254]/feed.xml",
         "http://[::ffff:0:7f00:1]/feed.xml",
         "https://user:pass@example.org/feed.xml",
+        "https://[example.org/feed",
+        "https://bad host.example/rss",
+        "https://@example.org/feed",
+        "https://bad\thost.example/rss",
         "http://example.org:8080/feed.xml",
         "file:///etc/passwd",
         "ftp://example.org/feed.xml",
@@ -119,6 +127,42 @@ def _fake_public_dns(host_ips: dict[str, list[str]]):
 def test_validate_outbound_url_rejects_non_public_and_malformed_urls(url: str) -> None:
     with pytest.raises(OutboundURLRejected):
         validate_outbound_url(url)
+
+
+@pytest.mark.parametrize("code,attempts", [(socket.EAI_AGAIN, 4), (socket.EAI_NONAME, 1)])
+def test_rss_retries_only_temporary_dns_errors(monkeypatch, code, attempts):
+    lookup = Mock(side_effect=socket.gaierror(code, "DNS failure"))
+    monkeypatch.setattr(socket, "getaddrinfo", lookup)
+    fetch = fetch_rss_conditionally.retry_with(wait=wait_none())
+    with pytest.raises(socket.gaierror):
+        fetch("https://feeds.example.org/rss", 1)
+    assert lookup.call_count == attempts
+
+
+@respx.mock
+def test_rss_recovers_from_a_temporary_dns_error(monkeypatch):
+    lookup = Mock(side_effect=[
+        socket.gaierror(socket.EAI_AGAIN, "temporary failure"),
+        [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))],
+    ])
+    monkeypatch.setattr(socket, "getaddrinfo", lookup)
+    url = "https://feeds.example.org/rss"
+    route = respx.get(url).respond(200, content=PUBLIC_RSS)
+    result = fetch_rss_conditionally.retry_with(wait=wait_none())(url, 1)
+    assert result.feed is not None and result.feed.podcast.title == "Public Show"
+    assert lookup.call_count == 2
+    assert route.call_count == 1
+
+
+def test_preview_reuses_validated_dns_at_the_actual_connection(monkeypatch):
+    lookup = Mock(wraps=_fake_public_dns({"feeds.example.org": ["93.184.216.34"]}))
+    connect = Mock(side_effect=RuntimeError("stop before socket"))
+    monkeypatch.setattr(socket, "getaddrinfo", lookup)
+    monkeypatch.setattr(httpcore.SyncBackend, "connect_tcp", connect)
+    with pytest.raises(RuntimeError, match="stop before socket"):
+        fetch_preview_bytes("https://feeds.example.org/rss")
+    assert lookup.call_count == 1
+    assert connect.call_args.args[:2] == ("93.184.216.34", 443)
 
 
 @pytest.mark.parametrize(
@@ -185,10 +229,7 @@ def test_pinned_network_backend_connects_to_pinned_ip_and_verifies_peer(
         connected_hosts.append(host)
         return FakeStream(host)
 
-    monkeypatch.setattr(
-        "httpcore._backends.sync.SyncBackend.connect_tcp",
-        fake_super_connect,
-    )
+    monkeypatch.setattr(httpcore.SyncBackend, "connect_tcp", fake_super_connect)
     # Even if DNS rebinds to 127.0.0.1 later, pinned IP is used.
     monkeypatch.setattr(
         socket,
@@ -208,16 +249,17 @@ def test_pinned_network_backend_connects_to_pinned_ip_and_verifies_peer(
     stream = backend.connect_tcp("rebind.example.org", 443)
     assert connected_hosts == ["93.184.216.34"]
     assert not stream.closed
+    with pytest.raises(OutboundURLRejected, match="Missing validated"):
+        backend.connect_tcp("other.example.org", 443)
+    assert connected_hosts == ["93.184.216.34"]
 
     # If the underlying socket somehow reports a non-global peer address, close and reject it.
-    bad_stream = FakeStream("127.0.0.1")
-    monkeypatch.setattr(
-        "httpcore._backends.sync.SyncBackend.connect_tcp",
-        lambda self, host, port, **kwargs: bad_stream,
-    )
-    with pytest.raises(OutboundURLRejected):
-        backend.connect_tcp("rebind.example.org", 443)
-    assert bad_stream.closed
+    for other_ip in ("127.0.0.1", "93.184.216.35"):
+        bad_stream = FakeStream(other_ip)
+        monkeypatch.setattr(httpcore.SyncBackend, "connect_tcp", Mock(return_value=bad_stream))
+        with pytest.raises(OutboundURLRejected):
+            backend.connect_tcp("rebind.example.org", 443)
+        assert bad_stream.closed
 
 
 @pytest.mark.parametrize(
@@ -231,6 +273,8 @@ def test_pinned_network_backend_connects_to_pinned_ip_and_verifies_peer(
         "http://192.168.1.1/feed.xml?token=supersecret",
         "http://169.254.169.254/latest/meta-data/?token=supersecret",
         "http://[::ffff:127.0.0.1]/feed.xml?token=supersecret",
+        "https://[example.org/feed?token=supersecret",
+        "https://bad host.example/feed?token=supersecret",
     ],
 )
 def test_import_podcast_api_rejects_non_public_urls_with_http_400(

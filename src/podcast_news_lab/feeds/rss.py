@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import socket
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -314,6 +315,9 @@ def _response_validator(value: str | None, *, maximum_length: int) -> str | None
 
 
 def _transient_fetch_error(error: BaseException) -> bool:
+    # Resolution now happens before HTTPX can wrap a transient resolver failure.
+    if isinstance(error, socket.gaierror):
+        return error.errno == socket.EAI_AGAIN
     # Certificate failures cannot recover through immediate retries. Keep TLS
     # verification enabled and let the caller choose a verified alternate source.
     if "CERTIFICATE_VERIFY_FAILED" in str(error):

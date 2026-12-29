@@ -10,11 +10,15 @@ from typing import Any
 import httpx
 
 from podcast_news_lab.feeds.rss import parse_rss_bytes
-from podcast_news_lab.network import open_validated_stream, validate_outbound_url
+from podcast_news_lab.network import (
+    ValidatedOutboundURL,
+    open_validated_stream,
+    validate_outbound_url,
+)
 
 
-def validate_preview_url(url: str) -> None:
-    validate_outbound_url(url)
+def validate_preview_url(url: str) -> ValidatedOutboundURL:
+    return validate_outbound_url(url)
 
 
 def fetch_preview_bytes(

@@ -129,7 +129,7 @@ def test_refresh_dispatch_identity_and_atomic_failure(tmp_path: Path, url: str, 
 
 @pytest.mark.parametrize("status,attempts", [(502, 2), (503, 2), (504, 2), (403, 1), (404, 1)])
 @respx.mock
-def test_rss_transient_status_retry(status: int, attempts: int):
+def test_rss_transient_status_retry(status: int, attempts: int, public_feed_dns):
     route = respx.get("https://example.com/feed.xml").mock(
         side_effect=[
             httpx.Response(status),
@@ -146,7 +146,7 @@ def test_rss_transient_status_retry(status: int, attempts: int):
 
 
 @respx.mock
-def test_rss_retry_exhaustion_is_bounded():
+def test_rss_retry_exhaustion_is_bounded(public_feed_dns):
     route = respx.get("https://example.com/feed.xml").respond(503)
     with pytest.raises(httpx.HTTPStatusError):
         fetch_rss_conditionally.retry_with(wait=wait_none())("https://example.com/feed.xml", 3)
