@@ -25,6 +25,11 @@ from podcast_news_lab.download.integrity import (
     validate_existing,
 )
 from podcast_news_lab.logging import log_event
+from podcast_news_lab.network import (
+    MAX_OUTBOUND_REDIRECTS,
+    OutboundURLRejected,
+    open_validated_stream,
+)
 
 TRANSIENT_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
 
@@ -296,30 +301,33 @@ class DownloadManager:
         if existing:
             headers["Range"] = f"bytes={existing}-"
         timeout = httpx.Timeout(self.config.timeout_seconds, connect=30)
-        with (
-            httpx.Client(
-                follow_redirects=self.config.follow_redirects,
+        max_redirects = MAX_OUTBOUND_REDIRECTS if self.config.follow_redirects else 0
+        try:
+            with open_validated_stream(
+                url,
+                headers=headers,
                 timeout=timeout,
-            ) as client,
-            client.stream("GET", url, headers=headers) as response,
-        ):
-            status = response.status_code
-            if status in TRANSIENT_STATUS:
-                raise httpx.HTTPStatusError(
-                    f"transient HTTP {status}",
-                    request=response.request,
-                    response=response,
-                )
-            if 400 <= status < 500:
-                raise PermanentDownloadError(f"permanent HTTP {status} for {url}")
-            response.raise_for_status()
-            append = existing > 0 and status == 206
-            mode = "ab" if append else "wb"
-            if existing and not append:
-                self.logger.info("服务器未接受 Range，从头重下: %s", part_path.name)
-            with part_path.open(mode) as handle:
-                for chunk in response.iter_bytes(chunk_size=1024 * 1024):
-                    if chunk:
-                        handle.write(chunk)
-                handle.flush()
-                os.fsync(handle.fileno())
+                max_redirects=max_redirects,
+            ) as (response, _final_url):
+                status = response.status_code
+                if status in TRANSIENT_STATUS:
+                    raise httpx.HTTPStatusError(
+                        f"transient HTTP {status}",
+                        request=response.request,
+                        response=response,
+                    )
+                if 400 <= status < 500:
+                    raise PermanentDownloadError(f"permanent HTTP {status} for {url}")
+                response.raise_for_status()
+                append = existing > 0 and status == 206
+                mode = "ab" if append else "wb"
+                if existing and not append:
+                    self.logger.info("服务器未接受 Range，从头重下: %s", part_path.name)
+                with part_path.open(mode) as handle:
+                    for chunk in response.iter_bytes(chunk_size=1024 * 1024):
+                        if chunk:
+                            handle.write(chunk)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+        except OutboundURLRejected as exc:
+            raise PermanentDownloadError("Audio URL requires a public network address") from exc

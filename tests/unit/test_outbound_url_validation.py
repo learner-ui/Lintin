@@ -1,0 +1,508 @@
+from __future__ import annotations
+
+import logging
+import socket
+import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+import respx
+
+from podcast_news_lab.config import DownloadConfig
+from podcast_news_lab.db import Database
+from podcast_news_lab.download.manager import DownloadManager, PermanentDownloadError
+from podcast_news_lab.feeds.rss import RSSParseError, fetch_rss_conditionally, parse_rss_bytes
+from podcast_news_lab.jobs import JobManager
+from podcast_news_lab.library.clip_stream import ClipSourceUnavailable, StreamedClipMedia
+from podcast_news_lab.network import (
+    OutboundURLRejected,
+    ValidatedOutboundURL,
+    _PinnedNetworkBackend,
+    validate_outbound_url,
+)
+from tests.api.support import seeded_client
+
+PUBLIC_RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Public Show</title>
+    <item>
+      <title>Episode 1</title>
+      <guid>ep-1</guid>
+      <pubDate>Wed, 03 Jun 2026 08:00:00 GMT</pubDate>
+      <enclosure url="https://cdn.example.org/ep1.mp3" length="1234" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>"""
+
+
+class _StubServer:
+    def __init__(self) -> None:
+        self.requests: list[str] = []
+        outer = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:  # noqa: N802
+                outer.requests.append(self.path)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain")
+                self.end_headers()
+                self.wfile.write(b"internal-secret")
+
+            def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+                return
+
+        self._server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.port = self._server.server_address[1]
+        self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
+        self._thread.start()
+
+    def close(self) -> None:
+        self._server.shutdown()
+        self._server.server_close()
+        self._thread.join(timeout=5)
+
+
+@pytest.fixture
+def loopback_stub() -> _StubServer:
+    stub = _StubServer()
+    try:
+        yield stub
+    finally:
+        stub.close()
+
+
+def _fake_public_dns(host_ips: dict[str, list[str]]):
+    def fake_getaddrinfo(
+        host: str, port: int, *args: Any, **kwargs: Any
+    ) -> list[tuple[int, int, int, str, tuple[str, int]]]:
+        ips = host_ips.get(host.lower())
+        if ips is None:
+            raise socket.gaierror(-2, "Name or service not known")
+        result = []
+        for ip in ips:
+            family = socket.AF_INET6 if ":" in ip else socket.AF_INET
+            sockaddr: Any = (ip, port, 0, 0) if family == socket.AF_INET6 else (ip, port)
+            result.append((family, socket.SOCK_STREAM, 6, "", sockaddr))
+        return result
+
+    return fake_getaddrinfo
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1/feed.xml",
+        "http://127.0.0.1:80/feed.xml",
+        "http://[::1]/feed.xml",
+        "http://localhost/feed.xml",
+        "http://sub.localhost/feed.xml",
+        "http://10.0.0.1/feed.xml",
+        "http://172.16.0.1/feed.xml",
+        "http://192.168.1.10/feed.xml",
+        "http://169.254.169.254/latest/meta-data/",
+        "http://[fe80::1]/feed.xml",
+        "http://[::ffff:127.0.0.1]/feed.xml",
+        "http://[::ffff:10.0.0.1]/feed.xml",
+        "http://[::ffff:169.254.169.254]/feed.xml",
+        "http://[::ffff:0:7f00:1]/feed.xml",
+        "https://user:pass@example.org/feed.xml",
+        "http://example.org:8080/feed.xml",
+        "file:///etc/passwd",
+        "ftp://example.org/feed.xml",
+    ],
+)
+def test_validate_outbound_url_rejects_non_public_and_malformed_urls(url: str) -> None:
+    with pytest.raises(OutboundURLRejected):
+        validate_outbound_url(url)
+
+
+@pytest.mark.parametrize(
+    "resolved_ips",
+    [
+        ["127.0.0.1"],
+        ["::1"],
+        ["10.0.0.5"],
+        ["172.16.12.3"],
+        ["192.168.0.1"],
+        ["169.254.169.254"],
+        ["::ffff:127.0.0.1"],
+        ["::ffff:10.0.0.1"],
+        ["93.184.216.34", "127.0.0.1"],
+    ],
+)
+def test_validate_outbound_url_rejects_dns_resolving_to_non_global_ip(
+    monkeypatch: pytest.MonkeyPatch,
+    resolved_ips: list[str],
+) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        _fake_public_dns({"rebind.example.org": resolved_ips}),
+    )
+    with pytest.raises(OutboundURLRejected):
+        validate_outbound_url("https://rebind.example.org/feed.xml")
+
+
+def test_validate_outbound_url_accepts_global_ips(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        _fake_public_dns(
+            {"feeds.example.org": ["93.184.216.34", "2606:2800:220:1:248:1893:25c8:1946"]}
+        ),
+    )
+    validated = validate_outbound_url("https://feeds.example.org/rss.xml")
+    assert validated.hostname == "feeds.example.org"
+    assert validated.port == 443
+    assert validated.addresses == ("93.184.216.34", "2606:2800:220:1:248:1893:25c8:1946")
+
+
+def test_pinned_network_backend_connects_to_pinned_ip_and_verifies_peer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    connected_hosts: list[str] = []
+
+    class FakeStream:
+        def __init__(self, peer_ip: str) -> None:
+            self.peer_ip = peer_ip
+            self.closed = False
+
+        def get_extra_info(self, info: str) -> Any:
+            if info == "server_addr":
+                return (self.peer_ip, 443)
+            return None
+
+        def close(self) -> None:
+            self.closed = True
+
+    def fake_super_connect(self, host: str, port: int, **kwargs: Any) -> FakeStream:
+        del self, port, kwargs
+        connected_hosts.append(host)
+        return FakeStream(host)
+
+    monkeypatch.setattr(
+        "httpcore._backends.sync.SyncBackend.connect_tcp",
+        fake_super_connect,
+    )
+    # Even if DNS rebinds to 127.0.0.1 later, pinned IP is used.
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        _fake_public_dns({"rebind.example.org": ["127.0.0.1"]}),
+    )
+    pinned = {
+        ("rebind.example.org", 443): ValidatedOutboundURL(
+            url="https://rebind.example.org/feed.xml",
+            scheme="https",
+            hostname="rebind.example.org",
+            port=443,
+            addresses=("93.184.216.34",),
+        )
+    }
+    backend = _PinnedNetworkBackend(pinned)
+    stream = backend.connect_tcp("rebind.example.org", 443)
+    assert connected_hosts == ["93.184.216.34"]
+    assert not stream.closed
+
+    # If the underlying socket somehow reports a non-global peer address, close and reject it.
+    bad_stream = FakeStream("127.0.0.1")
+    monkeypatch.setattr(
+        "httpcore._backends.sync.SyncBackend.connect_tcp",
+        lambda self, host, port, **kwargs: bad_stream,
+    )
+    with pytest.raises(OutboundURLRejected):
+        backend.connect_tcp("rebind.example.org", 443)
+    assert bad_stream.closed
+
+
+@pytest.mark.parametrize(
+    "bad_url_template",
+    [
+        "http://127.0.0.1:{port}/secret?token=supersecret",
+        "http://127.0.0.1/feed.xml?token=supersecret",
+        "http://[::1]/feed.xml?token=supersecret",
+        "http://10.0.0.1/feed.xml?token=supersecret",
+        "http://172.16.0.1/feed.xml?token=supersecret",
+        "http://192.168.1.1/feed.xml?token=supersecret",
+        "http://169.254.169.254/latest/meta-data/?token=supersecret",
+        "http://[::ffff:127.0.0.1]/feed.xml?token=supersecret",
+    ],
+)
+def test_import_podcast_api_rejects_non_public_urls_with_http_400(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    loopback_stub: _StubServer,
+    bad_url_template: str,
+) -> None:
+    launched: list[dict[str, Any]] = []
+    monkeypatch.setattr(JobManager, "launch", lambda self, **kwargs: launched.append(kwargs) or "j")
+    client = seeded_client(tmp_path)
+
+    bad_url = bad_url_template.format(port=loopback_stub.port)
+    response = client.post("/api/podcasts/import", json={"url": bad_url, "limit": 5})
+
+    assert response.status_code == 400
+    detail = response.json()["detail"]
+    assert "supersecret" not in detail
+    assert "127.0.0.1" not in detail
+    assert "169.254.169.254" not in detail
+    assert launched == []
+    assert loopback_stub.requests == []
+
+
+def test_parse_rss_bytes_rejects_non_public_enclosure_urls() -> None:
+    rss = b"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Malicious Show</title>
+    <item>
+      <title>Loopback</title>
+      <pubDate>Wed, 03 Jun 2026 08:00:00 GMT</pubDate>
+      <enclosure url="http://127.0.0.1/secret.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Metadata</title>
+      <pubDate>Wed, 03 Jun 2026 08:01:00 GMT</pubDate>
+      <enclosure url="http://169.254.169.254/latest/meta-data/" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>MappedV6</title>
+      <pubDate>Wed, 03 Jun 2026 08:02:00 GMT</pubDate>
+      <enclosure url="http://[::ffff:127.0.0.1]/secret.mp3" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>"""
+    with pytest.raises(RSSParseError):
+        parse_rss_bytes(rss, "https://feeds.example.org/rss.xml", requested_count=5)
+
+
+@respx.mock
+def test_fetch_rss_conditionally_blocks_direct_and_multi_hop_redirects_to_loopback(
+    monkeypatch: pytest.MonkeyPatch,
+    loopback_stub: _StubServer,
+) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        _fake_public_dns(
+            {
+                "hop1.example.org": ["93.184.216.34"],
+                "hop2.example.org": ["93.184.216.35"],
+                "final.example.org": ["93.184.216.36"],
+            }
+        ),
+    )
+
+    # Direct loopback URL is rejected before connecting.
+    with pytest.raises(OutboundURLRejected):
+        fetch_rss_conditionally(
+            f"http://127.0.0.1:{loopback_stub.port}/feed.xml", requested_count=2
+        )
+    assert loopback_stub.requests == []
+
+    # Multi-hop 302 redirect ending at loopback is rejected before hitting loopback.
+    respx.get("https://hop1.example.org/feed.xml").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://hop2.example.org/step2"})
+    )
+    respx.get("https://hop2.example.org/step2").mock(
+        return_value=httpx.Response(
+            302, headers={"Location": f"http://127.0.0.1:{loopback_stub.port}/secret"}
+        )
+    )
+    with pytest.raises(OutboundURLRejected):
+        fetch_rss_conditionally("https://hop1.example.org/feed.xml", requested_count=2)
+    assert loopback_stub.requests == []
+
+    # Safe public multi-hop redirect succeeds.
+    respx.get("https://hop1.example.org/public.xml").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://final.example.org/rss.xml"})
+    )
+    respx.get("https://final.example.org/rss.xml").mock(
+        return_value=httpx.Response(200, content=PUBLIC_RSS)
+    )
+    result = fetch_rss_conditionally("https://hop1.example.org/public.xml", requested_count=2)
+    assert result.final_url == "https://final.example.org/rss.xml"
+    assert result.feed is not None
+    assert result.feed.podcast.title == "Public Show"
+
+
+@respx.mock
+def test_download_manager_blocks_direct_and_redirect_to_loopback(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    loopback_stub: _StubServer,
+) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        _fake_public_dns(
+            {
+                "cdn1.example.org": ["93.184.216.34"],
+                "cdn2.example.org": ["93.184.216.35"],
+            }
+        ),
+    )
+    database = Database(tmp_path / "data" / "db.sqlite3")
+    database.migrate()
+    manager = DownloadManager(
+        database,
+        tmp_path / "data",
+        DownloadConfig(minimum_free_gib=0),
+        logging.getLogger("test-ssrf-download"),
+    )
+    part_path = manager.audio_dir / "episode.mp3.part"
+
+    # Direct loopback target is rejected immediately.
+    with pytest.raises(PermanentDownloadError) as direct_exc:
+        manager._stream_download(
+            f"http://127.0.0.1:{loopback_stub.port}/audio.mp3?token=secret",
+            part_path,
+        )
+    assert "secret" not in str(direct_exc.value)
+    assert "127.0.0.1" not in str(direct_exc.value)
+    assert loopback_stub.requests == []
+
+    # Multi-hop redirect to loopback is rejected immediately.
+    respx.get("https://cdn1.example.org/audio.mp3").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://cdn2.example.org/hop.mp3"})
+    )
+    respx.get("https://cdn2.example.org/hop.mp3").mock(
+        return_value=httpx.Response(
+            302, headers={"Location": f"http://127.0.0.1:{loopback_stub.port}/secret.mp3"}
+        )
+    )
+    with pytest.raises(PermanentDownloadError):
+        manager._stream_download("https://cdn1.example.org/audio.mp3", part_path)
+    assert loopback_stub.requests == []
+
+    # Safe public redirect downloads cleanly.
+    respx.get("https://cdn1.example.org/public.mp3").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://cdn2.example.org/final.mp3"})
+    )
+    respx.get("https://cdn2.example.org/final.mp3").mock(
+        return_value=httpx.Response(200, content=b"public-audio-bytes")
+    )
+    manager._stream_download("https://cdn1.example.org/public.mp3", part_path)
+    assert part_path.read_bytes() == b"public-audio-bytes"
+
+
+@respx.mock
+def test_streamed_clip_media_blocks_non_public_urls_and_restricts_protocols(
+    monkeypatch: pytest.MonkeyPatch,
+    loopback_stub: _StubServer,
+) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        _fake_public_dns(
+            {
+                "media.example.org": ["93.184.216.34"],
+                "cdn.example.org": ["93.184.216.35"],
+            }
+        ),
+    )
+    ran_commands: list[list[str]] = []
+
+    def fake_run(command: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        del kwargs
+        ran_commands.append(command)
+        if Path(command[0]).name == "ffprobe":
+            return subprocess.CompletedProcess(command, 0, "120.0\n", "")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    popen_commands: list[list[str]] = []
+
+    class FakePopen:
+        def __init__(self, command: list[str], **kwargs: Any) -> None:
+            del kwargs
+            popen_commands.append(command)
+            self._chunks = [b"aac-bytes", b""]
+            self.stdout = self
+
+        def read(self, _size: int) -> bytes:
+            return self._chunks.pop(0) if self._chunks else b""
+
+        def kill(self) -> None:
+            return
+
+        def wait(self) -> int:
+            return 0
+
+    monkeypatch.setattr(subprocess, "Popen", FakePopen)
+
+    # 1. Direct loopback enclosure URL is rejected before ffprobe/ffmpeg.
+    direct_media = StreamedClipMedia(
+        artifact_loader=lambda _eid, _kind: None,
+        episode_loader=lambda _eid: {
+            "enclosure_url": f"http://127.0.0.1:{loopback_stub.port}/secret.mp3"
+        },
+        run=fake_run,
+    )
+    with pytest.raises(ClipSourceUnavailable):
+        direct_media.validate(1, 0.0, 5.0)
+    with pytest.raises(ClipSourceUnavailable):
+        list(direct_media.stream(1, 0.0, 5.0))
+    assert ran_commands == []
+    assert popen_commands == []
+    assert loopback_stub.requests == []
+
+    # 2. Public URL redirecting to loopback is rejected before ffprobe/ffmpeg.
+    respx.get("https://media.example.org/evil.mp3").mock(
+        return_value=httpx.Response(
+            302, headers={"Location": f"http://127.0.0.1:{loopback_stub.port}/internal.mp3"}
+        )
+    )
+    redirect_evil_media = StreamedClipMedia(
+        artifact_loader=lambda _eid, _kind: None,
+        episode_loader=lambda _eid: {"enclosure_url": "https://media.example.org/evil.mp3"},
+        run=fake_run,
+    )
+    with pytest.raises(ClipSourceUnavailable):
+        redirect_evil_media.validate(1, 0.0, 5.0)
+    with pytest.raises(ClipSourceUnavailable):
+        list(redirect_evil_media.stream(1, 0.0, 5.0))
+    assert ran_commands == []
+    assert popen_commands == []
+    assert loopback_stub.requests == []
+
+    # 3. Public URL redirecting to a public CDN resolves in Python and restricts protocols.
+    respx.get("https://media.example.org/good.mp3").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://cdn.example.org/final.mp3"})
+    )
+    respx.get("https://cdn.example.org/final.mp3").mock(
+        return_value=httpx.Response(206, content=b"a")
+    )
+    public_media = StreamedClipMedia(
+        artifact_loader=lambda _eid, _kind: None,
+        episode_loader=lambda _eid: {"enclosure_url": "https://media.example.org/good.mp3"},
+        run=fake_run,
+    )
+    public_media.validate(1, 1.0, 6.0)
+    assert len(ran_commands) == 2
+    ffprobe_cmd, ffmpeg_validate_cmd = ran_commands
+    assert ffprobe_cmd[ffprobe_cmd.index("-protocol_whitelist") + 1] == "http,https,tls,tcp"
+    assert ffprobe_cmd[-1] == "https://cdn.example.org/final.mp3"
+    assert (
+        ffmpeg_validate_cmd[ffmpeg_validate_cmd.index("-protocol_whitelist") + 1]
+        == "http,https,tls,tcp"
+    )
+    assert ffmpeg_validate_cmd[ffmpeg_validate_cmd.index("-i") + 1] == (
+        "https://cdn.example.org/final.mp3"
+    )
+
+    chunks = list(public_media.stream(1, 1.0, 6.0))
+    assert chunks == [b"aac-bytes"]
+    assert len(popen_commands) == 1
+    ffmpeg_stream_cmd = popen_commands[0]
+    assert (
+        ffmpeg_stream_cmd[ffmpeg_stream_cmd.index("-protocol_whitelist") + 1]
+        == "http,https,tls,tcp"
+    )
+    assert ffmpeg_stream_cmd[ffmpeg_stream_cmd.index("-i") + 1] == (
+        "https://cdn.example.org/final.mp3"
+    )

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import socket
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -37,7 +38,14 @@ def _audio_bytes(tmp_path) -> bytes:
 
 
 @respx.mock
-def test_range_resume_length_warning_and_atomic_replace(tmp_path, caplog) -> None:
+def test_range_resume_length_warning_and_atomic_replace(tmp_path, caplog, monkeypatch) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda *args, **kwargs: [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))
+        ],
+    )
     audio = _audio_bytes(tmp_path)
     url = "https://cdn.example.com/episode.mp3"
     route = respx.get(url)

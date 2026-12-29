@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import socket
+
 import httpx
 import respx
 
@@ -122,7 +124,14 @@ def test_conditional_rss_fetch_sends_validators_and_accepts_304() -> None:
 
 
 @respx.mock
-def test_a_caller_can_cap_retries_on_a_feed_that_never_answers() -> None:
+def test_a_caller_can_cap_retries_on_a_feed_that_never_answers(monkeypatch) -> None:
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda *args, **kwargs: [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))
+        ],
+    )
     # A DNS-poisoned host on the server: the connection never completes.
     route = respx.get("https://blocked.example.com/feed.xml").mock(
         side_effect=httpx.ConnectTimeout("no answer")
