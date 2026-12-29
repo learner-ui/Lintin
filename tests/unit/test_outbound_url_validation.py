@@ -4,10 +4,12 @@ import logging
 import socket
 import subprocess
 import threading
+from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from unittest.mock import Mock
+from urllib.parse import urlsplit
 
 import httpcore
 import httpx
@@ -447,13 +449,32 @@ def test_streamed_clip_media_blocks_non_public_urls_and_restricts_protocols(
             {
                 "media.example.org": ["93.184.216.34"],
                 "cdn.example.org": ["93.184.216.35"],
+                "127.0.0.1": ["127.0.0.1"],
             }
         ),
     )
     ran_commands: list[list[str]] = []
 
+    def read_input(command, kwargs):
+        assert not any(k.lower().endswith("_proxy") for k in kwargs["env"])
+        source = command[command.index("-i") + 1] if "-i" in command else command[-1]
+        parsed = urlsplit(source)
+        assert parsed.hostname == "127.0.0.1" and parsed.port
+        assert "example.org" not in str(command)
+        assert command[command.index("-protocol_whitelist") + 1] == "http,tcp"
+        formats = command[command.index("-format_whitelist") + 1].split(",")
+        assert "mp3" in formats and "hls" not in formats and "concat" not in formats
+        client = HTTPConnection(parsed.hostname, parsed.port, timeout=2)
+        try:
+            client.request("GET", parsed.path, headers={"Range": "bytes=0-"})
+            response = client.getresponse()
+            assert response.status == 206 and response.read() == b"a"
+            assert not response.getheader("Location") and not response.getheader("Set-Cookie")
+        finally:
+            client.close()
+
     def fake_run(command: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
-        del kwargs
+        read_input(command, kwargs)
         ran_commands.append(command)
         if Path(command[0]).name == "ffprobe":
             return subprocess.CompletedProcess(command, 0, "120.0\n", "")
@@ -463,18 +484,21 @@ def test_streamed_clip_media_blocks_non_public_urls_and_restricts_protocols(
 
     class FakePopen:
         def __init__(self, command: list[str], **kwargs: Any) -> None:
-            del kwargs
+            read_input(command, kwargs)
             popen_commands.append(command)
             self._chunks = [b"aac-bytes", b""]
             self.stdout = self
 
-        def read(self, _size: int) -> bytes:
+        def read1(self, _size: int) -> bytes:
             return self._chunks.pop(0) if self._chunks else b""
 
-        def kill(self) -> None:
-            return
+        def close(self) -> None:
+            pass
 
-        def wait(self) -> int:
+        def poll(self) -> int:
+            return 0
+
+        def wait(self, timeout: float) -> int:
             return 0
 
     monkeypatch.setattr(subprocess, "Popen", FakePopen)
@@ -518,8 +542,11 @@ def test_streamed_clip_media_blocks_non_public_urls_and_restricts_protocols(
     respx.get("https://media.example.org/good.mp3").mock(
         return_value=httpx.Response(302, headers={"Location": "https://cdn.example.org/final.mp3"})
     )
-    respx.get("https://cdn.example.org/final.mp3").mock(
-        return_value=httpx.Response(206, content=b"a")
+    cdn = respx.get("https://cdn.example.org/final.mp3").mock(
+        return_value=httpx.Response(
+            206, content=b"a",
+            headers={"Content-Range": "bytes 0-0/1", "Set-Cookie": "cdn_session=ignored"},
+        )
     )
     public_media = StreamedClipMedia(
         artifact_loader=lambda _eid, _kind: None,
@@ -528,25 +555,10 @@ def test_streamed_clip_media_blocks_non_public_urls_and_restricts_protocols(
     )
     public_media.validate(1, 1.0, 6.0)
     assert len(ran_commands) == 2
-    ffprobe_cmd, ffmpeg_validate_cmd = ran_commands
-    assert ffprobe_cmd[ffprobe_cmd.index("-protocol_whitelist") + 1] == "http,https,tls,tcp"
-    assert ffprobe_cmd[-1] == "https://cdn.example.org/final.mp3"
-    assert (
-        ffmpeg_validate_cmd[ffmpeg_validate_cmd.index("-protocol_whitelist") + 1]
-        == "http,https,tls,tcp"
-    )
-    assert ffmpeg_validate_cmd[ffmpeg_validate_cmd.index("-i") + 1] == (
-        "https://cdn.example.org/final.mp3"
-    )
-
+    assert len(cdn.calls) == 2  # one probe and one decode, no extra preflight
     chunks = list(public_media.stream(1, 1.0, 6.0))
     assert chunks == [b"aac-bytes"]
     assert len(popen_commands) == 1
-    ffmpeg_stream_cmd = popen_commands[0]
-    assert (
-        ffmpeg_stream_cmd[ffmpeg_stream_cmd.index("-protocol_whitelist") + 1]
-        == "http,https,tls,tcp"
-    )
-    assert ffmpeg_stream_cmd[ffmpeg_stream_cmd.index("-i") + 1] == (
-        "https://cdn.example.org/final.mp3"
-    )
+    assert len(cdn.calls) == 3
+    assert all(call.request.headers["range"] == "bytes=0-" for call in cdn.calls)
+    assert loopback_stub.requests == []

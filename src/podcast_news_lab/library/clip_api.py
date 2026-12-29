@@ -6,12 +6,28 @@ from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
+from starlette.concurrency import run_in_threadpool
+from starlette.types import Receive, Scope, Send
 
 from podcast_news_lab.ai.errors import AIServiceError
 from podcast_news_lab.api.schemas import ClipCreate
 from podcast_news_lab.library.clip_creation_service import ClipCreationService
 from podcast_news_lab.library.clip_service import ClipError, ClipService
+from podcast_news_lab.library.clip_stream import ClipPlayback
 from podcast_news_lab.library.list_identity_store import ListKindMismatch
+
+
+class _ClipResponse(StreamingResponse):
+    def __init__(self, playback: ClipPlayback) -> None:
+        self.playback = playback
+        super().__init__(playback, media_type="audio/aac", headers={"Cache-Control": "no-store"})
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            # Also release the primed decoder if the client disconnects before the first write.
+            await run_in_threadpool(self.playback.close)
 
 
 def _raise_clip_error(exc: ClipError) -> None:
@@ -90,9 +106,7 @@ def create_clip_router(
             stream = service.audio_stream(clip_id)
             if stream is not None:
                 # Hosted reference Clip: cut from the source now, nothing stored.
-                return StreamingResponse(
-                    stream, media_type="audio/aac", headers={"Cache-Control": "no-store"}
-                )
+                return _ClipResponse(stream)
             path = service.audio_path(clip_id)
         except ClipError as exc:
             _raise_clip_error(exc)

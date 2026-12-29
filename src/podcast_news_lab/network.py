@@ -262,30 +262,3 @@ def open_validated_stream(
             yield response, current_url
             return
     raise OutboundURLRejected("Outbound URL redirects too many times")
-
-
-def resolve_outbound_url(
-    url: str,
-    *,
-    timeout: float | httpx.Timeout = 15.0,
-    max_redirects: int = MAX_OUTBOUND_REDIRECTS,
-    validator: Callable[[str], ValidatedOutboundURL | None] = validate_outbound_url,
-    client_factory: Callable[..., httpx.Client] = httpx.Client,
-    transport: httpx.BaseTransport | None = None,
-) -> str:
-    """Validate ``url`` and follow public HTTP redirects in Python, returning the final URL."""
-    headers = {
-        "User-Agent": "podcast-news-lab/0.1",
-        "Range": "bytes=0-0",
-    }
-    with open_validated_stream(
-        url,
-        method="GET",
-        headers=headers,
-        timeout=timeout,
-        max_redirects=max_redirects,
-        validator=validator,
-        client_factory=client_factory,
-        transport=transport,
-    ) as (_response, final_url):
-        return final_url
